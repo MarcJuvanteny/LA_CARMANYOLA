@@ -624,7 +624,7 @@
       "triaCanal": "Elige al menos un canal",
       "programada": "Aprobada y programada: {quan}",
       "desfes": "Deshacer",
-      "resum": "{clients} clientes · ha vuelto el {tornat}",
+      "resum": "{clients} clientes · {punts} puntos vs. sin aviso",
       "destinataris": "Destinatarios",
       "hanTornat": "Han vuelto",
       "control": "Grupo de control",
@@ -633,7 +633,9 @@
       "atribucio": "Un cliente vuelve gracias a la campaña si pide dentro de los 14 días siguientes al envío. Se compara con un grupo de control que no recibió el aviso.",
       "enviat": "El mensaje enviado",
       "walletCurt": "Wallet",
-      "correuCurt": "Correo ({n})"
+      "correuCurt": "Correo ({n})",
+      "efecte": "Efecto del aviso",
+      "punts": "{punts} puntos"
     },
     "queQueda": {
       "titol": "La hora del Què Queda",

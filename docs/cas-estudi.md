@@ -36,7 +36,9 @@ El client arriba des del QR de la faixa de l'envàs, així que tot està pensat 
 ### Fidelitat sense app
 El **carnet de desbowlitzador** és una targeta d'Apple Wallet i de Google Wallet. Cada comanda directa recupera una paraula del diccionari (bowl → carmanyola, foodie → bona forquilla…). Amb vuit paraules, postres de regal, i el carnet torna a començar. Ni nivells ni rànquings: una sola recompensa, fàcil d'explicar al taulell.
 
-La targeta s'actualitza sola: quan escaneges la faixa, el servei web de PassKit avisa el mòbil i hi apareix la paraula nova.
+La targeta s'actualitza sola: quan escaneges la faixa, el wallet rep l'avís i hi apareix la paraula nova.
+
+A la demo, el carnet funciona amb **Google Wallet**. **Apple Wallet** està programat de principi a fi (la targeta signada i el servei web que l'actualitza), però no està activat: signar targetes per a iPhone requereix el programa de desenvolupador d'Apple, de pagament, i per a un prototip no compensava. Activar-lo és afegir-hi el certificat.
 
 ### El panell de l'amo
 Resum del dia, vendes i franges, clients en risc, campanyes que surten a l'hora programada, **l'hora del Què Queda** (l'avís de l'última mitja hora per no llençar menjar), el full de producció per a cuina, el **padró d'ingredients** de temporada (els anuncis aprovats surten a la web), la carta editable amb fotos i informació nutricional, i la veu de marca. En català, castellà i anglès.
@@ -93,7 +95,7 @@ Previsió de demanda amb el temps, preguntes lliures al panell ("què va passar 
 1. **0:00 · El problema** (15 s). Pla del Poblenou o del logotip. "Un restaurant petit no coneix els seus clients."
 2. **0:15 · La marca** (20 s). Desbowlitzar: el ratllat bowl → carmanyola. Faixa i envàs.
 3. **0:35 · Comanda al mòbil** (40 s). Carta → Fes-te'l tu → paga amb la targeta de prova 4242 → confirmació en verd → descarrega el tiquet.
-4. **1:15 · El carnet** (25 s). Escaneja el QR de la faixa → +1 paraula → el carnet al wallet. Si no tens el wallet configurat, mostra-ho gravat a part.
+4. **1:15 · El carnet** (25 s). Amb un Android: desa el carnet a Google Wallet → escaneja el QR de la faixa → +1 paraula, i la targeta del wallet s'actualitza.
 5. **1:40 · El panell** (50 s). Resum → Vendes (obre el calaix de la IA: "per què ho proposo") → una campanya: reescriu-la, aprova-la → Carta: canvia un preu i mira com canvia a la web → prepara l'avís del Què Queda. Canvia l'idioma del panell a l'anglès un moment.
 6. **2:30 · Tancament** (15 s). "La IA proposa, l'amo decideix." Enllaç a la demo i al codi.
 

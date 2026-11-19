@@ -624,7 +624,7 @@
       "triaCanal": "Choose at least one channel",
       "programada": "Approved and scheduled: {quan}",
       "desfes": "Undo",
-      "resum": "{clients} customers · {tornat} came back",
+      "resum": "{clients} customers · {punts} pts vs. no message",
       "destinataris": "Recipients",
       "hanTornat": "Came back",
       "control": "Control group",
@@ -633,7 +633,9 @@
       "atribucio": "A customer counts as coming back thanks to the campaign if they order within 14 days of sending. It's compared with a control group that didn't get the alert.",
       "enviat": "The message sent",
       "walletCurt": "Wallet",
-      "correuCurt": "Email ({n})"
+      "correuCurt": "Email ({n})",
+      "efecte": "Effect of the message",
+      "punts": "{punts} pts"
     },
     "queQueda": {
       "titol": "The Què Queda hour",

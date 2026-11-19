@@ -351,7 +351,7 @@ function ItemLlista({
   const t = useTranslations("panel.campanyes");
   const ia = c.estat === "esborrany";
   const detall = c.resultat
-    ? t("resum", { clients: c.resultat.clients, tornat: percent(c.resultat.tornat) })
+    ? t("resum", { clients: c.resultat.clients, punts: efecte(c.resultat) })
     : estat === "esborrany"
       ? c.proposada
       : t(`estat.${estat}`);
@@ -437,10 +437,11 @@ function Resultat({ c }: { c: Campanya }) {
       <h2 className="mt-2 text-[1.6rem] leading-tight">{c.titol}</h2>
       <p className="mt-1.5 text-[0.88rem] text-suau">{c.proposada}</p>
 
-      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Xifra label={t("destinataris")} valor={String(r.clients)} />
         <Xifra label={t("hanTornat")} valor={percent(r.tornat)} />
         <Xifra label={t("control")} valor={percent(r.control)} />
+        <Xifra label={t("efecte")} valor={t("punts", { punts: efecte(r) })} destacat />
       </div>
 
       <p className="mt-3 text-[0.8rem] text-suau">{t("atribucio")}</p>
@@ -455,9 +456,15 @@ function Resultat({ c }: { c: Campanya }) {
   );
 }
 
-function Xifra({ label, valor }: { label: string; valor: string }) {
+/** El que compta d'una campanya: quants punts més han tornat que al grup de control ("+25", "−3", "0"). */
+const efecte = (r: { tornat: number; control: number }) => {
+  const punts = Math.round((r.tornat - r.control) * 100);
+  return punts > 0 ? `+${punts}` : punts < 0 ? `−${-punts}` : "0";
+};
+
+function Xifra({ label, valor, destacat }: { label: string; valor: string; destacat?: boolean }) {
   return (
-    <div className="rounded-2xl bg-paper p-4">
+    <div className={cx("rounded-2xl p-4", destacat ? "bg-granat text-white [&_.eyebrow]:text-white/80" : "bg-paper")}>
       <p className="eyebrow text-suau">{label}</p>
       <p className="xifra mt-1 text-[1.7rem] leading-none">{valor}</p>
     </div>
