@@ -82,7 +82,43 @@ export interface CampanyaIA {
   hora: string;
   motiuHora: string;
   missatges: Missatges;
+  /** El que llegeix l'amo, també en castellà i anglès (per al panell en aquests idiomes). Opcional: si no arriba bé, surt en català. */
+  traduccio?: Partial<Record<"es" | "en", TextosAmo>>;
 }
+
+/** Els textos per a l'amo d'una campanya, en un altre idioma. */
+export interface TextosAmo {
+  titol: string;
+  perQue: string[];
+  motiuHora: string;
+  etiquetaSenseExtra: string;
+}
+
+const esquemaTextosAmo = (idioma: string) => ({
+  type: "object",
+  properties: {
+    titol: { type: "string", description: `El titular, en ${idioma}` },
+    perQue: { type: "array", items: { type: "string" }, minItems: 2, maxItems: 3, description: `Els mateixos punts del per què, en el mateix ordre, en ${idioma}` },
+    motiuHora: { type: "string", description: `El motiu del dia i l'hora, en ${idioma}` },
+    etiquetaSenseExtra: { type: "string", description: `L'etiqueta del botó, en ${idioma}` },
+  },
+  required: ["titol", "perQue", "motiuHora", "etiquetaSenseExtra"],
+  additionalProperties: false,
+});
+
+export const esTextosAmo = (x: unknown, n: number): x is TextosAmo => {
+  const t = x as TextosAmo;
+  return (
+    typeof t === "object" &&
+    t !== null &&
+    typeof t.titol === "string" &&
+    Array.isArray(t.perQue) &&
+    t.perQue.length === n &&
+    t.perQue.every((p) => typeof p === "string") &&
+    typeof t.motiuHora === "string" &&
+    typeof t.etiquetaSenseExtra === "string"
+  );
+};
 
 const esquemaCampanya = {
   type: "object",
@@ -96,8 +132,15 @@ const esquemaCampanya = {
     hora: { type: "string", description: "Hora d'enviament HH:MM, entre les 10:00 i les 19:00" },
     motiuHora: { type: "string", description: "Per què aquest dia i hora, en una frase curta en català" },
     missatges: esquemaMissatges,
+    traduccio: {
+      type: "object",
+      description: "El titular, el per què, el motiu de l'hora i l'etiqueta, traduïts per a l'amo. Els noms dels plats es queden en català.",
+      properties: { es: esquemaTextosAmo("castellà"), en: esquemaTextosAmo("anglès") },
+      required: ["es", "en"],
+      additionalProperties: false,
+    },
   },
-  required: ["tipus", "segment", "titol", "perQue", "etiquetaSenseExtra", "dia", "hora", "motiuHora", "missatges"],
+  required: ["tipus", "segment", "titol", "perQue", "etiquetaSenseExtra", "dia", "hora", "motiuHora", "missatges", "traduccio"],
   additionalProperties: false,
 };
 
@@ -146,17 +189,31 @@ export function fetsNegoci(
 export async function redactaCampanyaNova(objectiu: string, fets: string[]): Promise<Redaccio<CampanyaIA> | null> {
   const peticio = [
     `L'amo demana aquesta campanya: «${objectiu}»`,
-    "Proposa-la: tria el tipus i el grup, escriu el titular i el per què per a l'amo (en català), proposa el dia i l'hora d'enviament i redacta el missatge per als clients en 4 tons i 3 idiomes.",
+    "Proposa-la: tria el tipus i el grup, escriu el titular i el per què per a l'amo (en català, i a «traduccio» el mateix en castellà i anglès), proposa el dia i l'hora d'enviament i redacta el missatge per als clients en 4 tons i 3 idiomes.",
     `Dades del negoci:\n${fets.map((f) => `- ${f}`).join("\n")}`,
     VARIABLES,
   ].join("\n\n");
   const r = await redactaJson(await sistemaClients(), peticio, esquemaCampanya, esCampanya);
   if (!r) return null;
+  const neteja = (t: TextosAmo): TextosAmo => ({
+    titol: netejaText(t.titol).replace(/\*\*/g, ""),
+    perQue: t.perQue.map(netejaText),
+    motiuHora: netejaText(t.motiuHora),
+    etiquetaSenseExtra: netejaText(t.etiquetaSenseExtra),
+  });
+  // La traducció és un extra: la que no arriba sencera es descarta i el panell mostra el català.
+  const traduccio = Object.fromEntries(
+    (["es", "en"] as const).flatMap((l) => {
+      const t = r.valor.traduccio?.[l];
+      return esTextosAmo(t, r.valor.perQue.length) ? [[l, neteja(t)]] : [];
+    }),
+  ) as CampanyaIA["traduccio"];
   const valor: CampanyaIA = {
     ...r.valor,
     titol: netejaText(r.valor.titol).replace(/\*\*/g, ""),
     perQue: r.valor.perQue.map(netejaText),
     missatges: netejaMissatges(r.valor.missatges),
+    traduccio,
   };
   return conservaVariables(valor.missatges, null) ? { ...r, valor } : null;
 }

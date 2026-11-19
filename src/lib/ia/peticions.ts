@@ -42,11 +42,22 @@ export async function preparaCampanya(
   const n = c.segment === "risc" ? dades.clients.filter((x) => x.risc).length : dades.clients.filter((x) => x.wallet).length;
   const xip = (l: "ca" | "es" | "en") => XIP[c.segment === "risc" ? "risc" : "wallet"][l].replace("{n}", String(n));
   const quan = (l: "ca" | "es" | "en") => `${DIES[l][c.dia]} ${HORA[l]} ${c.hora}`;
-  // Només les etiquetes del codi: el títol i els motius els escriu la IA en català.
+  // Les etiquetes del codi, i el títol i els motius que la IA ha traduït (si n'hi ha).
   const i18n = Object.fromEntries(
     (["es", "en"] as const).map((l) => [
       l,
-      { chips: [xip(l), etiquetesPeticio.proposadaIA[l]], schedule_text: quan(l), proposed_label: etiquetesPeticio[etiqueta][l] },
+      {
+        chips: [xip(l), etiquetesPeticio.proposadaIA[l]],
+        schedule_text: quan(l),
+        proposed_label: etiquetesPeticio[etiqueta][l],
+        // El que ha redactat la IA per a l'amo, si ho ha traduït bé.
+        ...(c.traduccio?.[l] && {
+          title: c.traduccio[l].titol,
+          reasons: c.traduccio[l].perQue,
+          schedule_reason: c.traduccio[l].motiuHora,
+          simpler_label: c.traduccio[l].etiquetaSenseExtra,
+        }),
+      },
     ]),
   );
   const { error } = await db.from("campaigns").insert({
