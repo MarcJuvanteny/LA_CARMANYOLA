@@ -1,0 +1,25 @@
+import preview from "../../../.storybook/preview";
+import { StatCard } from "./StatCard";
+
+const meta = preview.meta({
+  title: "Components/StatCard",
+  component: StatCard,
+  parameters: { docs: { subtitle: "Used in the app: Summary, Sales." } },
+  args: { label: "Ingressos", value: "4.320 €", note: "+12% respecte la setmana passada" },
+  decorators: [(Story) => <div className="max-w-xs">{Story()}</div>],
+});
+
+/** One KPI. The figure uses tabular numbers so columns of cards line up. */
+export const Default = meta.story({});
+
+/** A row of KPIs, as at the top of Sales. */
+export const Row = meta.story({
+  decorators: [(Story) => <div className="max-w-none">{Story()}</div>],
+  render: () => (
+    <div className="grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-3">
+      <StatCard label="Ingressos" value="4.320 €" note="+12% respecte la setmana passada" />
+      <StatCard label="Comandes" value="287" note="41 al dia de mitjana" />
+      <StatCard label="Tiquet mitjà" value="15,05 €" note="Igual que el mes passat" />
+    </div>
+  ),
+});

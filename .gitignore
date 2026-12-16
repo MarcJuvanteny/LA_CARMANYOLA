@@ -9,3 +9,7 @@ node_modules
 
 # Tipografies originals (llicència): no es pugen al repositori públic
 docs/brand/type/
+
+# Storybook
+storybook-static
+*storybook.log

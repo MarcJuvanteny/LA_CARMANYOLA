@@ -18,7 +18,9 @@
     "sim:reset-demo": "tsx --env-file=.env.local scripts/sim-reset-demo.ts",
     "db:seed:nuvol": "tsx --env-file=.env.local scripts/base-seed.ts --nuvol",
     "amo": "tsx --env-file=.env.local scripts/amo.ts",
-    "stripe:setup": "tsx scripts/stripe-setup.ts"
+    "stripe:setup": "tsx scripts/stripe-setup.ts",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
   },
   "dependencies": {
     "@google/genai": "^2.32.0",
@@ -37,6 +39,9 @@
   },
   "devDependencies": {
     "@faker-js/faker": "^10.6.0",
+    "@storybook/addon-a11y": "11.0.6",
+    "@storybook/addon-docs": "11.0.6",
+    "@storybook/nextjs-vite": "11.0.6",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^26.6.5",
     "@types/qrcode": "^1.5.5",
@@ -44,6 +49,7 @@
     "@types/react-dom": "^19.3.0",
     "postcss": "^8.5.30",
     "postgres": "^3.4.9",
+    "storybook": "11.0.6",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
