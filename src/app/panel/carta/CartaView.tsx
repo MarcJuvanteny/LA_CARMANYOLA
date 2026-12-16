@@ -140,7 +140,7 @@ export function CartaView({ plats: inicials, seccions, suplementDinar, queQueda,
       )}
 
       {error && (
-        <p role="alert" className="mb-5 rounded-2xl bg-rosa-clar p-4 text-sm font-semibold text-granat">
+        <p role="alert" className="mb-5 rounded-2xl bg-granat/10 p-4 text-sm font-semibold text-granat">
           {t("errorDesa")}
         </p>
       )}

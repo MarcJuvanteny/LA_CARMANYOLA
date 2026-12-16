@@ -17,7 +17,7 @@ interface Props {
 }
 
 /**
- * Barres aparellades: el període actual (granat) amb el context de l'anterior (rosa).
+ * Barres aparellades: el període actual (granat) amb el context de l'anterior (granat/30).
  * Etiqueta directa només a la barra actual; la resta, al tooltip i a la taula oculta.
  */
 export function BarresComparades({
@@ -42,7 +42,7 @@ export function BarresComparades({
             </div>
             <div className="flex items-end gap-[3px]">
               <span
-                className="w-[clamp(10px,2.4vw,30px)] rounded-t bg-rosa"
+                className="w-[clamp(10px,2.4vw,30px)] rounded-t bg-granat/30"
                 style={{ height: Math.max(2, (d.anterior / max) * alcada) }}
               />
               <span className="relative flex w-[clamp(10px,2.4vw,30px)] flex-col items-center">

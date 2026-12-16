@@ -126,7 +126,7 @@ export function ResumView({ avui, setmana, ara, queden, empadronats, carnet: cb,
             <Llegenda
               items={[
                 { label: t("aquesta"), className: "bg-granat" },
-                { label: t("passada"), className: "bg-rosa" },
+                { label: t("passada"), className: "bg-granat/30" },
               ]}
             />
           </div>

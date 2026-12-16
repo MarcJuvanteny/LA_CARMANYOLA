@@ -57,13 +57,12 @@ export function PageHeader({ title, subtitle, actions }: { title: string; subtit
 
 /* ---------- Botons ---------- */
 
-type Variant = "primary" | "outline" | "ghost" | "soft";
+type Variant = "primary" | "outline" | "ghost";
 
 const variants: Record<Variant, string> = {
   primary: "bg-granat text-groc hover:bg-granat-clar",
   outline: "border border-linia bg-white text-tinta hover:border-tinta/40",
   ghost: "border border-granat/30 text-granat hover:bg-granat/5",
-  soft: "bg-groc text-granat hover:bg-groc-intens/60",
 };
 
 const btnBase =

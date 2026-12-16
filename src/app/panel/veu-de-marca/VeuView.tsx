@@ -113,7 +113,7 @@ export function VeuView({ inicial }: { inicial: SeccioVeu[] }) {
                   }
                   className={cx(
                     "w-full rounded-2xl border border-linia p-3.5 text-[0.92rem] leading-relaxed outline-none focus:border-granat",
-                    s.id === "no" ? "bg-rosa-clar" : "bg-paper",
+                    s.id === "no" ? "bg-granat/10" : "bg-paper",
                   )}
                 />
               </div>

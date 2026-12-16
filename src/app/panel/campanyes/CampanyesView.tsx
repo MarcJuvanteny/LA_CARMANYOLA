@@ -138,7 +138,7 @@ export function CampanyesView({ campanyes, peticions, inicial, exemple }: Props)
       )}
 
       {errorIA && (
-        <p className="mb-5 rounded-2xl bg-rosa-clar p-4 text-sm font-semibold text-granat" role="alert">
+        <p className="mb-5 rounded-2xl bg-granat/10 p-4 text-sm font-semibold text-granat" role="alert">
           {errorIA}
         </p>
       )}
