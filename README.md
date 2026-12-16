@@ -66,7 +66,8 @@ A més, a la IA no li arriba cap dada personal dels clients: només xifres agreg
 | Per a què | Què |
 |---|---|
 | Web i panell | [Next.js](https://nextjs.org) i TypeScript |
-| Estils | Tailwind CSS |
+| Estils | Tailwind CSS, amb els tokens de disseny a [`src/styles/tokens.css`](src/styles/tokens.css) |
+| Components | La Carmanyola UI, documentada amb [Storybook](https://storybook.js.org) |
 | Idiomes | next-intl (català, castellà i anglès) |
 | Base de dades, usuaris i fitxers | [Supabase](https://supabase.com) (Postgres) |
 | Pagaments | Stripe, en mode de prova |
@@ -115,6 +116,30 @@ Per publicar-lo a internet, i per als detalls del simulador i de la IA, mira [`d
 
 ---
 
+## Component library
+
+El panell està fet amb una biblioteca de components pròpia, **La Carmanyola UI**: 14 components (botons, targetes, camps de formulari, finestres, indicadors…), tots fets a mà, sense cap llibreria de components al darrere. Cada un està documentat a Storybook amb totes les variants i estats, els controls per canviar-ne les propietats i una línia que diu a quina pantalla de l'app es fa servir.
+
+**👉 Veure-la en línia:** _enllaç pendent de publicar_ <!-- TODO: substitueix-ho per l'adreça de Vercel, p. ex. [la-carmanyola-ui.vercel.app](https://la-carmanyola-ui.vercel.app) -->
+
+![La Carmanyola UI a Storybook: la pàgina de tokens de disseny, amb els 9 colors de la marca.](docs/img/storybook-tokens.png)
+
+- **9 colors.** La paleta es va revisar i va passar de 14 a 9 colors. Les versions clares són opacitats d'aquests colors, mai colors nous.
+- **Una sola font de veritat.** Colors, tipografia, espais, radis i ombres són a [`src/styles/tokens.css`](src/styles/tokens.css). Tailwind en fa les classes i la pàgina de tokens de Storybook el llegeix directament.
+- **Accessible.** Cada història passa la revisió automàtica d'accessibilitat (axe) sense errors, i el contrast de cada parella de colors es calcula a la mateixa pàgina.
+
+Per obrir-la en local:
+
+```bash
+npm install
+npm run storybook        # obre http://localhost:6006
+npm run build-storybook  # genera la web estàtica a storybook-static/
+```
+
+Com publicar-la a Vercel: [`docs/OPERACIONS.md`](docs/OPERACIONS.md#storybook).
+
+---
+
 ## Decisions que val la pena explicar
 
 - **Un restaurant que sembla viu.** El simulador genera comandes noves cada pocs minuts amb patrons amagats (els dimarts al vespre són fluixos, el fricandó puja quan plou, hi ha un pic a la Castanyada), fent servir el temps real de Barcelona i el calendari de festius. Així el panell sempre té dades d'avui i la IA té coses a trobar.
@@ -132,3 +157,5 @@ Per publicar-lo a internet, i per als detalls del simulador i de la IA, mira [`d
 - [`docs/CARTA.md`](docs/CARTA.md): la carta, plat per plat.
 - [`docs/cas-estudi.md`](docs/cas-estudi.md): el cas d'estudi i el guió del vídeo.
 - [`docs/OPERACIONS.md`](docs/OPERACIONS.md): els detalls tècnics per mantenir-lo.
+- [`src/components/ui/`](src/components/ui/): la biblioteca de components, amb una història de Storybook al costat de cada component.
+- [`src/styles/tokens.css`](src/styles/tokens.css): els tokens de disseny.
