@@ -1,21 +1,7 @@
 @import "tailwindcss";
 
-@theme {
-  --color-granat: #77160e;
-  --color-granat-clar: #8f2c29;
-  --color-groc: #ffea80;
-  --color-paper: #f7f2e9;
-  --color-tinta: #38383a;
-  --color-linia: #e6dccb;
-  --color-suau: #6e6259;
-  --color-crema: #f3ece2;
-  --color-verd: #2e7d4f;
-
-  --font-titol: var(--font-redgato), system-ui, sans-serif;
-  --font-cos: "Acumin Variable Concept", var(--font-archivo), system-ui, sans-serif;
-
-  --radius-targeta: 1.25rem;
-}
+/* Design tokens: colour, type, spacing, radius, shadow. */
+@import "../styles/tokens.css";
 
 @layer base {
   html {
@@ -25,16 +11,16 @@
   }
   body {
     font-family: var(--font-cos);
-    font-size: 15px;
-    line-height: 1.5;
+    font-size: var(--text-base-web);
+    line-height: var(--leading-body);
   }
   h1,
   h2,
   h3,
   .font-titol {
     font-family: var(--font-titol);
-    font-weight: 400;
-    line-height: 1.1;
+    font-weight: var(--font-weight-normal);
+    line-height: var(--leading-display);
   }
   :focus-visible {
     outline: 2px solid var(--color-granat);
@@ -44,29 +30,29 @@
 
 @layer components {
   .eyebrow {
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
+    font-size: var(--text-eyebrow);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-eyebrow);
     text-transform: uppercase;
   }
   /* Panell: la marca queda als títols; la resta, tipografia de cos i llegible (les dades manen). */
   .panell {
-    font-size: 16px;
+    font-size: var(--text-base-panel);
   }
   .panell h2:not(.titol-seccio),
   .panell h3:not(.titol-seccio) {
     font-family: var(--font-cos);
-    font-weight: 600;
-    line-height: 1.25;
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--leading-heading);
     letter-spacing: -0.005em;
   }
   .panell .eyebrow {
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
+    font-size: var(--text-eyebrow-panel);
+    letter-spacing: var(--tracking-eyebrow-panel);
   }
   .xifra {
     font-family: var(--font-cos);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.01em;
   }

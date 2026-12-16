@@ -42,7 +42,7 @@ export function CalaixIA({ n, children }: { n: number; children: ReactNode }) {
         aria-expanded={obert}
         aria-controls="calaix-ia"
         className={cx(
-          "fixed z-30 flex items-center gap-2 bg-tinta font-semibold text-white shadow-lg transition-opacity hover:bg-tinta/90 print:hidden",
+          "fixed z-30 flex items-center gap-2 bg-tinta font-semibold text-white shadow-floating transition-opacity hover:bg-tinta/90 print:hidden",
           // Mòbil: botó flotant a baix. Escriptori: pestanya vertical a la vora dreta.
           "right-4 bottom-4 min-h-12 rounded-full px-4 text-sm",
           "lg:top-1/2 lg:right-0 lg:bottom-auto lg:-translate-y-1/2 lg:flex-col lg:rounded-l-2xl lg:rounded-r-none lg:px-2.5 lg:py-4",
