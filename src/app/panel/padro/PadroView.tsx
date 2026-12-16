@@ -18,7 +18,7 @@ import {
   cx,
   td,
   th,
-} from "@/components/panel/ui";
+} from "@/components/ui";
 import { estacioDe, type AvisPadro, type Estacio, type EstatPadro, type Ingredient } from "@/lib/data/padro";
 
 const clau = (id: string) => `padro:${id}`;

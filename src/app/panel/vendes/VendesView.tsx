@@ -19,7 +19,7 @@ import {
   TableWrap,
   td,
   th,
-} from "@/components/panel/ui";
+} from "@/components/ui";
 import { euros, nombre, percent } from "@/lib/format";
 import type { DadesVendes, Periode } from "@/lib/data/vendes";
 import { CalaixIA } from "@/components/panel/CalaixIA";

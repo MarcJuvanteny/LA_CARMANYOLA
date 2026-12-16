@@ -58,7 +58,9 @@
   --text-title--line-height: calc(1.75 / 1.25);
   --text-subtitle: 1.1rem; /* dialog title */
   --text-body-sm: 0.92rem; /* dense paragraphs, lists */
+  --text-field: 0.95rem; /* text typed in inputs */
   --text-caption: 0.82rem; /* notes under a figure */
+  --text-hint: 0.78rem; /* help text under a field, chart legends */
   --text-label: 0.8rem; /* pills */
   --text-eyebrow: 0.72rem; /* uppercase kicker (public site) */
   --text-eyebrow-panel: 0.75rem; /* uppercase kicker (panel) */

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Isotip } from "@/components/brand/Isotip";
-import { cx } from "./ui";
+import { cx } from "@/components/ui";
 
 /**
  * Calaix lateral amb el que proposa la IA en una pàgina de dades.

@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { useTranslations } from "next-intl";
-import { Button } from "@/components/panel/ui";
+import { Button } from "@/components/ui";
 import { entra } from "./actions";
 
 const camp = "mt-1.5 h-11 w-full rounded-xl border border-linia bg-white px-3.5 outline-none focus:border-granat";
@@ -26,7 +26,7 @@ export function EntraForm({ torna }: { torna: string }) {
           {t("error")}
         </p>
       )}
-      <Button type="submit" disabled={pendent} className="w-full">
+      <Button type="submit" loading={pendent} className="w-full">
         {pendent ? t("entrant") : t("entra")}
       </Button>
     </form>

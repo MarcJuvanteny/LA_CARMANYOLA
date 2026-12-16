@@ -6,7 +6,7 @@ import { demanaCampanya, reescriuCampanya, reintentaPeticio } from "@/app/panel/
 import { useTranslations } from "next-intl";
 import { Isotip } from "@/components/brand/Isotip";
 import { usePanelState, type Resolucio } from "@/components/panel/PanelState";
-import { AiCard, AiEyebrow, Button, Card, NumberedList, PageHeader, cx } from "@/components/panel/ui";
+import { AiCard, AiEyebrow, Button, Card, NumberedList, PageHeader, cx } from "@/components/ui";
 import type { Campanya, To } from "@/lib/data/campanyes";
 import type { Idioma } from "@/lib/data/carta";
 import { percent } from "@/lib/format";
@@ -126,7 +126,7 @@ export function CampanyesView({ campanyes, peticions, inicial, exemple }: Props)
             />
             <p className="text-[0.82rem]">{t("demanaNota")}</p>
             <div className="flex flex-wrap gap-2">
-              <Button type="submit" disabled={enviant}>
+              <Button type="submit" loading={enviant}>
                 {enviant ? t("iaPreparant") : t("demanaEnvia")}
               </Button>
               <Button variant="ghost" onClick={() => setDemanant(false)}>

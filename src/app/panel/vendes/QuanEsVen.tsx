@@ -11,7 +11,7 @@ import {
   NumberedList,
   TableWrap,
   cx,
-} from "@/components/panel/ui";
+} from "@/components/ui";
 
 // Escala seqüencial d'un sol to: granat amb opacitat (/10, /30, /75, /100), relativa a la franja amb més comandes.
 function escala(v: number, max: number) {

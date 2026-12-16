@@ -2,7 +2,7 @@
 
 import { Fragment, useMemo, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { AiCard, AiEyebrow, Button, Card, CardTitle, PageHeader, Segmented, cx } from "@/components/panel/ui";
+import { AiCard, AiEyebrow, Button, Card, CardTitle, PageHeader, Segmented, cx } from "@/components/ui";
 import type { Idioma } from "@/lib/data/carta";
 import { paraulesProhibides, situacions, type SeccioVeu, type Situacio } from "@/lib/data/veu";
 import { desaVeu } from "@/app/panel/actions";
@@ -157,7 +157,7 @@ export function VeuView({ inicial }: { inicial: SeccioVeu[] }) {
                   { value: "en", label: "English" },
                 ]}
               />
-              <Button onClick={prova} disabled={pendent}>
+              <Button onClick={prova} loading={pendent}>
                 {pendent ? t("escrivint") : t("prova")}
               </Button>
             </div>

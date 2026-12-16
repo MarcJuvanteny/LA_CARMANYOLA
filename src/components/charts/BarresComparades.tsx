@@ -1,4 +1,4 @@
-import { cx } from "@/components/panel/ui";
+import { cx } from "@/components/ui";
 
 export interface Barra {
   etiqueta: string;

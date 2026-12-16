@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/panel/ui";
+import { Button } from "@/components/ui";
 
 /** Cuina sol tenir el full penjat a la paret: imprimeix només la producció (el menú del panell no surt). */
 export function ImprimeixCuina({ etiqueta }: { etiqueta: string }) {

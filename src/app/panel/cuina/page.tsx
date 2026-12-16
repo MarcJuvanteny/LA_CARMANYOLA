@@ -5,7 +5,7 @@ import { deDiaIso, diaComplet, local, majuscula } from "@/lib/dates";
 import { queQueda } from "@/lib/db/panel";
 import { supabaseServidor } from "@/lib/supabase/server";
 import { ImprimeixCuina } from "./ImprimeixCuina";
-import { ButtonLink, Card, CardTitle, PageHeader, Pill, TableWrap } from "@/components/panel/ui";
+import { ButtonLink, Card, CardTitle, PageHeader, Pill, TableWrap } from "@/components/ui";
 
 export const dynamic = "force-dynamic";
 
