@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { actualitzaPlat, creaPlat, pujaFoto, treuFoto, type CanvisPlat } from "@/app/panel/actions";
 import { Isotip } from "@/components/brand/Isotip";
 import { Button, Card, CardTitle, Dialog, Field, Input, PageHeader, Pill, Segmented, Select, Textarea, cx } from "@/components/ui";
-import { ALERGENS, CAMPS_NUTRICIO, nutricioValida, temporades, type Idioma, type Nutricio, type Plat, type Seccio, type Temporada } from "@/lib/data/carta";
+import { ALERGENS, CAMPS_NUTRICIO, llegeixPreu, nutricioValida, temporades, type ErrorPreu, type Idioma, type Nutricio, type Plat, type Seccio, type Temporada } from "@/lib/data/carta";
 import { euros } from "@/lib/format";
 import { QueQueda, type DadesQueQueda } from "./QueQueda";
 
@@ -251,6 +251,8 @@ function Fitxa({
   onArxiva: () => void;
 }) {
   const t = useTranslations("panel.carta");
+  const [nom, setNom] = useState(plat.nom);
+  const [errorNom, setErrorNom] = useState(false);
   const [idioma, setIdioma] = useState<Idioma>("ca");
   const [confirma, setConfirma] = useState(false);
 
@@ -259,21 +261,25 @@ function Fitxa({
       <div className="space-y-4">
         <Foto plat={plat} fotoFitxa={fotoFitxa} onCanvi={(imatge) => onCanvi({ imatge }, false)} />
 
-        <Field label={t("nom")} id="nom" note={t("nomCatala")}>
+        {/* Un nom buit no es desa: el plat es queda amb l'últim nom bo i l'amo veu per què. */}
+        <Field label={t("nom")} id="nom" note={t("nomCatala")} error={errorNom ? t("errorNom") : undefined}>
           <Input
-            id="nom"
-            value={plat.nom}
+            value={nom}
             maxLength={60}
-            onChange={(e) => onCanvi({ nom: e.target.value }, false)}
-            onBlur={() => onCanvi({ nom: plat.nom })}
+            onChange={(e) => {
+              setNom(e.target.value);
+              if (e.target.value.trim()) {
+                setErrorNom(false);
+                onCanvi({ nom: e.target.value }, false);
+              }
+            }}
+            onBlur={() => (nom.trim() ? onCanvi({ nom: plat.nom }) : setErrorNom(true))}
             className="font-medium"
           />
         </Field>
 
         <div className="grid grid-cols-2 gap-3">
-          <Field label={t("preu")} id="preu">
-            <PreuInput centims={plat.preu} onChange={(preu) => onCanvi({ preu }, false)} onCommit={() => onCanvi({ preu: plat.preu })} />
-          </Field>
+          <PreuInput centims={plat.preu} onChange={(preu) => onCanvi({ preu }, false)} onCommit={() => onCanvi({ preu: plat.preu })} />
           <Field label={t("temporada")} id="temporada">
             <Select id="temporada" value={plat.temporada} onChange={(e) => onCanvi({ temporada: e.target.value as Temporada })}>
               {temporades.map((tp) => (
@@ -491,26 +497,37 @@ function NutricioCamps({ nutricio, onDesa }: { nutricio?: Nutricio; onDesa: (n: 
   );
 }
 
+/** Preu en euros: es desa mentre és vàlid; si queda buit o mal escrit, no es desa i es diu per què en sortir del camp. */
 function PreuInput({ centims, onChange, onCommit }: { centims: number; onChange: (c: number) => void; onCommit: () => void }) {
+  const t = useTranslations("panel.carta");
   const [text, setText] = useState((centims / 100).toFixed(2).replace(".", ","));
+  const [error, setError] = useState<ErrorPreu | null>(null);
   return (
-    <div className="relative">
-      <Input
-        id="preu"
-        inputMode="decimal"
-        value={text}
-        onChange={(e) => {
-          setText(e.target.value);
-          const v = Number(e.target.value.replace(",", "."));
-          if (Number.isFinite(v) && v >= 0) onChange(Math.round(v * 100));
-        }}
-        onBlur={onCommit}
-        className="pr-8 tabular-nums"
-      />
-      <span aria-hidden className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-suau">
-        €
-      </span>
-    </div>
+    <Field label={t("preu")} id="preu" error={error ? t(`errorPreu.${error}`) : undefined}>
+      <div className="relative">
+        <Input
+          inputMode="decimal"
+          value={text}
+          onChange={(e) => {
+            setText(e.target.value);
+            const r = llegeixPreu(e.target.value);
+            if ("centims" in r) {
+              setError(null);
+              onChange(r.centims);
+            }
+          }}
+          onBlur={() => {
+            const r = llegeixPreu(text);
+            if ("error" in r) setError(r.error);
+            else onCommit();
+          }}
+          className="pr-8 tabular-nums"
+        />
+        <span aria-hidden className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-suau">
+          €
+        </span>
+      </div>
+    </Field>
   );
 }
 

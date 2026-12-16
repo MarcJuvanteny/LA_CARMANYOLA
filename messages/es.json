@@ -739,10 +739,16 @@
       },
       "nota": "Las salsas siempre van aparte. El Dinar: cualquier carmanyola con bebida o postre.",
       "preu": "Precio",
+      "errorPreu": {
+        "buit": "Escribe el precio, por ejemplo 12,50.",
+        "format": "Este precio no es válido. Escríbelo así: 12,50.",
+        "maxim": "El precio máximo es 1.000 €."
+      },
       "descripcio": "Descripción",
       "idioma": "Idioma",
       "senseDescripcio": "Sin descripción",
       "nomCatala": "El nombre del plato siempre se muestra en catalán.",
+      "errorNom": "El plato necesita un nombre. Mientras tanto se mantiene el anterior.",
       "temporada": "Temporada",
       "alergens": "Alérgenos",
       "errorDesa": "No se ha podido guardar el último cambio. Vuelve a probar.",

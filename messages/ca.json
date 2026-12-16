@@ -357,10 +357,16 @@
       },
       "nota": "Les salses sempre van a part. El Dinar: qualsevol carmanyola amb beguda o postre.",
       "preu": "Preu",
+      "errorPreu": {
+        "buit": "Escriu el preu, per exemple 12,50.",
+        "format": "Aquest preu no és vàlid. Escriu-lo així: 12,50.",
+        "maxim": "El preu màxim és 1.000 €."
+      },
       "descripcio": "Descripció",
       "idioma": "Idioma",
       "senseDescripcio": "Sense descripció",
       "nomCatala": "El nom del plat sempre es mostra en català.",
+      "errorNom": "El plat necessita un nom. Mentrestant es manté l'anterior.",
       "temporada": "Temporada",
       "alergens": "Al·lèrgens",
       "errorDesa": "No s'ha pogut desar l'últim canvi. Torna-ho a provar.",

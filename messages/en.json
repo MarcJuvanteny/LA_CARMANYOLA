@@ -739,10 +739,16 @@
       },
       "nota": "Sauces always come on the side. El Dinar: any carmanyola with a drink or dessert.",
       "preu": "Price",
+      "errorPreu": {
+        "buit": "Enter the price, for example 12,50.",
+        "format": "This price isn't valid. Write it like this: 12,50.",
+        "maxim": "The maximum price is €1,000."
+      },
       "descripcio": "Description",
       "idioma": "Language",
       "senseDescripcio": "No description",
       "nomCatala": "The dish name is always shown in Catalan.",
+      "errorNom": "The dish needs a name. The previous one is kept meanwhile.",
       "temporada": "Season",
       "alergens": "Allergens",
       "errorDesa": "The last change couldn't be saved. Try again.",
