@@ -13,7 +13,7 @@
     color: var(--color-granat);
   }
   .web a:not([class]):hover {
-    color: #4f0e08;
+    color: var(--color-brand-hover);
   }
 
   .tex-granat {
