@@ -13,7 +13,7 @@ import { IDIOMES } from "@/i18n/idiomes";
 import { hora } from "@/lib/dates";
 import { useEstatEnDirecte } from "./EnDirecte";
 import { PROPOSTES, usePanelState } from "./PanelState";
-import { Badge, Pill, cx } from "./ui";
+import { Badge, Pill, cx } from "@/components/ui";
 
 const items = [
   { href: "/panel", key: "resum" },

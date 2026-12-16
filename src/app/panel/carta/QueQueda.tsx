@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { reescriuQueQueda } from "@/app/panel/accions-ia";
 import { Isotip } from "@/components/brand/Isotip";
 import { PROPOSTES, usePanelState } from "@/components/panel/PanelState";
-import { Button, Card, cx } from "@/components/panel/ui";
+import { Button, Card, cx } from "@/components/ui";
 import { percent } from "@/lib/format";
 
 const AVIS = PROPOSTES.queQueda[0];

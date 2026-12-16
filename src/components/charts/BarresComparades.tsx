@@ -1,4 +1,4 @@
-import { cx } from "@/components/panel/ui";
+import { cx } from "@/components/ui";
 
 export interface Barra {
   etiqueta: string;
@@ -17,7 +17,7 @@ interface Props {
 }
 
 /**
- * Barres aparellades: el període actual (granat) amb el context de l'anterior (rosa).
+ * Barres aparellades: el període actual (granat) amb el context de l'anterior (granat/30).
  * Etiqueta directa només a la barra actual; la resta, al tooltip i a la taula oculta.
  */
 export function BarresComparades({
@@ -35,14 +35,14 @@ export function BarresComparades({
       <div className="flex items-end justify-around gap-2" style={{ height: alcada + 28 }} aria-hidden>
         {dades.map((d) => (
           <div key={d.etiqueta} className="group relative flex h-full flex-1 flex-col items-center justify-end">
-            <div className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 hidden -translate-x-1/2 whitespace-nowrap rounded-lg bg-tinta px-2.5 py-1.5 text-xs text-white shadow-lg group-hover:block">
+            <div className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 hidden -translate-x-1/2 whitespace-nowrap rounded-lg bg-tinta px-2.5 py-1.5 text-xs text-white shadow-floating group-hover:block">
               <span className="font-semibold">{d.etiqueta}</span> · {llegendaActual}: {format(d.actual)}
               <br />
               {llegendaAnterior}: {format(d.anterior)}
             </div>
             <div className="flex items-end gap-[3px]">
               <span
-                className="w-[clamp(10px,2.4vw,30px)] rounded-t bg-rosa"
+                className="w-[clamp(10px,2.4vw,30px)] rounded-t bg-granat/30"
                 style={{ height: Math.max(2, (d.anterior / max) * alcada) }}
               />
               <span className="relative flex w-[clamp(10px,2.4vw,30px)] flex-col items-center">

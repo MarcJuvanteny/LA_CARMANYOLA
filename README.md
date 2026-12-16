@@ -66,7 +66,8 @@ A més, a la IA no li arriba cap dada personal dels clients: només xifres agreg
 | Per a què | Què |
 |---|---|
 | Web i panell | [Next.js](https://nextjs.org) i TypeScript |
-| Estils | Tailwind CSS |
+| Estils | Tailwind CSS, amb els tokens de disseny a [`src/styles/tokens.css`](src/styles/tokens.css) |
+| Components | La Carmanyola UI, documentada amb [Storybook](https://storybook.js.org) |
 | Idiomes | next-intl (català, castellà i anglès) |
 | Base de dades, usuaris i fitxers | [Supabase](https://supabase.com) (Postgres) |
 | Pagaments | Stripe, en mode de prova |
@@ -115,6 +116,40 @@ Per publicar-lo a internet, i per als detalls del simulador i de la IA, mira [`d
 
 ---
 
+## Component library
+
+The back office is built on its own component library, **La Carmanyola UI**: 14 hand-built components (buttons, cards, form fields, dialogs, meters…) with no UI framework underneath. Each one is documented in Storybook with every variant and state, live controls, and a line saying which screen of the app uses it.
+
+**👉 Live:** _link coming soon_ <!-- TODO: replace with the Vercel URL, e.g. [la-carmanyola-ui.vercel.app](https://la-carmanyola-ui.vercel.app) -->
+
+![La Carmanyola UI in Storybook: the design tokens page, with the 9 brand colours.](docs/img/storybook-tokens.png)
+
+- **9 colours.** The palette was audited and reduced from 14 to 9. Light versions are opacity tints of those colours, never new ones.
+- **One source of truth.** Colour, type, spacing, radius and shadow live in [`src/styles/tokens.css`](src/styles/tokens.css). Tailwind generates the utilities from it, and the Storybook tokens page reads it directly.
+- **Accessible.** Every story passes the automated accessibility check (axe) with no violations, and the contrast of each colour pair is computed on the tokens page.
+
+Run it locally:
+
+```bash
+npm install
+npm run storybook        # opens http://localhost:6006
+npm run build-storybook  # static site in storybook-static/
+```
+
+Deploying it to Vercel: [`docs/OPERACIONS.md`](docs/OPERACIONS.md#storybook).
+
+### En català
+
+El panell està fet amb una biblioteca de components pròpia, **La Carmanyola UI**: 14 components (botons, targetes, camps de formulari, finestres, indicadors…), tots fets a mà, sense cap llibreria de components al darrere. Cada un està documentat a Storybook amb totes les variants i estats, els controls per canviar-ne les propietats i una línia que diu a quina pantalla de l'app es fa servir.
+
+- **9 colors.** La paleta es va revisar i va passar de 14 a 9 colors. Les versions clares són opacitats d'aquests colors, mai colors nous.
+- **Una sola font de veritat.** Colors, tipografia, espais, radis i ombres són a [`src/styles/tokens.css`](src/styles/tokens.css). Tailwind en fa les classes i la pàgina de tokens de Storybook el llegeix directament.
+- **Accessible.** Cada història passa la revisió automàtica d'accessibilitat (axe) sense errors, i el contrast de cada parella de colors es calcula a la mateixa pàgina.
+
+Per obrir-la en local, `npm run storybook`; per publicar-la, mira [`docs/OPERACIONS.md`](docs/OPERACIONS.md#storybook).
+
+---
+
 ## Decisions que val la pena explicar
 
 - **Un restaurant que sembla viu.** El simulador genera comandes noves cada pocs minuts amb patrons amagats (els dimarts al vespre són fluixos, el fricandó puja quan plou, hi ha un pic a la Castanyada), fent servir el temps real de Barcelona i el calendari de festius. Així el panell sempre té dades d'avui i la IA té coses a trobar.
@@ -132,3 +167,5 @@ Per publicar-lo a internet, i per als detalls del simulador i de la IA, mira [`d
 - [`docs/CARTA.md`](docs/CARTA.md): la carta, plat per plat.
 - [`docs/cas-estudi.md`](docs/cas-estudi.md): el cas d'estudi i el guió del vídeo.
 - [`docs/OPERACIONS.md`](docs/OPERACIONS.md): els detalls tècnics per mantenir-lo.
+- [`src/components/ui/`](src/components/ui/): la biblioteca de components, amb una història de Storybook al costat de cada component.
+- [`src/styles/tokens.css`](src/styles/tokens.css): els tokens de disseny.

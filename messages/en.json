@@ -624,7 +624,7 @@
       "triaCanal": "Choose at least one channel",
       "programada": "Approved and scheduled: {quan}",
       "desfes": "Undo",
-      "resum": "{clients} customers · {tornat} came back",
+      "resum": "{clients} customers · {punts} pts vs. no message",
       "destinataris": "Recipients",
       "hanTornat": "Came back",
       "control": "Control group",
@@ -633,7 +633,9 @@
       "atribucio": "A customer counts as coming back thanks to the campaign if they order within 14 days of sending. It's compared with a control group that didn't get the alert.",
       "enviat": "The message sent",
       "walletCurt": "Wallet",
-      "correuCurt": "Email ({n})"
+      "correuCurt": "Email ({n})",
+      "efecte": "Effect of the message",
+      "punts": "{punts} pts"
     },
     "queQueda": {
       "titol": "The Què Queda hour",
@@ -737,10 +739,16 @@
       },
       "nota": "Sauces always come on the side. El Dinar: any carmanyola with a drink or dessert.",
       "preu": "Price",
+      "errorPreu": {
+        "buit": "Enter the price, for example 12,50.",
+        "format": "This price isn't valid. Write it like this: 12,50.",
+        "maxim": "The maximum price is €1,000."
+      },
       "descripcio": "Description",
       "idioma": "Language",
       "senseDescripcio": "No description",
       "nomCatala": "The dish name is always shown in Catalan.",
+      "errorNom": "The dish needs a name. The previous one is kept meanwhile.",
       "temporada": "Season",
       "alergens": "Allergens",
       "errorDesa": "The last change couldn't be saved. Try again.",

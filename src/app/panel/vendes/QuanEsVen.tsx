@@ -11,14 +11,14 @@ import {
   NumberedList,
   TableWrap,
   cx,
-} from "@/components/panel/ui";
+} from "@/components/ui";
 
-// Escala seqüencial d'un sol to (granat), relativa a la franja amb més comandes.
+// Escala seqüencial d'un sol to: granat amb opacitat (/10, /30, /75, /100), relativa a la franja amb més comandes.
 function escala(v: number, max: number) {
   const r = max ? v / max : 0;
-  if (r <= 0.2) return "bg-rosa-clar text-granat";
-  if (r <= 0.45) return "bg-rosa text-granat";
-  if (r <= 0.75) return "bg-terra text-white";
+  if (r <= 0.2) return "bg-granat/10 text-granat";
+  if (r <= 0.45) return "bg-granat/30 text-granat";
+  if (r <= 0.75) return "bg-granat/75 text-white";
   return "bg-granat text-white";
 }
 
@@ -53,9 +53,9 @@ export function QuanEsVen({ dies, franges, comandes: comandesPerFranja, fluixes:
             <CardTitle>{t("perFranja")}</CardTitle>
             <div className="flex items-center gap-1.5 text-[0.78rem] text-suau" aria-hidden>
               {t("poques")}
-              <span className="size-3.5 rounded-[3px] bg-rosa-clar" />
-              <span className="size-3.5 rounded-[3px] bg-rosa" />
-              <span className="size-3.5 rounded-[3px] bg-terra" />
+              <span className="size-3.5 rounded-[3px] bg-granat/10" />
+              <span className="size-3.5 rounded-[3px] bg-granat/30" />
+              <span className="size-3.5 rounded-[3px] bg-granat/75" />
               <span className="size-3.5 rounded-[3px] bg-granat" />
               {t("moltes")}
             </div>
@@ -113,7 +113,7 @@ export function QuanEsVen({ dies, franges, comandes: comandesPerFranja, fluixes:
       <Card className="mt-5">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <CardTitle>{t("previsio")}</CardTitle>
-          <Llegenda items={[{ label: t("previsioIa"), className: "bg-rosa" }]} />
+          <Llegenda items={[{ label: t("previsioIa"), className: "bg-granat/30" }]} />
         </div>
         <div className="flex h-[230px] items-end justify-around gap-3" aria-hidden>
           {previsio.map((p) => {
@@ -125,7 +125,7 @@ export function QuanEsVen({ dies, franges, comandes: comandesPerFranja, fluixes:
                 </div>
                 <span className="mb-1.5 text-[0.78rem]">{p.base}</span>
                 <div className="flex w-[clamp(28px,5vw,52px)] flex-col">
-                  <span className="rounded-t bg-rosa" style={{ height: (p.base / maxPrev) * alt }} />
+                  <span className="rounded-t bg-granat/30" style={{ height: (p.base / maxPrev) * alt }} />
                 </div>
               </div>
             );

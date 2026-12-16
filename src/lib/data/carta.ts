@@ -308,3 +308,18 @@ export const plats: Plat[] = [
 export const SUPLEMENT_DINAR = 200;
 
 export const seccions: Seccio[] = ["casa", "fes", "acompanyar", "postres", "begudes"];
+
+/** Preu màxim d'un plat, en cèntims (el mateix límit que comprova el servidor). */
+export const PREU_MAXIM = 100_000;
+
+export type ErrorPreu = "buit" | "format" | "maxim";
+
+/** Llegeix el preu que escriu l'amo ("12,50", "12.5", "9") en cèntims, o diu per què no és vàlid. */
+export function llegeixPreu(text: string): { centims: number } | { error: ErrorPreu } {
+  const net = text.trim();
+  if (!net) return { error: "buit" };
+  if (!/^\d+([.,]\d*)?$/.test(net)) return { error: "format" };
+  const centims = Math.round(Number(net.replace(",", ".")) * 100);
+  if (centims > PREU_MAXIM) return { error: "maxim" };
+  return { centims };
+}

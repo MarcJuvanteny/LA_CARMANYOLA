@@ -1,0 +1,19 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Foundations/Introduction" />
+
+# La Carmanyola UI
+
+The component library behind the back office of **La Carmanyola**, a Catalan takeaway kitchen in Poblenou.
+The owner uses it every day to run the menu, orders, campaigns and sales. Every component here is used in
+production, and each page says where. React 19, Next.js 16, TypeScript and Tailwind CSS v4, with no UI framework underneath.
+
+## 9 colours
+
+The palette was **audited and reduced from 14 to 9 colours**. All values, including type, spacing, radius and shadow,
+live in one file, `src/styles/tokens.css`. The [Design tokens](?path=/docs/foundations-design-tokens--docs) page reads it directly.
+
+## Light versions are opacity tints
+
+There are no "light" colours. When the UI needs a lighter version, it uses a palette colour at a set opacity,
+never a new hex value: `granat/10` for error messages, `granat/30` for the previous period in charts, `verd/15` for a status background.

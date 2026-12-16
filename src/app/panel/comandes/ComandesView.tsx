@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { Button, Card, CardTitle, PageHeader, Pill } from "@/components/panel/ui";
+import { Button, Card, CardTitle, PageHeader, Pill } from "@/components/ui";
 import { euros } from "@/lib/format";
 import { faixaLocal } from "./actions";
 
@@ -56,7 +56,7 @@ export function ComandesView({ comandes }: { comandes: ComandaPanell[] }) {
               {t("nom")}
               <input value={nom} onChange={(e) => setNom(e.target.value)} className="h-11 rounded-xl border border-linia bg-white px-4" />
             </label>
-            <Button type="submit" disabled={creant}>
+            <Button type="submit" loading={creant}>
               {t("creaFaixa")}
             </Button>
           </form>

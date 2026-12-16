@@ -19,7 +19,7 @@ import {
   TableWrap,
   td,
   th,
-} from "@/components/panel/ui";
+} from "@/components/ui";
 import { euros, nombre, percent } from "@/lib/format";
 import type { DadesVendes, Periode } from "@/lib/data/vendes";
 import { CalaixIA } from "@/components/panel/CalaixIA";
@@ -88,7 +88,7 @@ export function VendesView({ dades, franges }: { dades: Record<Periode, DadesVen
             <Llegenda
               items={[
                 { label: t(`llegenda.${periode}.actual`), className: "bg-granat" },
-                { label: t(`llegenda.${periode}.anterior`), className: "bg-rosa" },
+                { label: t(`llegenda.${periode}.anterior`), className: "bg-granat/30" },
               ]}
             />
           </div>
@@ -105,7 +105,7 @@ export function VendesView({ dades, franges }: { dades: Record<Periode, DadesVen
           <CardTitle>{t("perCanal")}</CardTitle>
           <div className="mt-5 flex h-3 gap-[2px] overflow-hidden rounded-full" aria-hidden>
             <span className="bg-granat" style={{ width: `${(d.canal.web / total) * 100}%` }} />
-            <span className="flex-1 bg-rosa" />
+            <span className="flex-1 bg-granat/30" />
           </div>
           <dl className="mt-5 text-[0.92rem]">
             <div className="flex items-center justify-between gap-3 border-b border-linia pb-3.5">
@@ -119,7 +119,7 @@ export function VendesView({ dades, franges }: { dades: Record<Periode, DadesVen
             </div>
             <div className="flex items-center justify-between gap-3 border-b border-linia py-3.5">
               <dt className="flex items-center gap-2">
-                <span aria-hidden className="size-2.5 rounded-full bg-rosa" />
+                <span aria-hidden className="size-2.5 rounded-full bg-granat/30" />
                 {t("plataformes")}
               </dt>
               <dd>

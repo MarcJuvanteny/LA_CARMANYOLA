@@ -17,7 +17,7 @@ export function ResumConfirmada({ comanda }: { comanda: ComandaPublica }) {
           </svg>
         </span>
         <h1 className="m-0 text-[30px] tracking-[-.02em]">{t("confirmada")}</h1>
-        <p className="m-0 inline-flex items-center gap-2 rounded-full bg-verd-clar px-3.5 py-1.5 text-[13px] font-medium">
+        <p className="m-0 inline-flex items-center gap-2 rounded-full bg-verd/15 px-3.5 py-1.5 text-[13px] font-medium">
           <span className="size-2 rounded-full bg-verd" aria-hidden="true" />
           {t("rebuda")}
         </p>

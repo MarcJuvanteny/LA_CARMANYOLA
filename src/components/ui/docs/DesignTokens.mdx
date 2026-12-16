@@ -1,0 +1,71 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ContrastPairs, FontFamilies, LineHeights, Palette, Radii, SemanticColors, Shadows, Spacing, Tints, TypeScale, Weights } from "./TokenBlocks";
+
+<Meta title="Foundations/Design tokens" />
+
+# Design tokens
+
+Everything on this page is read from **`src/styles/tokens.css`**, the single source of truth. Nothing is copied by hand:
+change a value there and both the app and this page follow.
+
+> **Palette audited and reduced from 14 to 9 colours.**
+> Illustration colours are artwork and are not part of the UI palette.
+
+## Colour
+
+### Brand palette
+
+<Palette />
+
+### Light versions are opacity tints
+
+There are no "light" colours in the palette. When the UI needs a lighter version, it uses a colour from the palette at a set opacity
+(`bg-granat/10`), never a new hex value. These are the tints the app uses:
+
+<Tints />
+
+### Semantic colours
+
+What a colour is *for*. Components use these names, so a role can change colour in one place.
+
+<SemanticColors />
+
+### Contrast
+
+The text-on-background pairs the app relies on. Ratios are computed from the token values (WCAG 2.x; AA needs 4.5:1 for body text).
+
+<ContrastPairs />
+
+## Typography
+
+### Families
+
+Redgato (display) is only ever used at weight 400. The body font carries everything else.
+
+<FontFamilies />
+
+### Sizes
+
+<TypeScale />
+
+### Weights
+
+<Weights />
+
+### Line heights & tracking
+
+<LineHeights />
+
+## Spacing
+
+One base value, `--spacing`. Tailwind multiplies it: `p-5` is 5 × 0.25rem = 1.25rem. These are the steps the components use.
+
+<Spacing />
+
+## Radius
+
+<Radii />
+
+## Shadow
+
+<Shadows />

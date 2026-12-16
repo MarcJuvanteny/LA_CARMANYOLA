@@ -18,9 +18,9 @@ import {
   cx,
   td,
   th,
-} from "@/components/panel/ui";
+  Dialog,
+} from "@/components/ui";
 import { CalaixIA } from "@/components/panel/CalaixIA";
-import { Finestra } from "@/components/panel/Finestra";
 import { PARAULES_CARNET, type Client, type Segment } from "@/lib/data/clients";
 
 const VISIBLES = 8;
@@ -33,6 +33,7 @@ interface Props {
 
 export function ClientsView({ clients, recompte, ia }: Props) {
   const t = useTranslations("panel.clients");
+  const tPanel = useTranslations("panel");
   const [segment, setSegment] = useState<Segment>("risc");
   const [visibles, setVisibles] = useState(VISIBLES);
 
@@ -161,7 +162,7 @@ export function ClientsView({ clients, recompte, ia }: Props) {
         </CalaixIA>
       )}
 
-      <Finestra obert={!!actual} titol={actual?.nom ?? ""} onTanca={() => setObert(null)} accions={actual && <Pill>{t("complets", { n: actual.carnets })}</Pill>}>
+      <Dialog open={!!actual} title={actual?.nom ?? ""} onClose={() => setObert(null)} closeLabel={tPanel("tanca")} actions={actual && <Pill>{t("complets", { n: actual.carnets })}</Pill>}>
         {actual && (
           <div className="space-y-6">
             <dl className="grid grid-cols-2 gap-3">
@@ -199,7 +200,7 @@ export function ClientsView({ clients, recompte, ia }: Props) {
             </div>
           </div>
         )}
-      </Finestra>
+      </Dialog>
     </>
   );
 }

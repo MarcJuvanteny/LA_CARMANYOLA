@@ -22,7 +22,7 @@ vi.mock("@/lib/sim/db", () => ({
 }));
 vi.mock("next/server", () => ({ after: (f: () => Promise<void>) => void f() }));
 
-import { conservaVariables, esCampanya, esMissatges, fetsNegoci } from "./campanyes";
+import { conservaVariables, esCampanya, esMissatges, esTextosAmo, fetsNegoci } from "./campanyes";
 import { netejaText } from "./gemini";
 import { ambIA } from "./memoria";
 import { esTargeta } from "./prompts";
@@ -60,6 +60,15 @@ describe("validadors de les respostes del model", () => {
     expect(esCampanya({ ...bona, tipus: "descompte" })).toBe(false);
     expect(esCampanya({ ...bona, hora: "a les 11" })).toBe(false);
     expect(esCampanya({ ...bona, dia: 2.5 })).toBe(false);
+  });
+
+  it("la traducció per a l'amo és opcional i només es fa servir sencera", () => {
+    const tr = { titol: "T", perQue: ["a", "b"], motiuHora: "m", etiquetaSenseExtra: "e" };
+    expect(esTextosAmo(tr, 2)).toBe(true);
+    // Un punt de menys que l'original: no quadraria amb el català, es descarta.
+    expect(esTextosAmo({ ...tr, perQue: ["a"] }, 2)).toBe(false);
+    expect(esTextosAmo({ ...tr, titol: 3 }, 2)).toBe(false);
+    expect(esTextosAmo(undefined, 2)).toBe(false);
   });
 });
 

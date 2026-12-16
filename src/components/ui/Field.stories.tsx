@@ -1,0 +1,115 @@
+import { useState } from "react";
+import preview from "../../../.storybook/preview";
+import { llegeixPreu, type ErrorPreu } from "@/lib/data/carta";
+import { Field, Input, Select, Textarea } from "./Field";
+
+const meta = preview.meta({
+  title: "Components/Field",
+  component: Field,
+  subcomponents: { Input, Select, Textarea },
+  parameters: { docs: { subtitle: "Used in the app: Dish editor (name, price, season, section, description, nutrition) and the new-dish form." } },
+  args: { label: "Nom", id: "nom", note: undefined, error: undefined, children: null },
+  argTypes: { note: { control: "text" }, error: { control: "text" }, children: { control: false } },
+  decorators: [(Story) => <div className="max-w-sm">{Story()}</div>],
+  render: (args) => (
+    <Field {...args}>
+      <Input defaultValue="Fricandó amb bolets" className="font-medium" />
+    </Field>
+  ),
+});
+
+/** Label and text input. The label is linked to the control; the Input picks up the Field's id by itself. */
+export const Default = meta.story({});
+
+/** A note under the control, read by screen readers together with the field. */
+export const WithNote = meta.story({ args: { note: "El nom del plat sempre es mostra en català." } });
+
+/** Error: the control is `aria-invalid`, the border stays maroon and the message is announced (`role="alert"`). */
+export const WithError = meta.story({
+  args: { label: "Preu", id: "preu", error: "Aquest preu no és vàlid. Escriu-lo així: 12,50." },
+  render: (args) => (
+    <Field {...args}>
+      <Input defaultValue="12,5a" inputMode="decimal" className="tabular-nums" />
+    </Field>
+  ),
+});
+
+/** Native select, so phones show their own picker. */
+export const WithSelect = meta.story({
+  args: { label: "Temporada", id: "temporada" },
+  render: (args) => (
+    <Field {...args}>
+      <Select defaultValue="tardor">
+        <option value="tot l'any">Tot l’any</option>
+        <option value="tardor">Tardor</option>
+        <option value="hivern">Hivern</option>
+      </Select>
+    </Field>
+  ),
+});
+
+export const WithTextarea = meta.story({
+  args: { label: "Descripció", id: "descripcio" },
+  render: (args) => (
+    <Field {...args}>
+      <Textarea rows={3} defaultValue="Vedella estofada a foc lent amb moixernons i una picada d’ametlla." />
+    </Field>
+  ),
+});
+
+export const Disabled = meta.story({
+  args: { label: "Secció", id: "seccio-off", note: "Els plats arxivats no es poden moure de secció." },
+  render: (args) => (
+    <Field {...args}>
+      <Select disabled defaultValue="casa">
+        <option value="casa">De la casa</option>
+      </Select>
+    </Field>
+  ),
+});
+
+const missatges: Record<ErrorPreu, string> = {
+  buit: "Escriu el preu, per exemple 12,50.",
+  format: "Aquest preu no és vàlid. Escriu-lo així: 12,50.",
+  maxim: "El preu màxim és 1.000 €.",
+};
+
+/**
+ * The real price rule from the dish editor (`llegeixPreu`): try leaving it empty, typing "12,5a" or "2000".
+ * The error appears when you leave the field and disappears as soon as the value is valid.
+ */
+export const PriceValidation = meta.story({
+  args: { label: "Preu", id: "preu-viu" },
+  render: function Render(args) {
+    const [text, setText] = useState("12,50");
+    const [error, setError] = useState<ErrorPreu | null>(null);
+    const r = llegeixPreu(text);
+    return (
+      <div className="space-y-3">
+        <Field {...args} error={error ? missatges[error] : undefined}>
+          <div className="relative">
+            <Input
+              inputMode="decimal"
+              value={text}
+              onChange={(e) => {
+                setText(e.target.value);
+                if ("centims" in llegeixPreu(e.target.value)) setError(null);
+              }}
+              onBlur={() => {
+                const res = llegeixPreu(text);
+                setError("error" in res ? res.error : null);
+              }}
+              className="pr-8 tabular-nums"
+            />
+            <span aria-hidden className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-muted">
+              €
+            </span>
+          </div>
+        </Field>
+        <p className="text-hint text-muted">
+          Es desaria: <span className="xifra">{"centims" in r ? `${r.centims} cèntims` : "res (es manté l’anterior)"}</span>
+        </p>
+      </div>
+    );
+  },
+});

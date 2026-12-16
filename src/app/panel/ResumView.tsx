@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { BarresComparades, Llegenda } from "@/components/charts/BarresComparades";
 import { usePanelState } from "@/components/panel/PanelState";
-import { AiCard, AiEyebrow, ButtonLink, Card, CardTitle, Meter, PageHeader, Pill, StatCard, cx } from "@/components/panel/ui";
+import { AiCard, AiEyebrow, ButtonLink, Card, CardTitle, Meter, PageHeader, Pill, StatCard, cx } from "@/components/ui";
 import type { Ingredient } from "@/lib/data/padro";
 import type { DadesVendes } from "@/lib/data/vendes";
 import type { DadesCarnet } from "@/lib/db/panel";
@@ -126,7 +126,7 @@ export function ResumView({ avui, setmana, ara, queden, empadronats, carnet: cb,
             <Llegenda
               items={[
                 { label: t("aquesta"), className: "bg-granat" },
-                { label: t("passada"), className: "bg-rosa" },
+                { label: t("passada"), className: "bg-granat/30" },
               ]}
             />
           </div>

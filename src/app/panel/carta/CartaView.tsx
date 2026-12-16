@@ -5,10 +5,9 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { actualitzaPlat, creaPlat, pujaFoto, treuFoto, type CanvisPlat } from "@/app/panel/actions";
 import { Isotip } from "@/components/brand/Isotip";
-import { Button, Card, CardTitle, PageHeader, Pill, Segmented, cx } from "@/components/panel/ui";
-import { ALERGENS, CAMPS_NUTRICIO, nutricioValida, temporades, type Idioma, type Nutricio, type Plat, type Seccio, type Temporada } from "@/lib/data/carta";
+import { Button, Card, CardTitle, Dialog, Field, Input, PageHeader, Pill, Segmented, Select, Textarea, cx } from "@/components/ui";
+import { ALERGENS, CAMPS_NUTRICIO, llegeixPreu, nutricioValida, temporades, type ErrorPreu, type Idioma, type Nutricio, type Plat, type Seccio, type Temporada } from "@/lib/data/carta";
 import { euros } from "@/lib/format";
-import { Finestra } from "@/components/panel/Finestra";
 import { QueQueda, type DadesQueQueda } from "./QueQueda";
 
 interface Props {
@@ -20,7 +19,6 @@ interface Props {
   fotosFitxa: Record<string, string>;
 }
 
-const camp = "w-full rounded-xl border border-linia bg-white px-3 text-[0.95rem] outline-none focus:border-granat";
 
 /** Del model de la pantalla a les columnes de `dishes`. */
 function aBaseDeDades(p: Partial<Plat>): Partial<CanvisPlat> {
@@ -39,6 +37,7 @@ function aBaseDeDades(p: Partial<Plat>): Partial<CanvisPlat> {
 
 export function CartaView({ plats: inicials, seccions, suplementDinar, queQueda, fotosFitxa }: Props) {
   const t = useTranslations("panel.carta");
+  const tPanel = useTranslations("panel");
   const router = useRouter();
   const [plats, setPlats] = useState(inicials);
   const actius = plats.filter((p) => !p.arxivat);
@@ -114,21 +113,19 @@ export function CartaView({ plats: inicials, seccions, suplementDinar, queQueda,
       {afegint && (
         <Card className="mb-5">
           <form onSubmit={crea} className="flex flex-wrap items-end gap-3">
-            <label className="min-w-[200px] flex-1">
-              <span className="eyebrow mb-1.5 block text-suau">{t("nom")}</span>
-              <input name="nom" required maxLength={60} autoFocus placeholder={t("nomPlaceholder")} className={cx(camp, "h-11")} />
-            </label>
-            <label>
-              <span className="eyebrow mb-1.5 block text-suau">{t("seccioLabel")}</span>
-              <select name="seccio" defaultValue="casa" className={cx(camp, "h-11")}>
+            <Field label={t("nom")} id="nou-nom" className="min-w-[200px] flex-1">
+              <Input id="nou-nom" name="nom" required maxLength={60} autoFocus placeholder={t("nomPlaceholder")} />
+            </Field>
+            <Field label={t("seccioLabel")} id="nou-seccio">
+              <Select id="nou-seccio" name="seccio" defaultValue="casa">
                 {seccions.map((s) => (
                   <option key={s} value={s}>
                     {t(`seccio.${s}`)}
                   </option>
                 ))}
-              </select>
-            </label>
-            <Button type="submit" disabled={creant}>
+              </Select>
+            </Field>
+            <Button type="submit" loading={creant}>
               {creant ? t("creant") : t("crea")}
             </Button>
             <Button variant="ghost" onClick={() => setAfegint(false)}>
@@ -140,7 +137,7 @@ export function CartaView({ plats: inicials, seccions, suplementDinar, queQueda,
       )}
 
       {error && (
-        <p role="alert" className="mb-5 rounded-2xl bg-rosa-clar p-4 text-sm font-semibold text-granat">
+        <p role="alert" className="mb-5 rounded-2xl bg-granat/10 p-4 text-sm font-semibold text-granat">
           {t("errorDesa")}
         </p>
       )}
@@ -218,7 +215,7 @@ export function CartaView({ plats: inicials, seccions, suplementDinar, queQueda,
           <p className="mt-6 text-[0.82rem] text-suau">{t("nota")}</p>
       </Card>
 
-      <Finestra obert={!!actual} titol={actual?.nom ?? ""} onTanca={tanca}>
+      <Dialog open={!!actual} title={actual?.nom ?? ""} onClose={tanca} closeLabel={tPanel("tanca")}>
         {actual && (
           <Fitxa
             key={actual.slug}
@@ -233,7 +230,7 @@ export function CartaView({ plats: inicials, seccions, suplementDinar, queQueda,
             }}
           />
         )}
-      </Finestra>
+      </Dialog>
     </>
   );
 }
@@ -254,6 +251,8 @@ function Fitxa({
   onArxiva: () => void;
 }) {
   const t = useTranslations("panel.carta");
+  const [nom, setNom] = useState(plat.nom);
+  const [errorNom, setErrorNom] = useState(false);
   const [idioma, setIdioma] = useState<Idioma>("ca");
   const [confirma, setConfirma] = useState(false);
 
@@ -262,41 +261,45 @@ function Fitxa({
       <div className="space-y-4">
         <Foto plat={plat} fotoFitxa={fotoFitxa} onCanvi={(imatge) => onCanvi({ imatge }, false)} />
 
-        <Camp label={t("nom")} id="nom" nota={t("nomCatala")}>
-          <input
-            id="nom"
-            value={plat.nom}
+        {/* Un nom buit no es desa: el plat es queda amb l'últim nom bo i l'amo veu per què. */}
+        <Field label={t("nom")} id="nom" note={t("nomCatala")} error={errorNom ? t("errorNom") : undefined}>
+          <Input
+            value={nom}
             maxLength={60}
-            onChange={(e) => onCanvi({ nom: e.target.value }, false)}
-            onBlur={() => onCanvi({ nom: plat.nom })}
-            className={cx(camp, "h-11 font-medium")}
+            onChange={(e) => {
+              setNom(e.target.value);
+              if (e.target.value.trim()) {
+                setErrorNom(false);
+                onCanvi({ nom: e.target.value }, false);
+              }
+            }}
+            onBlur={() => (nom.trim() ? onCanvi({ nom: plat.nom }) : setErrorNom(true))}
+            className="font-medium"
           />
-        </Camp>
+        </Field>
 
         <div className="grid grid-cols-2 gap-3">
-          <Camp label={t("preu")} id="preu">
-            <PreuInput centims={plat.preu} onChange={(preu) => onCanvi({ preu }, false)} onCommit={() => onCanvi({ preu: plat.preu })} />
-          </Camp>
-          <Camp label={t("temporada")} id="temporada">
-            <select id="temporada" value={plat.temporada} onChange={(e) => onCanvi({ temporada: e.target.value as Temporada })} className={cx(camp, "h-11")}>
+          <PreuInput centims={plat.preu} onChange={(preu) => onCanvi({ preu }, false)} onCommit={() => onCanvi({ preu: plat.preu })} />
+          <Field label={t("temporada")} id="temporada">
+            <Select id="temporada" value={plat.temporada} onChange={(e) => onCanvi({ temporada: e.target.value as Temporada })}>
               {temporades.map((tp) => (
                 <option key={tp} value={tp}>
                   {t(`temporades.${tp}`)}
                 </option>
               ))}
-            </select>
-          </Camp>
+            </Select>
+          </Field>
         </div>
 
-        <Camp label={t("seccioLabel")} id="seccio">
-          <select id="seccio" value={plat.seccio} onChange={(e) => onCanvi({ seccio: e.target.value as Seccio })} className={cx(camp, "h-11")}>
+        <Field label={t("seccioLabel")} id="seccio">
+          <Select id="seccio" value={plat.seccio} onChange={(e) => onCanvi({ seccio: e.target.value as Seccio })}>
             {seccions.map((s) => (
               <option key={s} value={s}>
                 {t(`seccio.${s}`)}
               </option>
             ))}
-          </select>
-        </Camp>
+          </Select>
+        </Field>
 
         {plat.suplement && (
           <p className="text-[0.88rem]">
@@ -320,14 +323,13 @@ function Fitxa({
               ]}
             />
           </div>
-          <textarea
+          <Textarea
             aria-labelledby="descripcio-label"
             value={plat.descripcio[idioma]}
             placeholder={t("senseDescripcio")}
             rows={3}
             onChange={(e) => onCanvi({ descripcio: { ...plat.descripcio, [idioma]: e.target.value } }, false)}
             onBlur={() => onCanvi({ descripcio: plat.descripcio })}
-            className={cx(camp, "p-3 leading-relaxed")}
           />
         </div>
 
@@ -476,12 +478,12 @@ function NutricioCamps({ nutricio, onDesa }: { nutricio?: Nutricio; onDesa: (n: 
         {CAMPS_NUTRICIO.map((k) => (
           <label key={k} className="flex flex-col gap-1 text-[0.8rem]">
             {t(k)}
-            <input
+            <Input
               inputMode="decimal"
               value={valors[k]}
               onChange={(e) => setValors((v) => ({ ...v, [k]: e.target.value }))}
               onBlur={desa}
-              className={cx(camp, "h-11 tabular-nums")}
+              className="tabular-nums"
             />
           </label>
         ))}
@@ -495,38 +497,37 @@ function NutricioCamps({ nutricio, onDesa }: { nutricio?: Nutricio; onDesa: (n: 
   );
 }
 
-function Camp({ label, id, nota, children }: { label: string; id: string; nota?: string; children: ReactNode }) {
-  return (
-    <div>
-      <label htmlFor={id} className="eyebrow mb-1.5 block text-suau">
-        {label}
-      </label>
-      {children}
-      {nota && <p className="mt-1 text-[0.78rem] text-suau">{nota}</p>}
-    </div>
-  );
-}
-
+/** Preu en euros: es desa mentre és vàlid; si queda buit o mal escrit, no es desa i es diu per què en sortir del camp. */
 function PreuInput({ centims, onChange, onCommit }: { centims: number; onChange: (c: number) => void; onCommit: () => void }) {
+  const t = useTranslations("panel.carta");
   const [text, setText] = useState((centims / 100).toFixed(2).replace(".", ","));
+  const [error, setError] = useState<ErrorPreu | null>(null);
   return (
-    <div className="relative">
-      <input
-        id="preu"
-        inputMode="decimal"
-        value={text}
-        onChange={(e) => {
-          setText(e.target.value);
-          const v = Number(e.target.value.replace(",", "."));
-          if (Number.isFinite(v) && v >= 0) onChange(Math.round(v * 100));
-        }}
-        onBlur={onCommit}
-        className={cx(camp, "h-11 pr-8 tabular-nums")}
-      />
-      <span aria-hidden className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-suau">
-        €
-      </span>
-    </div>
+    <Field label={t("preu")} id="preu" error={error ? t(`errorPreu.${error}`) : undefined}>
+      <div className="relative">
+        <Input
+          inputMode="decimal"
+          value={text}
+          onChange={(e) => {
+            setText(e.target.value);
+            const r = llegeixPreu(e.target.value);
+            if ("centims" in r) {
+              setError(null);
+              onChange(r.centims);
+            }
+          }}
+          onBlur={() => {
+            const r = llegeixPreu(text);
+            if ("error" in r) setError(r.error);
+            else onCommit();
+          }}
+          className="pr-8 tabular-nums"
+        />
+        <span aria-hidden className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-suau">
+          €
+        </span>
+      </div>
+    </Field>
   );
 }
 

@@ -13,7 +13,7 @@
     color: var(--color-granat);
   }
   .web a:not([class]):hover {
-    color: #4f0e08;
+    color: var(--color-brand-hover);
   }
 
   .tex-granat {
@@ -104,7 +104,7 @@
   }
   .plat-card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 18px 40px rgb(56 56 58 / 0.1);
+    box-shadow: var(--shadow-card-hover);
   }
   .plat-card img {
     transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
