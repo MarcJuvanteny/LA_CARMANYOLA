@@ -74,7 +74,7 @@ export function QueQueda({ ara, plats, proposta, avis }: DadesQueQueda) {
           </span>
           <div className="min-w-0">
             <h2 className="font-cos text-[1.05rem] font-semibold">{t("titolCarta", { hora: ara.hora })}</h2>
-            <p className="text-[0.85rem] text-suau">
+            <p className="text-[0.85rem] text-tinta">
               {avisActiu
                 ? t("activat", { hora: ara.hora, n: proposta.destinataris })
                 : plats.length
@@ -97,22 +97,22 @@ export function QueQueda({ ara, plats, proposta, avis }: DadesQueQueda) {
       </div>
 
       {obert && !avisActiu && (
-        <div id="que-queda-cos" className="mt-5 grid grid-cols-1 gap-6 border-t border-linia pt-5 lg:grid-cols-[1fr_340px]">
+        <div id="que-queda-cos" className="mt-5 grid grid-cols-1 gap-6 border-t border-border pt-5 lg:grid-cols-[1fr_340px]">
           <div className="min-w-0">
             <div className="grid grid-cols-[1fr_auto_auto] items-center gap-x-4 text-[0.92rem]">
-              <span className="eyebrow pb-2 text-suau">{t("plat")}</span>
-              <span className="eyebrow pb-2 text-right text-suau">{t("quedaran")}</span>
-              <span className="eyebrow pb-2 text-suau">{t("avis")}</span>
+              <span className="eyebrow pb-2 text-tinta">{t("plat")}</span>
+              <span className="eyebrow pb-2 text-right text-tinta">{t("quedaran")}</span>
+              <span className="eyebrow pb-2 text-tinta">{t("avis")}</span>
               {plats.map((f, i) => {
                 const n = quantitats[i];
                 const max = Math.max(0, f.fets - f.venuts);
                 return (
                   <div key={f.id} className="contents">
-                    <div className="min-w-0 border-t border-linia py-2.5">
+                    <div className="min-w-0 border-t border-border py-2.5">
                       <p className="font-medium">{f.nom}</p>
-                      <p className="text-[0.78rem] text-suau">{t("fetsVenuts", { fets: f.fets, venuts: f.venuts })}</p>
+                      <p className="text-[0.78rem] text-tinta">{t("fetsVenuts", { fets: f.fets, venuts: f.venuts })}</p>
                     </div>
-                    <div className="border-t border-linia py-2.5 text-right">
+                    <div className="border-t border-border py-2.5 text-right">
                       <input
                         type="number"
                         min={0}
@@ -123,11 +123,11 @@ export function QueQueda({ ara, plats, proposta, avis }: DadesQueQueda) {
                           const v = Math.max(0, Math.min(max, Number(e.target.value) || 0));
                           setCorreccions((c) => ({ ...c, [f.id]: v }));
                         }}
-                        className="h-10 w-16 rounded-lg border border-linia px-2 text-center font-semibold tabular-nums"
+                        className="h-10 w-16 rounded-lg border border-border px-2 text-center font-semibold tabular-nums"
                       />
                     </div>
-                    <div className="border-t border-linia py-2.5">
-                      <label className={cx("flex min-h-10 pointer-coarse:min-h-11 items-center gap-2 text-[0.85rem]", n === 0 && "text-suau")}>
+                    <div className="border-t border-border py-2.5">
+                      <label className={cx("flex min-h-10 pointer-coarse:min-h-11 items-center gap-2 text-[0.85rem]", n === 0 && "text-tinta")}>
                         <input
                           type="checkbox"
                           checked={n > 0 && inclosos[i]}
@@ -143,11 +143,11 @@ export function QueQueda({ ara, plats, proposta, avis }: DadesQueQueda) {
                 );
               })}
             </div>
-            <p className="mt-3 text-[0.8rem] text-suau">{t("nota")}</p>
+            <p className="mt-3 text-[0.8rem] text-tinta">{t("nota")}</p>
           </div>
 
           <div className="min-w-0">
-            <p className="eyebrow mb-2 text-suau">{t("elMissatge")}</p>
+            <p className="eyebrow mb-2 text-tinta">{t("elMissatge")}</p>
             <p className="rounded-2xl bg-paper p-4 text-[0.95rem] leading-relaxed" aria-live="polite">
               {missatge}
             </p>
@@ -155,7 +155,7 @@ export function QueQueda({ ara, plats, proposta, avis }: DadesQueQueda) {
               type="button"
               onClick={reescriu}
               disabled={reescrivint || alAvis.length === 0}
-              className="mt-1 inline-flex min-h-9 pointer-coarse:min-h-11 items-center gap-1.5 rounded-full px-3 text-[0.82rem] font-medium text-suau hover:bg-paper hover:text-tinta disabled:opacity-50"
+              className="mt-1 inline-flex min-h-9 pointer-coarse:min-h-11 items-center gap-1.5 rounded-full px-3 text-[0.82rem] font-medium text-tinta hover:bg-paper hover:text-tinta disabled:opacity-50"
             >
               <Isotip className="size-3.5" />
               {reescrivint ? t("iaEscrivint") : t("iaReescriu")}
@@ -167,7 +167,7 @@ export function QueQueda({ ara, plats, proposta, avis }: DadesQueQueda) {
             <Button className="mt-4 w-full" onClick={activa} disabled={alAvis.length === 0}>
               {t("activa")}
             </Button>
-            <p className="mt-3 text-[0.8rem] text-suau">
+            <p className="mt-3 text-[0.8rem] text-tinta">
               {t.rich("encert", { pct: percent(proposta.encert), b: (c) => <strong className="font-semibold">{c}</strong> })}
             </p>
           </div>

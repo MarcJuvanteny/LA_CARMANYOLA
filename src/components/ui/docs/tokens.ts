@@ -52,3 +52,9 @@ export const shortName = (name: string, prefix: string) => name.replace(`--${pre
 
 /** `var(--color-granat)` → `--color-granat`, else undefined. */
 export const aliasOf = (value: string) => value.match(/^var\((--[\w-]+)\)$/)?.[1];
+
+/** `color-mix(in srgb, var(--color-tinta) 15%, transparent)` → `{ color: "--color-tinta", percent: 15 }`: an opacity tint of a palette colour. */
+export const tintOf = (value: string) => {
+  const m = value.match(/^color-mix\(in srgb, var\((--[\w-]+)\) (\d+)%, transparent\)$/);
+  return m ? { color: m[1], percent: Number(m[2]) } : undefined;
+};

@@ -60,7 +60,7 @@ export function Field({ label, id, note, error, className, children }: FieldProp
   const describedBy = [errorId, noteId].filter(Boolean).join(" ") || undefined;
   return (
     <div className={className}>
-      <label htmlFor={id} className="eyebrow mb-1.5 block text-muted">
+      <label htmlFor={id} className="eyebrow mb-1.5 block text-text">
         {label}
       </label>
       <FieldContext.Provider value={{ id, describedBy, invalid: !!error }}>{children}</FieldContext.Provider>
@@ -70,7 +70,7 @@ export function Field({ label, id, note, error, className, children }: FieldProp
         </p>
       )}
       {note && (
-        <p id={noteId} className="mt-1 text-hint text-muted">
+        <p id={noteId} className="mt-1 text-hint text-text">
           {note}
         </p>
       )}

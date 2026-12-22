@@ -44,14 +44,14 @@ export function QuanEsVen({ dies, franges, comandes: comandesPerFranja, fluixes:
         <h2 id="quan-titol" className="titol-seccio text-[1.5rem]">
           {t("seccio")}
         </h2>
-        <p className="text-[0.85rem] text-suau">{t("subtitol")}</p>
+        <p className="text-[0.85rem] text-tinta">{t("subtitol")}</p>
       </div>
 
       <div>
         <Card>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <CardTitle>{t("perFranja")}</CardTitle>
-            <div className="flex items-center gap-1.5 text-[0.78rem] text-suau" aria-hidden>
+            <div className="flex items-center gap-1.5 text-[0.78rem] text-tinta" aria-hidden>
               {t("poques")}
               <span className="size-3.5 rounded-[3px] bg-granat/10" />
               <span className="size-3.5 rounded-[3px] bg-granat/30" />
@@ -67,7 +67,7 @@ export function QuanEsVen({ dies, franges, comandes: comandesPerFranja, fluixes:
                 <tr>
                   <td />
                   {franges.map((f) => (
-                    <th key={f} scope="col" className="pb-1 text-center font-normal text-suau">
+                    <th key={f} scope="col" className="pb-1 text-center font-normal text-tinta">
                       {f}
                     </th>
                   ))}
@@ -76,7 +76,7 @@ export function QuanEsVen({ dies, franges, comandes: comandesPerFranja, fluixes:
               <tbody>
                 {dies.map((dia, d) => (
                   <tr key={dia}>
-                    <th scope="row" className="pr-2 text-left font-normal text-suau">
+                    <th scope="row" className="pr-2 text-left font-normal text-tinta">
                       {dia}
                     </th>
                     {franges.map((f, i) => {
@@ -102,7 +102,7 @@ export function QuanEsVen({ dies, franges, comandes: comandesPerFranja, fluixes:
               </tbody>
             </table>
           </TableWrap>
-          <p className="mt-3 flex items-center gap-2 text-[0.85rem] text-suau">
+          <p className="mt-3 flex items-center gap-2 text-[0.85rem] text-tinta">
             <span aria-hidden className="size-4 rounded border-[1.5px] border-dashed border-granat" />
             {t("llegendaFluixes")}
           </p>
@@ -131,7 +131,7 @@ export function QuanEsVen({ dies, franges, comandes: comandesPerFranja, fluixes:
             );
           })}
         </div>
-        <div className="mt-2 flex justify-around gap-3 text-[0.78rem] text-suau" aria-hidden>
+        <div className="mt-2 flex justify-around gap-3 text-[0.78rem] text-tinta" aria-hidden>
           {previsio.map((p) => (
             <span key={p.dia} className="flex-1 text-center">
               {p.dia}

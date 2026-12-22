@@ -52,18 +52,18 @@ export function TriaFeste({ obert, tanca, plat }: { obert: boolean; tanca: () =>
           tanca();
         }}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-linia px-6 pt-5 pb-4">
+        <div className="flex items-start justify-between gap-4 border-b border-border px-6 pt-5 pb-4">
           <div className="flex flex-col gap-1">
             <h2 id="feste-titol" className="m-0 text-[28px] leading-none tracking-[-.02em]">
               {plat.nom}
             </h2>
-            <span className="text-[13px] text-suau">{t("subtitol")}</span>
+            <span className="text-[13px] text-tinta">{t("subtitol")}</span>
           </div>
           <button
             type="button"
             onClick={tanca}
             aria-label={t("tanca")}
-            className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-2xl text-tinta hover:bg-linia/60"
+            className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-2xl text-tinta hover:bg-paper"
           >
             ×
           </button>
@@ -76,7 +76,7 @@ export function TriaFeste({ obert, tanca, plat }: { obert: boolean; tanca: () =>
               <fieldset key={g} className="m-0 flex flex-col gap-3 border-0 p-0">
                 <legend className="flex w-full items-baseline justify-between gap-3 pb-3">
                   <span className="font-titol text-lg">{t(`grups.${g}`)}</span>
-                  <span className="text-[13px] text-suau">{t("compte", { n: triats.length, de: quants[g] })}</span>
+                  <span className="text-[13px] text-tinta">{t("compte", { n: triats.length, de: quants[g] })}</span>
                 </legend>
                 <div className="flex flex-wrap gap-2">
                   {ingredients
@@ -91,10 +91,10 @@ export function TriaFeste({ obert, tanca, plat }: { obert: boolean; tanca: () =>
                           aria-pressed={triat}
                           disabled={ple}
                           onClick={() => toca(i.id, g)}
-                          className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-left text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${triat ? "border-granat bg-granat text-groc" : "border-linia bg-white text-tinta hover:border-granat"}`}
+                          className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-left text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${triat ? "border-granat bg-granat text-groc" : "border-border bg-white text-tinta hover:border-granat"}`}
                         >
                           {i.nom}
-                          {i.suplement && <span className={triat ? "text-groc/80" : "text-suau"}>+{euros(i.suplement)}</span>}
+                          {i.suplement && <span className={triat ? "text-groc/80" : "text-tinta"}>+{euros(i.suplement)}</span>}
                           {i.tardor && <span className={`text-[11px] font-semibold tracking-[.08em] uppercase ${triat ? "text-groc/80" : "text-granat"}`}>{t("tardor")}</span>}
                         </button>
                       );
@@ -103,14 +103,14 @@ export function TriaFeste({ obert, tanca, plat }: { obert: boolean; tanca: () =>
               </fieldset>
             );
           })}
-          <p className="m-0 text-xs leading-[1.6] text-suau">{t("alergens", { llista: alergensFeste(ids).join(", ") })}</p>
+          <p className="m-0 text-xs leading-[1.6] text-tinta">{t("alergens", { llista: alergensFeste(ids).join(", ") })}</p>
         </div>
 
-        <div className="border-t border-linia px-6 pt-4 pb-5">
+        <div className="border-t border-border px-6 pt-4 pb-5">
           <button
             type="submit"
             disabled={!!falta}
-            className="w-full cursor-pointer rounded-full border-0 bg-granat p-[17px] text-[13px] font-medium tracking-[.06em] text-paper uppercase disabled:cursor-not-allowed disabled:bg-linia disabled:text-suau"
+            className="w-full cursor-pointer rounded-full border-0 bg-granat p-[17px] text-[13px] font-medium tracking-[.06em] text-paper uppercase disabled:cursor-not-allowed disabled:bg-border disabled:text-tinta"
           >
             {falta ? t(`falta.${falta}`) : t("confirma", { preu: euros(preu) })}
           </button>

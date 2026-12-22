@@ -69,9 +69,9 @@ export function CalaixIA({ n, children }: { n: number; children: ReactNode }) {
         aria-modal="false"
         aria-labelledby="calaix-ia-titol"
         hidden={!obert}
-        className="fixed top-0 right-0 z-40 flex h-dvh w-[min(440px,100vw)] flex-col border-l border-linia bg-paper shadow-2xl print:hidden"
+        className="fixed top-0 right-0 z-40 flex h-dvh w-[min(440px,100vw)] flex-col border-l border-border bg-paper shadow-2xl print:hidden"
       >
-        <div className="flex items-center justify-between gap-3 border-b border-linia px-5 py-4">
+        <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-4">
           <h2 id="calaix-ia-titol" className="flex items-center gap-2.5 text-[1.05rem]">
             <span className="grid size-7 place-items-center rounded-full bg-groc" aria-hidden>
               <Isotip className="size-4" />
@@ -83,12 +83,12 @@ export function CalaixIA({ n, children }: { n: number; children: ReactNode }) {
             type="button"
             onClick={tancaCalaix}
             aria-label={t("tanca")}
-            className="grid size-11 place-items-center rounded-full text-[1.3rem] text-suau hover:bg-white hover:text-tinta"
+            className="grid size-11 place-items-center rounded-full text-[1.3rem] text-tinta hover:bg-white hover:text-tinta"
           >
             ×
           </button>
         </div>
-        <p className="px-5 pt-3 text-[0.82rem] text-suau">{t("nota")}</p>
+        <p className="px-5 pt-3 text-[0.82rem] text-tinta">{t("nota")}</p>
         <div className="flex-1 space-y-4 overflow-y-auto px-5 pt-4 pb-8">{children}</div>
       </aside>
     </>

@@ -2,27 +2,25 @@
  * La Carmanyola UI · design tokens
  *
  * Single source of truth for colour, type, spacing, radius and shadow.
- * Tailwind v4 reads this @theme block and generates the utilities (bg-brand, text-muted, rounded-card…);
+ * Tailwind v4 reads this @theme block and generates the utilities (bg-brand, text-text, rounded-card…);
  * every token is also a CSS variable on :root (var(--color-brand)).
  * Storybook's "Design tokens" page parses this file, so whatever is here is what gets documented.
  *
  * Two layers:
- *   1. Brand palette: the 9 colours of the brand book (CONTEXT.md §3). Never add a 10th.
+ *   1. Brand palette: 6 colours (CONTEXT.md §3). Never add a 7th.
  *   2. Semantic aliases: what a colour is FOR. Library components (src/components/ui) use these.
  *
  * Rule: light versions are opacity tints of the palette, not extra colours
- * (bg-granat/10 for error boxes, bg-granat/30 for the comparison series, bg-verd/15 for status).
+ * (bg-granat/10 for error boxes, bg-granat/30 for the comparison series, bg-verd/15 for status,
+ * and the hairline border is tinta at 15%).
  */
 
 @theme static {
-  /* ---------- Colour · brand palette (9) ---------- */
+  /* ---------- Colour · brand palette (6) ---------- */
   --color-granat: #77160e;
   --color-granat-clar: #8f2c29;
   --color-groc: #ffea80;
   --color-paper: #f7f2e9;
-  --color-crema: #f3ece2;
-  --color-linia: #e6dccb;
-  --color-suau: #6e6259;
   --color-tinta: #38383a;
   --color-verd: #2e7d4f;
 
@@ -33,10 +31,9 @@
   --color-accent: var(--color-groc);
   --color-background: var(--color-paper);
   --color-surface: #fff;
-  --color-surface-muted: var(--color-crema);
+  --color-surface-muted: var(--color-paper);
   --color-text: var(--color-tinta);
-  --color-muted: var(--color-suau);
-  --color-border: var(--color-linia);
+  --color-border: color-mix(in srgb, var(--color-tinta) 15%, transparent);
   --color-success: var(--color-verd);
   --color-danger: var(--color-granat);
 

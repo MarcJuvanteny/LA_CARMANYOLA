@@ -122,9 +122,9 @@ The back office is built on its own component library, **La Carmanyola UI**: 14 
 
 **👉 Live:** _link coming soon_ <!-- TODO: replace with the Vercel URL, e.g. [la-carmanyola-ui.vercel.app](https://la-carmanyola-ui.vercel.app) -->
 
-![La Carmanyola UI in Storybook: the design tokens page, with the 9 brand colours.](docs/img/storybook-tokens.png)
+![La Carmanyola UI in Storybook: the design tokens page, with the 6 brand colours.](docs/img/storybook-tokens.png)
 
-- **9 colours.** The palette was audited and reduced from 14 to 9. Light versions are opacity tints of those colours, never new ones.
+- **6 colours.** Light versions are opacity tints of those colours, never new ones.
 - **One source of truth.** Colour, type, spacing, radius and shadow live in [`src/styles/tokens.css`](src/styles/tokens.css). Tailwind generates the utilities from it, and the Storybook tokens page reads it directly.
 - **Accessible.** Every story passes the automated accessibility check (axe) with no violations, and the contrast of each colour pair is computed on the tokens page.
 
@@ -142,7 +142,7 @@ Deploying it to Vercel: [`docs/OPERACIONS.md`](docs/OPERACIONS.md#storybook).
 
 El panell està fet amb una biblioteca de components pròpia, **La Carmanyola UI**: 14 components (botons, targetes, camps de formulari, finestres, indicadors…), tots fets a mà, sense cap llibreria de components al darrere. Cada un està documentat a Storybook amb totes les variants i estats, els controls per canviar-ne les propietats i una línia que diu a quina pantalla de l'app es fa servir.
 
-- **9 colors.** La paleta es va revisar i va passar de 14 a 9 colors. Les versions clares són opacitats d'aquests colors, mai colors nous.
+- **6 colors.** Les versions clares són opacitats d'aquests colors, mai colors nous.
 - **Una sola font de veritat.** Colors, tipografia, espais, radis i ombres són a [`src/styles/tokens.css`](src/styles/tokens.css). Tailwind en fa les classes i la pàgina de tokens de Storybook el llegeix directament.
 - **Accessible.** Cada història passa la revisió automàtica d'accessibilitat (axe) sense errors, i el contrast de cada parella de colors es calcula a la mateixa pàgina.
 

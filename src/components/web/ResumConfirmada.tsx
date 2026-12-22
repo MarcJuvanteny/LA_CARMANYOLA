@@ -37,13 +37,13 @@ export function ResumConfirmada({ comanda }: { comanda: ComandaPublica }) {
           <div key={l.id} className="flex justify-between gap-3 text-[15px]">
             <span>
               {l.quantitat} × {l.nom}
-              {l.detall && <span className="block text-xs text-suau">{l.detall}</span>}
-              {l.dinar && <span className="block text-xs text-suau">{t("dinar", { nom: l.dinar.nom.toLowerCase() })}</span>}
+              {l.detall && <span className="block text-xs text-tinta">{l.detall}</span>}
+              {l.dinar && <span className="block text-xs text-tinta">{t("dinar", { nom: l.dinar.nom.toLowerCase() })}</span>}
             </span>
             <span className="shrink-0 whitespace-nowrap">{euros(l.preu * l.quantitat)}</span>
           </div>
         ))}
-        <div className="flex justify-between border-t border-linia pt-3 text-base font-semibold">
+        <div className="flex justify-between border-t border-border pt-3 text-base font-semibold">
           <span>{t("total")}</span>
           <span>{euros(comanda.total)}</span>
         </div>
@@ -59,7 +59,7 @@ export function ResumConfirmada({ comanda }: { comanda: ComandaPublica }) {
       {/* La paraula del carnet: si ha escrit el mòbil, ja s'ha sumat; si no, la sumarà el QR de la faixa. */}
       {comanda.mobil && !comanda.teCarnet ? (
         // Mòbil sense carnet: no és cap error (el número serveix per si hi ha cap problema). Nota discreta i invitació.
-        <p className="m-0 px-4 text-center text-[13px] leading-[1.5] text-suau">
+        <p className="m-0 px-4 text-center text-[13px] leading-[1.5] text-tinta">
           {t.rich("noCarnet", {
             mobil: comanda.mobil,
             a: (c) => (

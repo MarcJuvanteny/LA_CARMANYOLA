@@ -10,7 +10,7 @@ addons.setConfig({
     colorSecondary: "#77160e",
     appBg: "#f7f2e9",
     appContentBg: "#ffffff",
-    appBorderColor: "#e6dccb",
+    appBorderColor: "rgba(56, 56, 58, 0.15)",
     textColor: "#38383a",
     barSelectedColor: "#77160e",
   }),

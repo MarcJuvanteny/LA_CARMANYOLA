@@ -54,16 +54,16 @@ export function ComandesView({ comandes }: { comandes: ComandaPanell[] }) {
           >
             <label className="flex flex-col gap-1.5 text-sm">
               {t("nom")}
-              <input value={nom} onChange={(e) => setNom(e.target.value)} className="h-11 rounded-xl border border-linia bg-white px-4" />
+              <input value={nom} onChange={(e) => setNom(e.target.value)} className="h-11 rounded-xl border border-border bg-white px-4" />
             </label>
             <Button type="submit" loading={creant}>
               {t("creaFaixa")}
             </Button>
           </form>
-          <p className="mt-2 text-sm text-suau">{t("localNota")}</p>
+          <p className="mt-2 text-sm text-tinta">{t("localNota")}</p>
         </Card>
 
-        {!comandes.length && <p className="text-suau">{t("buit")}</p>}
+        {!comandes.length && <p className="text-tinta">{t("buit")}</p>}
         <div className="grid gap-4 md:grid-cols-2">
           {comandes.map((c) => (
             <Card key={c.id}>
@@ -72,7 +72,7 @@ export function ComandesView({ comandes }: { comandes: ComandaPanell[] }) {
                   <CardTitle>
                     {c.numero ? t("numero", { n: c.numero }) : t("senseNumero")} · {c.hora}
                   </CardTitle>
-                  <p className="text-sm text-suau">
+                  <p className="text-sm text-tinta">
                     {c.nom || "—"} · {t(`canal.${c.canal}`)} {c.total > 0 && `· ${euros(c.total)}`}
                   </p>
                 </div>
@@ -106,7 +106,7 @@ export function ComandesView({ comandes }: { comandes: ComandaPanell[] }) {
             <p className="font-titol text-3xl text-granat">{t("faixa")}</p>
             <div className="size-[45mm] [&_svg]:size-full" dangerouslySetInnerHTML={{ __html: c.qr! }} />
             <p className="text-sm">{c.numero ? t("numero", { n: c.numero }) : c.nom}</p>
-            <p className="text-xs text-suau">{c.enllac}</p>
+            <p className="text-xs text-tinta">{c.enllac}</p>
           </div>
         ))}
     </>

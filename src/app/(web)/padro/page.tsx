@@ -22,7 +22,7 @@ function Llista({ titol, items, nota }: { titol: string; items: IngredientPublic
           <li key={i.slug} className="flex flex-col gap-1 rounded-[20px] bg-white p-5">
             <span className="font-titol text-[22px]">{i.nom}</span>
             {i.comarca && <span className="text-sm">{i.comarca}</span>}
-            {nota(i) && <span className="text-xs text-suau">{nota(i)}</span>}
+            {nota(i) && <span className="text-xs text-tinta">{nota(i)}</span>}
           </li>
         ))}
       </ul>
@@ -74,10 +74,10 @@ export default async function PadroPage() {
               <div className="flex flex-col gap-2 p-5">
                 <span className="font-titol text-[26px] leading-none">{p.ingredient}</span>
                 <span className="text-sm">{p.origen}</span>
-                <span className="text-xs text-suau">{p.fins}</span>
+                <span className="text-xs text-tinta">{p.fins}</span>
                 <blockquote className="m-0 mt-2 text-[15px] leading-[1.5]">
                   {p.cita}
-                  <footer className="mt-1 text-xs text-suau">{p.qui}</footer>
+                  <footer className="mt-1 text-xs text-tinta">{p.qui}</footer>
                 </blockquote>
               </div>
             </article>

@@ -16,7 +16,7 @@ export default async function EntraPage({ searchParams }: { searchParams: Promis
       <div className="w-full max-w-sm rounded-targeta bg-paper p-7">
         <Imagotip className="h-9" />
         <h1 className="mt-6 text-[1.8rem]">{t("titol")}</h1>
-        <p className="mt-1 text-suau">{t("subtitol")}</p>
+        <p className="mt-1 text-tinta">{t("subtitol")}</p>
         <EntraForm torna={torna ?? "/panel"} />
       </div>
     </main>

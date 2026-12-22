@@ -122,7 +122,7 @@ export function CampanyesView({ campanyes, peticions, inicial, exemple }: Props)
               rows={2}
               required
               placeholder={t("demanaPlaceholder")}
-              className="w-full rounded-2xl border border-linia bg-paper p-3.5 text-[0.95rem] outline-none focus:border-granat"
+              className="w-full rounded-2xl border border-border bg-paper p-3.5 text-[0.95rem] outline-none focus:border-granat"
             />
             <p className="text-[0.82rem]">{t("demanaNota")}</p>
             <div className="flex flex-wrap gap-2">
@@ -150,7 +150,7 @@ export function CampanyesView({ campanyes, peticions, inicial, exemple }: Props)
             {peticions.map(({ id, goal: d }) => (
               <li key={id} className="rounded-xl border border-dashed border-granat/30 px-3 py-2.5">
                 <p className="line-clamp-2 text-[0.92rem]">{d}</p>
-                <p className="mt-0.5 text-[0.78rem] text-suau">{t("enPreparacio")}</p>
+                <p className="mt-0.5 text-[0.78rem] text-tinta">{t("enPreparacio")}</p>
                 <button type="button" className="mt-1 min-h-9 pointer-coarse:min-h-11 text-[0.82rem] font-medium text-granat underline underline-offset-2" onClick={() => reintenta(id)} disabled={enviant}>
                   {reintentant === id ? t("iaPreparant") : t("reintenta")}
                 </button>
@@ -174,10 +174,10 @@ export function CampanyesView({ campanyes, peticions, inicial, exemple }: Props)
           <Card className="min-w-0 self-start">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <AiEyebrow>{t(`tipus.${actual.tipus}`)}</AiEyebrow>
-              <span className="text-[0.82rem] text-suau">{t(`estat.${estatDe(actual)}`)}</span>
+              <span className="text-[0.82rem] text-tinta">{t(`estat.${estatDe(actual)}`)}</span>
             </div>
             <h2 className="mt-2 text-[1.6rem] leading-tight">{actual.titol}</h2>
-            <p className="mt-1.5 text-[0.88rem] text-suau">{actual.xips.join(" · ")}</p>
+            <p className="mt-1.5 text-[0.88rem] text-tinta">{actual.xips.join(" · ")}</p>
 
             {/* El "per què" de la IA hi és sempre, però plegat: el protagonista és el missatge. */}
             <details className="group mt-4 rounded-2xl bg-paper px-4 py-3">
@@ -191,7 +191,7 @@ export function CampanyesView({ campanyes, peticions, inicial, exemple }: Props)
               <NumberedList items={actual.perQue} className="mt-3" />
             </details>
 
-            <div className="mt-6 grid grid-cols-1 gap-8 border-t border-linia pt-6 xl:grid-cols-[1fr_220px]">
+            <div className="mt-6 grid grid-cols-1 gap-8 border-t border-border pt-6 xl:grid-cols-[1fr_220px]">
               <div className="min-w-0">
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <p className="eyebrow text-tinta">{t("missatge")}</p>
@@ -204,7 +204,7 @@ export function CampanyesView({ campanyes, peticions, inicial, exemple }: Props)
                         onClick={() => setM({ idioma })}
                         className={cx(
                           "min-h-9 pointer-coarse:min-h-11 rounded-full px-3 font-medium uppercase",
-                          m.idioma === idioma ? "bg-tinta text-white" : "text-suau hover:text-tinta",
+                          m.idioma === idioma ? "bg-tinta text-white" : "text-tinta hover:text-tinta",
                         )}
                       >
                         {idioma}
@@ -223,9 +223,9 @@ export function CampanyesView({ campanyes, peticions, inicial, exemple }: Props)
                       value={text}
                       onChange={(e) => setM({ editat: { ...m.editat, [m.idioma]: e.target.value } })}
                       rows={5}
-                      className="w-full rounded-2xl border border-linia bg-paper p-4 text-[0.98rem] leading-relaxed outline-none focus:border-granat"
+                      className="w-full rounded-2xl border border-border bg-paper p-4 text-[0.98rem] leading-relaxed outline-none focus:border-granat"
                     />
-                    <p className="mt-1 text-[0.78rem] text-suau">{t("variables")}</p>
+                    <p className="mt-1 text-[0.78rem] text-tinta">{t("variables")}</p>
                   </>
                 ) : (
                   <p className="min-h-32 rounded-2xl bg-paper p-4 text-[0.98rem] leading-relaxed">
@@ -240,7 +240,7 @@ export function CampanyesView({ campanyes, peticions, inicial, exemple }: Props)
                       {to === "senseExtra" ? (actual.senseExtra ?? t("to.senseExtra")) : t(`to.${to}`)}
                     </Eina>
                   ))}
-                  <span aria-hidden className="mx-1 h-4 w-px bg-linia" />
+                  <span aria-hidden className="mx-1 h-4 w-px bg-border" />
                   <Eina actiu={m.editant} onClick={() => setM({ editant: !m.editant })}>
                     {m.editant ? t("fetEdicio") : t("editaMa")}
                   </Eina>
@@ -252,18 +252,18 @@ export function CampanyesView({ campanyes, peticions, inicial, exemple }: Props)
                   )}
                 </div>
 
-                <dl className="mt-6 space-y-3 border-t border-linia pt-5 text-[0.9rem]">
+                <dl className="mt-6 space-y-3 border-t border-border pt-5 text-[0.9rem]">
                   <div className="flex flex-col gap-1 sm:flex-row sm:gap-4">
-                    <dt className="eyebrow w-16 shrink-0 pt-2.5 text-suau">{t("perOn")}</dt>
+                    <dt className="eyebrow w-16 shrink-0 pt-2.5 text-tinta">{t("perOn")}</dt>
                     <dd className="flex flex-wrap gap-x-5">
                       <Check checked={m.wallet} onChange={(wallet) => setM({ wallet })} label={t("walletCurt")} />
                       <Check checked={m.correu} onChange={(correu) => setM({ correu })} label={t("correuCurt", { n: actual.canals.correuAcceptat })} />
                     </dd>
                   </div>
                   <div className="flex flex-col gap-1 sm:flex-row sm:gap-4">
-                    <dt className="eyebrow w-16 shrink-0 pt-0.5 text-suau">{t("quan")}</dt>
+                    <dt className="eyebrow w-16 shrink-0 pt-0.5 text-tinta">{t("quan")}</dt>
                     <dd>
-                      {actual.quan.text} <span className="text-suau">{actual.quan.motiu}</span>
+                      {actual.quan.text} <span className="text-tinta">{actual.quan.motiu}</span>
                     </dd>
                   </div>
                 </dl>
@@ -278,7 +278,7 @@ export function CampanyesView({ campanyes, peticions, inicial, exemple }: Props)
               />
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center justify-end gap-2 border-t border-linia pt-5">
+            <div className="mt-6 flex flex-wrap items-center justify-end gap-2 border-t border-border pt-5">
               <Accions
                 estat={estatDe(actual)}
                 quan={actual.quan.text}
@@ -302,7 +302,7 @@ function Eina({ actiu, className, children, ...rest }: ComponentProps<"button"> 
       aria-pressed={actiu}
       className={cx(
         "inline-flex min-h-9 pointer-coarse:min-h-11 items-center gap-1.5 rounded-full px-3 font-medium transition-colors disabled:opacity-50",
-        actiu ? "bg-tinta text-white" : "text-suau hover:bg-paper hover:text-tinta",
+        actiu ? "bg-tinta text-white" : "text-tinta hover:bg-paper hover:text-tinta",
         className,
       )}
       {...rest}
@@ -317,18 +317,18 @@ function Grup({ titol, n, alerta, obert, children }: { titol: string; n: number;
   return (
     <details open={obert} className="group/grup">
       <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-xl px-3 hover:bg-white/70 [&::-webkit-details-marker]:hidden">
-        <h2 className="eyebrow font-cos text-suau">{titol}</h2>
+        <h2 className="eyebrow font-cos text-tinta">{titol}</h2>
         {n > 0 && (
           <span
             className={cx(
               "grid h-5 min-w-5 place-items-center rounded-full px-1.5 text-[0.7rem] font-semibold tabular-nums",
-              alerta ? "bg-granat text-white" : "bg-crema text-suau",
+              alerta ? "bg-granat text-white" : "bg-paper text-tinta",
             )}
           >
             {n}
           </span>
         )}
-        <span aria-hidden className="ml-auto text-suau transition-transform group-open/grup:rotate-180">
+        <span aria-hidden className="ml-auto text-tinta transition-transform group-open/grup:rotate-180">
           ⌄
         </span>
       </summary>
@@ -363,7 +363,7 @@ function ItemLlista({
         aria-current={actiu ? "true" : undefined}
         className={cx(
           "w-full rounded-xl px-3 py-2.5 text-left transition-colors",
-          actiu && "bg-white ring-1 ring-linia ring-inset",
+          actiu && "bg-white ring-1 ring-border ring-inset",
           !actiu && "hover:bg-white/70",
           (estat === "descartada" || estat === "ara-no") && "opacity-55",
         )}
@@ -374,7 +374,7 @@ function ItemLlista({
           <span className="line-clamp-2">{c.titol}</span>
           {estat === "esborrany" && <span className="sr-only"> · {t("estat.esborrany")}</span>}
         </p>
-        <p className={cx("mt-0.5 text-[0.78rem] text-suau", estat === "esborrany" && "pl-4")}>
+        <p className={cx("mt-0.5 text-[0.78rem] text-tinta", estat === "esborrany" && "pl-4")}>
           {t(`tipus.${c.tipus}`)} · {detall}
         </p>
       </button>
@@ -411,7 +411,7 @@ function Accions({
   return (
     <>
       {desat && (
-        <span className="mr-auto text-sm text-suau" role="status">
+        <span className="mr-auto text-sm text-tinta" role="status">
           {t("desat")}
         </span>
       )}
@@ -435,7 +435,7 @@ function Resultat({ c }: { c: Campanya }) {
     <Card className="min-w-0 self-start">
       <p className="eyebrow text-granat">{t(`tipus.${c.tipus}`)}</p>
       <h2 className="mt-2 text-[1.6rem] leading-tight">{c.titol}</h2>
-      <p className="mt-1.5 text-[0.88rem] text-suau">{c.proposada}</p>
+      <p className="mt-1.5 text-[0.88rem] text-tinta">{c.proposada}</p>
 
       <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Xifra label={t("destinataris")} valor={String(r.clients)} />
@@ -444,10 +444,10 @@ function Resultat({ c }: { c: Campanya }) {
         <Xifra label={t("efecte")} valor={t("punts", { punts: efecte(r) })} destacat />
       </div>
 
-      <p className="mt-3 text-[0.8rem] text-suau">{t("atribucio")}</p>
+      <p className="mt-3 text-[0.8rem] text-tinta">{t("atribucio")}</p>
 
-      <div className="mt-6 border-t border-linia pt-5">
-        <p className="eyebrow mb-2 text-suau">{t("enviat")}</p>
+      <div className="mt-6 border-t border-border pt-5">
+        <p className="eyebrow mb-2 text-tinta">{t("enviat")}</p>
         <p className="rounded-2xl bg-paper p-4 leading-relaxed">
           <Variables text={c.missatges.original.ca} />
         </p>
@@ -465,7 +465,7 @@ const efecte = (r: { tornat: number; control: number }) => {
 function Xifra({ label, valor, destacat }: { label: string; valor: string; destacat?: boolean }) {
   return (
     <div className={cx("rounded-2xl p-4", destacat ? "bg-granat text-white [&_.eyebrow]:text-white/80" : "bg-paper")}>
-      <p className="eyebrow text-suau">{label}</p>
+      <p className="eyebrow text-tinta">{label}</p>
       <p className="xifra mt-1 text-[1.7rem] leading-none">{valor}</p>
     </div>
   );
@@ -521,7 +521,7 @@ function Telefon({ data, hora, text, etiqueta, ara }: { data: string; hora: stri
             </span>
             <div className="min-w-0 flex-1">
               <p className="flex justify-between text-[0.68rem] font-semibold tracking-wide uppercase">
-                La Carmanyola <span className="font-normal normal-case text-suau">{ara}</span>
+                La Carmanyola <span className="font-normal normal-case text-tinta">{ara}</span>
               </p>
               <p className="mt-0.5 line-clamp-6 text-[0.75rem] leading-snug">{text}</p>
             </div>

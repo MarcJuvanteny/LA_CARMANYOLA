@@ -47,7 +47,7 @@ export function CartaView({ plats, seccions }: { plats: PlatWeb[]; seccions: Sec
       disabled={!p.disponible}
       aria-label={t("afegeix", { plat: p.nom })}
       onClick={() => (p.seccio === "fes" ? setFeste(true) : posa(p))}
-      className="relative z-10 flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-granat text-xl leading-none text-groc transition-transform hover:scale-110 active:scale-90 disabled:cursor-not-allowed disabled:bg-linia disabled:text-suau"
+      className="relative z-10 flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-granat text-xl leading-none text-groc transition-transform hover:scale-110 active:scale-90 disabled:cursor-not-allowed disabled:bg-border disabled:text-tinta"
     >
       {afegit === p.slug ? "✓" : "+"}
     </button>
@@ -67,7 +67,7 @@ export function CartaView({ plats, seccions }: { plats: PlatWeb[]; seccions: Sec
             type="button"
             aria-pressed={filtre === f}
             onClick={() => setFiltre(f)}
-            className={`shrink-0 cursor-pointer rounded-full border px-4 py-2.5 text-[13px] font-medium ${filtre === f ? "border-tinta bg-tinta text-paper" : "border-linia bg-white text-tinta"}`}
+            className={`shrink-0 cursor-pointer rounded-full border px-4 py-2.5 text-[13px] font-medium ${filtre === f ? "border-tinta bg-tinta text-paper" : "border-border bg-white text-tinta"}`}
           >
             {t(f)}
           </button>
@@ -81,13 +81,13 @@ export function CartaView({ plats, seccions }: { plats: PlatWeb[]; seccions: Sec
           <section key={seccio} id={seccio} className="mt-6 scroll-mt-28">
             <h2 className="web-eb mx-1 mb-3 font-cos text-xs tracking-[.1em] text-granat">{t(`seccions.${seccio}`)}</h2>
             {!llista.length ? (
-              <p className="mx-1 text-sm text-suau">{t("buit")}</p>
+              <p className="mx-1 text-sm text-tinta">{t("buit")}</p>
             ) : gran ? (
               <div className="grid gap-2.5 md:grid-cols-2 lg:grid-cols-3">
                 {llista.map((p) => (
                   <article
                     key={p.slug}
-                    className={`relative flex items-center gap-3.5 rounded-[20px] bg-white py-3 pr-3.5 pl-3 shadow-[0_1px_2px_rgb(56_56_58/0.04),0_6px_18px_rgb(56_56_58/0.05)] ${p.disponible ? "" : "opacity-60"} ${seccio === "fes" ? "border border-linia" : ""}`}
+                    className={`relative flex items-center gap-3.5 rounded-[20px] bg-white py-3 pr-3.5 pl-3 shadow-[0_1px_2px_rgb(56_56_58/0.04),0_6px_18px_rgb(56_56_58/0.05)] ${p.disponible ? "" : "opacity-60"} ${seccio === "fes" ? "border border-border" : ""}`}
                   >
                     {p.imatge && seccio === "casa" && (
                       // eslint-disable-next-line @next/next/no-img-element
@@ -122,10 +122,10 @@ export function CartaView({ plats, seccions }: { plats: PlatWeb[]; seccions: Sec
             ) : (
               <div className="grid gap-x-10 md:grid-cols-2">
                 {llista.map((p) => (
-                  <div key={p.slug} className={`flex items-center justify-between gap-3 border-b border-linia py-3.5 ${p.disponible ? "" : "opacity-60"}`}>
+                  <div key={p.slug} className={`flex items-center justify-between gap-3 border-b border-border py-3.5 ${p.disponible ? "" : "opacity-60"}`}>
                     <div className="flex flex-col gap-0.5">
                       <span className="text-[15px] font-medium">{p.nom}</span>
-                      <span className="text-xs text-suau">{p.disponible ? p.resum || detall(p) : t("noDisponible")}</span>
+                      <span className="text-xs text-tinta">{p.disponible ? p.resum || detall(p) : t("noDisponible")}</span>
                     </div>
                     <div className="flex items-center gap-3">
                       <span className="text-[15px] font-medium whitespace-nowrap">{euros(p.preu)}</span>
@@ -139,7 +139,7 @@ export function CartaView({ plats, seccions }: { plats: PlatWeb[]; seccions: Sec
         );
       })}
 
-      <p id="alergens" className="m-0 mt-6 scroll-mt-28 px-1 text-xs leading-[1.6] text-suau">
+      <p id="alergens" className="m-0 mt-6 scroll-mt-28 px-1 text-xs leading-[1.6] text-tinta">
         {t("nota")}
       </p>
 

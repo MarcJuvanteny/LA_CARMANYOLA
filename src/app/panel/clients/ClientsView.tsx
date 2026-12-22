@@ -74,7 +74,7 @@ export function ClientsView({ clients, recompte, ia }: Props) {
             <CardTitle>
               {t(`segment.${segment}`)} · {recompte[segment]}
             </CardTitle>
-            <p className="text-[0.82rem] text-suau">{t(`descripcio.${segment}`)}</p>
+            <p className="text-[0.82rem] text-tinta">{t(`descripcio.${segment}`)}</p>
           </div>
           <TableWrap>
             <table className="w-full min-w-[680px] text-[0.92rem]">
@@ -114,7 +114,7 @@ export function ClientsView({ clients, recompte, ia }: Props) {
                       <td className={td}>
                         <span className="flex items-center gap-2 whitespace-nowrap">
                           <CarnetDots filled={c.paraules} label={t("paraules", { n: c.paraules, total: PARAULES_CARNET })} />
-                          <span className="text-[0.78rem] text-suau">
+                          <span className="text-[0.78rem] text-tinta">
                             {c.paraules}/{PARAULES_CARNET}
                             {c.carnets > 0 && ` · ${t("complets", { n: c.carnets })}`}
                           </span>
@@ -124,7 +124,7 @@ export function ClientsView({ clients, recompte, ia }: Props) {
                       <td className={td}>
                         <span className="flex items-center gap-2">
                           <Meter value={c.risc / 100} className="w-10" />
-                          <span className="text-[0.78rem] text-suau">{c.risc}</span>
+                          <span className="text-[0.78rem] text-tinta">{c.risc}</span>
                         </span>
                       </td>
                     </tr>
@@ -133,7 +133,7 @@ export function ClientsView({ clients, recompte, ia }: Props) {
               </tbody>
             </table>
           </TableWrap>
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[0.8rem] text-suau">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[0.8rem] text-tinta">
             <p>{t("peu", { n: files.length, total: recompte[segment] })}</p>
             {llista.length > VISIBLES && (
               <button
@@ -179,7 +179,7 @@ export function ClientsView({ clients, recompte, ia }: Props) {
               <Fila label={t("carnet")}>
                 <span className="flex items-center justify-end gap-2">
                   <CarnetDots filled={actual.paraules} label={t("paraules", { n: actual.paraules, total: PARAULES_CARNET })} />
-                  <span className="tabular-nums text-suau">
+                  <span className="tabular-nums text-tinta">
                     {actual.paraules}/{PARAULES_CARNET}
                   </span>
                 </span>
@@ -190,13 +190,13 @@ export function ClientsView({ clients, recompte, ia }: Props) {
               <Fila label={t("avisos")}>{t(`avis.${actual.avisos}`)}</Fila>
             </dl>
 
-            <div className="border-t border-linia pt-4">
+            <div className="border-t border-border pt-4">
               <div className="flex items-center justify-between gap-3 text-[0.92rem]">
-                <span className="text-suau">{t("riscLabel")}</span>
+                <span className="text-tinta">{t("riscLabel")}</span>
                 <span className="font-semibold tabular-nums">{actual.risc}</span>
               </div>
               <Meter value={actual.risc / 100} className="mt-2" label={t("riscLabel")} />
-              <p className="mt-2 text-[0.78rem] text-suau">{t("riscNota")}</p>
+              <p className="mt-2 text-[0.78rem] text-tinta">{t("riscNota")}</p>
             </div>
           </div>
         )}
@@ -208,7 +208,7 @@ export function ClientsView({ clients, recompte, ia }: Props) {
 function Xifra({ label, destaca, children }: { label: string; destaca?: boolean; children: React.ReactNode }) {
   return (
     <div className="rounded-2xl bg-paper p-3.5">
-      <dt className="text-[0.78rem] text-suau">{label}</dt>
+      <dt className="text-[0.78rem] text-tinta">{label}</dt>
       <dd className={cx("mt-0.5 font-semibold", destaca && "text-granat")}>{children}</dd>
     </div>
   );
@@ -217,7 +217,7 @@ function Xifra({ label, destaca, children }: { label: string; destaca?: boolean;
 function Fila({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex items-center justify-between gap-3">
-      <dt className="text-suau">{label}</dt>
+      <dt className="text-tinta">{label}</dt>
       <dd className="text-right">{children}</dd>
     </div>
   );

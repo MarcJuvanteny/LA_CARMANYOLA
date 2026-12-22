@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui";
 import { entra } from "./actions";
 
-const camp = "mt-1.5 h-11 w-full rounded-xl border border-linia bg-white px-3.5 outline-none focus:border-granat";
+const camp = "mt-1.5 h-11 w-full rounded-xl border border-border bg-white px-3.5 outline-none focus:border-granat";
 
 export function EntraForm({ torna }: { torna: string }) {
   const t = useTranslations("entra");

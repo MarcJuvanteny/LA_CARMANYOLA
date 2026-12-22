@@ -33,7 +33,7 @@ export const Default = meta.story({
             {rows.map(([plat, seccio, n, euros]) => (
               <tr key={plat}>
                 <td className={td}>{plat}</td>
-                <td className={`${td} text-muted`}>{seccio}</td>
+                <td className={`${td} text-text`}>{seccio}</td>
                 <td className={`${td} xifra text-right`}>{n}</td>
                 <td className={`${td} xifra text-right`}>{euros}</td>
               </tr>

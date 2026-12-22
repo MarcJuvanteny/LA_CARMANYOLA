@@ -108,7 +108,7 @@ export function VendesView({ dades, franges }: { dades: Record<Periode, DadesVen
             <span className="flex-1 bg-granat/30" />
           </div>
           <dl className="mt-5 text-[0.92rem]">
-            <div className="flex items-center justify-between gap-3 border-b border-linia pb-3.5">
+            <div className="flex items-center justify-between gap-3 border-b border-border pb-3.5">
               <dt className="flex items-center gap-2">
                 <span aria-hidden className="size-2.5 rounded-full bg-granat" />
                 {t("webLocal")}
@@ -117,7 +117,7 @@ export function VendesView({ dades, franges }: { dades: Record<Periode, DadesVen
                 {euros(d.canal.web, { senseDecimals: true })} · {percent(d.canal.web / total)}
               </dd>
             </div>
-            <div className="flex items-center justify-between gap-3 border-b border-linia py-3.5">
+            <div className="flex items-center justify-between gap-3 border-b border-border py-3.5">
               <dt className="flex items-center gap-2">
                 <span aria-hidden className="size-2.5 rounded-full bg-granat/30" />
                 {t("plataformes")}
@@ -127,7 +127,7 @@ export function VendesView({ dades, franges }: { dades: Record<Periode, DadesVen
               </dd>
             </div>
             <div className="flex items-center justify-between gap-3 pt-3.5">
-              <dt className="text-suau">{t("comissions")}</dt>
+              <dt className="text-tinta">{t("comissions")}</dt>
               <dd className="font-semibold text-granat">{euros(-d.canal.comissions, { senseDecimals: true })}</dd>
             </div>
           </dl>
@@ -140,7 +140,7 @@ export function VendesView({ dades, franges }: { dades: Record<Periode, DadesVen
         <Card>
           <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
             <CardTitle>{t("perPlat")}</CardTitle>
-            <p className="text-[0.82rem] text-suau">
+            <p className="text-[0.82rem] text-tinta">
               {t("ames", {
                 dinar: euros(d.altres.dinar, { senseDecimals: true }),
                 altres: euros(d.altres.acompanyamentsBegudes, { senseDecimals: true }),
@@ -164,8 +164,8 @@ export function VendesView({ dades, franges }: { dades: Record<Periode, DadesVen
                 {d.plats.map((p) => (
                   <tr key={p.nom}>
                     <td className={td}>{p.nom}</td>
-                    <td className={`${td} text-suau`}>{p.unitats}</td>
-                    <td className={`${td} whitespace-nowrap text-suau`}>{euros(p.ingressos)}</td>
+                    <td className={`${td} text-tinta`}>{p.unitats}</td>
+                    <td className={`${td} whitespace-nowrap text-tinta`}>{euros(p.ingressos)}</td>
                     <td className={`${td} w-[34%]`}>
                       <Meter value={p.ingressos / maxPlat} />
                     </td>

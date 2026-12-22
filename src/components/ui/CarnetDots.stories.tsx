@@ -1,4 +1,5 @@
 import preview from "../../../.storybook/preview";
+import { Cell, Cells } from "./docs/Specs";
 import { CarnetDots } from "./CarnetDots";
 
 const meta = preview.meta({
@@ -10,6 +11,25 @@ const meta = preview.meta({
 });
 
 /** The loyalty card ("carnet") collects 8 words. Screen readers get the label, not 8 dots. */
-export const Default = meta.story({});
-export const Empty = meta.story({ args: { filled: 0, label: "Cap paraula encara" } });
-export const Complete = meta.story({ args: { filled: 8, label: "Carnet complet" } });
+export const Overview = meta.story({
+  render: () => (
+    <Cells min={180}>
+      <Cell name="empty">
+        <CarnetDots filled={0} total={8} label="Cap paraula encara" />
+      </Cell>
+      <Cell name="5 of 8">
+        <CarnetDots filled={5} total={8} label="5 de 8 paraules" />
+      </Cell>
+      <Cell name="complete" note="Eight words earn a free dessert.">
+        <CarnetDots filled={8} total={8} label="Carnet complet" />
+      </Cell>
+    </Cells>
+  ),
+});
+
+/** The loyalty card ("carnet") collects 8 words. Screen readers get the label, not 8 dots. */
+export const Default = meta.story({ tags: ["!autodocs"] });
+export const Empty = meta.story({
+  tags: ["!autodocs"], args: { filled: 0, label: "Cap paraula encara" } });
+export const Complete = meta.story({
+  tags: ["!autodocs"], args: { filled: 8, label: "Carnet complet" } });

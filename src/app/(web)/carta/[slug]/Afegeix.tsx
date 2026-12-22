@@ -50,8 +50,8 @@ export function Afegeix({ plat, dinar, falta }: Props) {
         </fieldset>
       )}
 
-      <div className="sticky bottom-0 z-20 -mx-5 flex items-center gap-3 border-t border-linia bg-paper px-4 pt-3.5 pb-6 md:static md:mx-0 md:border-0 md:px-0">
-        <div className="flex items-center rounded-full border border-linia bg-white">
+      <div className="sticky bottom-0 z-20 -mx-5 flex items-center gap-3 border-t border-border bg-paper px-4 pt-3.5 pb-6 md:static md:mx-0 md:border-0 md:px-0">
+        <div className="flex items-center rounded-full border border-border bg-white">
           <button type="button" aria-label={t("treu")} onClick={() => suma(-1)} className="size-11 cursor-pointer border-0 bg-transparent text-xl text-tinta">
             −
           </button>
@@ -79,7 +79,7 @@ export function Afegeix({ plat, dinar, falta }: Props) {
               afegeix({ slug: plat.slug, nom: plat.nom, preu: plat.preu, dinar: triat, detall: plat.detall }, quantitat);
               setFet(true);
             }}
-            className="flex-1 cursor-pointer rounded-full border-0 bg-granat p-4 text-center text-[13px] font-medium tracking-[.06em] text-paper uppercase disabled:cursor-not-allowed disabled:bg-linia disabled:text-suau"
+            className="flex-1 cursor-pointer rounded-full border-0 bg-granat p-4 text-center text-[13px] font-medium tracking-[.06em] text-paper uppercase disabled:cursor-not-allowed disabled:bg-border disabled:text-tinta"
           >
             {!plat.disponible ? tc("noDisponible") : (falta ?? t("afegeix", { preu: euros(total) }))}
           </button>

@@ -1,4 +1,5 @@
 import preview from "../../../.storybook/preview";
+import { Cell, Cells } from "./docs/Specs";
 import { Button } from "./Button";
 import { PageHeader } from "./PageHeader";
 
@@ -9,11 +10,39 @@ const meta = preview.meta({
   args: { title: "Vendes", subtitle: "Les últimes 8 setmanes, de dilluns a divendres." },
 });
 
+export const Overview = meta.story({
+  parameters: { layout: "padded" },
+  decorators: [(Story) => <div className="w-full">{Story()}</div>],
+  render: () => (
+    <Cells min={420}>
+      <Cell name="title + subtitle" note="The title is the page’s only h1.">
+        <PageHeader title="Vendes" subtitle="Les últimes 8 setmanes, de dilluns a divendres." />
+      </Cell>
+      <Cell name="with actions" note="Right-aligned on desktop, under the title on mobile.">
+        <PageHeader
+          title="Carta"
+          subtitle="14 de 18 plats a la venda"
+          actions={
+            <>
+              <Button variant="outline">Plats arxivats</Button>
+              <Button>Afegeix un plat</Button>
+            </>
+          }
+        />
+      </Cell>
+      <Cell name="title only">
+        <PageHeader title="Cuina" />
+      </Cell>
+    </Cells>
+  ),
+});
+
 /** Title and subtitle. The title is the page's only `h1`. */
-export const Default = meta.story({});
+export const Default = meta.story({ tags: ["!autodocs"] });
 
 /** With actions: right-aligned on desktop, under the title on mobile. */
 export const WithActions = meta.story({
+  tags: ["!autodocs"],
   args: {
     title: "Carta",
     subtitle: "14 de 18 plats a la venda",
@@ -26,4 +55,5 @@ export const WithActions = meta.story({
   },
 });
 
-export const TitleOnly = meta.story({ args: { title: "Cuina", subtitle: undefined } });
+export const TitleOnly = meta.story({
+  tags: ["!autodocs"], args: { title: "Cuina", subtitle: undefined } });

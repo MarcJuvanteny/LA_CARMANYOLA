@@ -28,8 +28,8 @@ const estils: Record<EstatPadro, string> = {
   empadronat: "bg-granat text-groc",
   "alta-proposada": "bg-groc text-granat",
   "baixa-proposada": "bg-groc text-granat",
-  "ve-aviat": "border border-linia bg-white text-tinta",
-  "de-baixa": "bg-crema text-suau",
+  "ve-aviat": "border border-border bg-white text-tinta",
+  "de-baixa": "bg-paper text-tinta",
 };
 
 const estacioActual = estacioDe();
@@ -76,9 +76,9 @@ export function PadroView({ ingredients, avisos }: { ingredients: Ingredient[]; 
                 {ingredients.map((ing) => {
                   const e = estatDe(ing);
                   return (
-                    <tr key={ing.id} className={cx(e === "de-baixa" && "text-suau")}>
+                    <tr key={ing.id} className={cx(e === "de-baixa" && "text-tinta")}>
                       <td className={`${td} font-medium`}>{ing.nom}</td>
-                      <td className={td}>{ing.comarca ?? <span className="text-suau">{t("perConfirmar")}</span>}</td>
+                      <td className={td}>{ing.comarca ?? <span className="text-tinta">{t("perConfirmar")}</span>}</td>
                       <td className={td}>
                         <span className={cx("inline-block whitespace-nowrap rounded-full px-2.5 py-1 text-[0.75rem] font-semibold", estils[e])}>
                           {t(`estats.${e}`)}
@@ -93,7 +93,7 @@ export function PadroView({ ingredients, avisos }: { ingredients: Ingredient[]; 
               </tbody>
             </table>
           </TableWrap>
-          <p className="mt-4 text-[0.82rem] text-suau">{t("nota")}</p>
+          <p className="mt-4 text-[0.82rem] text-tinta">{t("nota")}</p>
         </Card>
 
       </div>
@@ -107,7 +107,7 @@ export function PadroView({ ingredients, avisos }: { ingredients: Ingredient[]; 
             return (
               <li
                 key={es}
-                className={cx("rounded-2xl p-4", actual ? "border-2 border-granat bg-white" : "border border-linia bg-paper/60")}
+                className={cx("rounded-2xl p-4", actual ? "border-2 border-granat bg-white" : "border border-border bg-paper/60")}
                 aria-current={actual ? "true" : undefined}
               >
                 <p className="flex items-center justify-between">
@@ -118,7 +118,7 @@ export function PadroView({ ingredients, avisos }: { ingredients: Ingredient[]; 
                   {llista.map((i) => (
                     <li key={i.id} className="flex justify-between gap-2">
                       <span>{i.nom}</span>
-                      <span className="text-right text-[0.8rem] text-suau">{i.comarca ?? ""}</span>
+                      <span className="text-right text-[0.8rem] text-tinta">{i.comarca ?? ""}</span>
                     </li>
                   ))}
                 </ul>
@@ -149,7 +149,7 @@ export function PadroView({ ingredients, avisos }: { ingredients: Ingredient[]; 
                     value={anunci}
                     rows={4}
                     onChange={(e) => setAnuncis((s) => ({ ...s, [a.id]: e.target.value }))}
-                    className="w-full rounded-2xl border border-linia bg-paper p-3.5 text-[0.92rem] leading-relaxed outline-none focus:border-granat"
+                    className="w-full rounded-2xl border border-border bg-paper p-3.5 text-[0.92rem] leading-relaxed outline-none focus:border-granat"
                   />
                 </>
               ) : (

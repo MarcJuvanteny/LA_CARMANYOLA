@@ -53,7 +53,7 @@ export function Sidebar() {
                 aria-current={actiu ? "page" : undefined}
                 className={cx(
                   "flex min-h-11 items-center justify-between rounded-xl px-3 text-[0.95rem] transition-colors",
-                  actiu ? "bg-granat font-semibold text-groc" : "text-tinta hover:bg-crema",
+                  actiu ? "bg-granat font-semibold text-groc" : "text-tinta hover:bg-paper",
                 )}
               >
                 {t(it.key)}
@@ -73,7 +73,7 @@ export function Sidebar() {
 
   const peu = (
     <div className="space-y-3">
-      <div className="flex gap-3 rounded-2xl bg-crema p-3.5 text-[0.8rem] leading-snug">
+      <div className="flex gap-3 rounded-2xl bg-paper p-3.5 text-[0.8rem] leading-snug">
         <Isotip className="mt-0.5 size-6 shrink-0" />
         <p>
           {t.rich("revisio", {
@@ -85,8 +85,8 @@ export function Sidebar() {
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <Pill dashed>{t("simulades")}</Pill>
-        <span className="flex items-center gap-1.5 text-[0.75rem] text-suau" role="status">
-          <span aria-hidden className={cx("size-2 rounded-full", directe.connectat ? "bg-granat animate-pulse" : "bg-linia")} />
+        <span className="flex items-center gap-1.5 text-[0.75rem] text-tinta" role="status">
+          <span aria-hidden className={cx("size-2 rounded-full", directe.connectat ? "bg-granat animate-pulse" : "bg-border")} />
           {directe.connectat ? t("enDirecte") : t("desconnectat")}
           {directe.ultima && ` · ${t("ultima", { hora: hora(directe.ultima) })}`}
         </span>
@@ -105,7 +105,7 @@ export function Sidebar() {
             })}
             className={cx(
               "min-h-9 min-w-10 pointer-coarse:min-h-11 pointer-coarse:min-w-11 rounded-full px-2.5 text-[0.75rem] font-semibold uppercase tracking-wide transition-colors",
-              idioma === l ? "bg-tinta text-white" : "text-suau hover:bg-crema hover:text-tinta",
+              idioma === l ? "bg-tinta text-white" : "text-tinta hover:bg-paper hover:text-tinta",
             )}
           >
             {l}
@@ -122,7 +122,7 @@ export function Sidebar() {
           {simulant ? t("simulant") : t("simula")}
         </button>
         <form action={surt}>
-          <button type="submit" className="min-h-11 text-[0.8rem] text-suau underline-offset-2 hover:underline">
+          <button type="submit" className="min-h-11 text-[0.8rem] text-tinta underline-offset-2 hover:underline">
             {t("surt")}
           </button>
         </form>
@@ -133,7 +133,7 @@ export function Sidebar() {
   return (
     <>
       {/* Mòbil: barra superior + calaix */}
-      <div className="sticky top-0 z-30 flex items-center justify-between border-b border-linia bg-white px-4 py-3 lg:hidden">
+      <div className="sticky top-0 z-30 flex items-center justify-between border-b border-border bg-white px-4 py-3 lg:hidden">
         <Link href="/panel" className="py-1">
           <Imagotip className="h-6" />
         </Link>
@@ -142,7 +142,7 @@ export function Sidebar() {
           onClick={() => setObert((o) => !o)}
           aria-expanded={obert}
           aria-controls="menu-panel"
-          className="flex min-h-11 items-center gap-2 rounded-full border border-linia px-4 text-sm font-semibold"
+          className="flex min-h-11 items-center gap-2 rounded-full border border-border px-4 text-sm font-semibold"
         >
           {obert ? t("tanca") : t("menu")}
           {!obert && pendents() > 0 && <Badge>{pendents()}</Badge>}
@@ -156,7 +156,7 @@ export function Sidebar() {
       )}
 
       {/* Escriptori */}
-      <aside className="sticky top-0 hidden h-dvh w-[236px] shrink-0 flex-col justify-between border-r border-linia bg-white px-4 pt-8 pb-6 lg:flex">
+      <aside className="sticky top-0 hidden h-dvh w-[236px] shrink-0 flex-col justify-between border-r border-border bg-white px-4 pt-8 pb-6 lg:flex">
         <div>
           <Link href="/panel" className="mb-9 block px-1 pt-2">
             <Imagotip className="h-[26px]" />
