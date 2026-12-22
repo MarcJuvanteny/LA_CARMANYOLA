@@ -1,3 +1,4 @@
+import { Usage } from "./docs/Specs";
 import preview from "../../../.storybook/preview";
 import { StatCard } from "./StatCard";
 
@@ -22,6 +23,23 @@ export const Overview = meta.story({
 });
 
 /** One KPI. The figure uses tabular numbers so columns of cards line up. */
+/** When to use it, and what to avoid. */
+export const WhenToUse = meta.story({
+  parameters: { layout: "padded" },
+  render: () => (
+    <Usage
+      dos={[
+        "One number per card, with a label and a short comparison note.",
+        "Put them in a row of four on wide screens.",
+      ]}
+      donts={[
+        "Several numbers in one card.",
+        "A note that repeats the label: say how it compares (“+8% vs dimarts”).",
+      ]}
+    />
+  ),
+});
+
 export const Default = meta.story({ tags: ["!autodocs"] });
 
 /** A row of KPIs, as at the top of Sales. */

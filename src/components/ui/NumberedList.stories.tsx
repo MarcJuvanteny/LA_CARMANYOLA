@@ -1,5 +1,5 @@
 import preview from "../../../.storybook/preview";
-import { Cell, Cells } from "./docs/Specs";
+import { Cell, Cells, Usage } from "./docs/Specs";
 import { NumberedList } from "./NumberedList";
 
 const meta = preview.meta({
@@ -38,6 +38,23 @@ export const Overview = meta.story({
 });
 
 /** The "why" behind an AI proposal. `**bold**` marks the key figure; no HTML is accepted. */
+/** When to use it, and what to avoid. */
+export const WhenToUse = meta.story({
+  parameters: { layout: "padded" },
+  render: () => (
+    <Usage
+      dos={[
+        "Use it for the AI’s reasons, in the order it gave them.",
+        "Keep each item to a sentence.",
+      ]}
+      donts={[
+        "Long paragraphs in an item.",
+        "Numbering things that have no order: use a plain list.",
+      ]}
+    />
+  ),
+});
+
 export const Default = meta.story({ tags: ["!autodocs"] });
 export const Single = meta.story({
   tags: ["!autodocs"], args: { items: ["Només hi ha **un** motiu."] } });

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import preview from "../../../.storybook/preview";
-import { Cell, Cells } from "./docs/Specs";
+import { Cell, Cells, Usage } from "./docs/Specs";
 import { llegeixPreu, type ErrorPreu } from "@/lib/data/carta";
 import { Field, Input, Select, Textarea } from "./Field";
 
@@ -65,6 +65,24 @@ export const Overview = meta.story({
 });
 
 /** Label and text input. The label is linked to the control; the Input picks up the Field's id by itself. */
+/** When to use which, and what to avoid. */
+export const WhenToUse = meta.story({
+  render: () => (
+    <Usage
+      dos={[
+        "Always give the field a visible label; the placeholder is only an example.",
+        "Show the error after the person leaves the field, in plain words: “Escriu un preu, com 8,50”.",
+        "Use the note for what is expected (format, units) before they make a mistake.",
+      ]}
+      donts={[
+        "Placeholder as the only label: it disappears when typing and screen readers may skip it.",
+        "Red border with no message: colour alone doesn’t say what is wrong.",
+        "Validating on every keystroke: the error appears before they finish typing.",
+      ]}
+    />
+  ),
+});
+
 export const Default = meta.story({ tags: ["!autodocs"] });
 
 /** A note under the control, read by screen readers together with the field. */

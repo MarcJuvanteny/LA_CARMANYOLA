@@ -1,5 +1,5 @@
 import preview from "../../../.storybook/preview";
-import { Spec, Specs } from "./docs/Specs";
+import { Spec, Specs, Usage } from "./docs/Specs";
 import { Pill } from "./Pill";
 
 const meta = preview.meta({
@@ -29,6 +29,16 @@ export const Overview = meta.story({
 });
 
 /** A status or attribute. Read-only: it is not a button and doesn't take focus. */
+/** When to use which, and what to avoid. */
+export const WhenToUse = meta.story({
+  render: () => (
+    <Usage
+      dos={["Use pills for short filters and tags (a word or two).", "Keep a group to the options that fit on one or two lines."]}
+      donts={["Long sentences inside a pill: use a Card or plain text.", "A pill as the main action of a view: that is a Button."]}
+    />
+  ),
+});
+
 export const Default = meta.story({ tags: ["!autodocs"] });
 
 /** Dashed: something pending or optional ("sense foto", "per revisar"). */

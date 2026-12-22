@@ -1,5 +1,5 @@
 import preview from "../../../.storybook/preview";
-import { Cell, Cells } from "./docs/Specs";
+import { Cell, Cells, Usage } from "./docs/Specs";
 import { AiCard, AiEyebrow, Card, CardTitle } from "./Card";
 import { Button } from "./Button";
 import { NumberedList } from "./NumberedList";
@@ -52,6 +52,23 @@ export const Overview = meta.story({
 });
 
 /** The owner's own data: a plain white surface with a heading. */
+/** When to use it, and what to avoid. */
+export const WhenToUse = meta.story({
+  parameters: { layout: "padded" },
+  render: () => (
+    <Usage
+      dos={[
+        "Group one idea per card, with a CardTitle.",
+        "AiCard only for what the AI proposes, so the owner always knows what is a suggestion.",
+      ]}
+      donts={[
+        "Cards inside cards.",
+        "AiCard for ordinary data: butter-yellow means “the AI said this”.",
+      ]}
+    />
+  ),
+});
+
 export const Default = meta.story({
   tags: ["!autodocs"],
   render: (args) => (

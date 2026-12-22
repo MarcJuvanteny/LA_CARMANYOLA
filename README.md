@@ -118,7 +118,7 @@ Per publicar-lo a internet, i per als detalls del simulador i de la IA, mira [`d
 
 ## Component library
 
-The back office is built on its own component library, **La Carmanyola UI**: 14 hand-built components (buttons, cards, form fields, dialogs, meters…) with no UI framework underneath. Each one is documented in Storybook with every variant and state, live controls, and a line saying which screen of the app uses it.
+The back office is built on its own component library, **La Carmanyola UI**: 13 hand-built components (buttons, cards, form fields, dialogs, meters…) with no UI framework underneath. Each one is documented in Storybook with every variant and state, live controls, and a line saying which screen of the app uses it.
 
 **👉 Live:** _link coming soon_ <!-- TODO: replace with the Vercel URL, e.g. [la-carmanyola-ui.vercel.app](https://la-carmanyola-ui.vercel.app) -->
 
@@ -140,7 +140,7 @@ Deploying it to Vercel: [`docs/OPERACIONS.md`](docs/OPERACIONS.md#storybook).
 
 ### En català
 
-El panell està fet amb una biblioteca de components pròpia, **La Carmanyola UI**: 14 components (botons, targetes, camps de formulari, finestres, indicadors…), tots fets a mà, sense cap llibreria de components al darrere. Cada un està documentat a Storybook amb totes les variants i estats, els controls per canviar-ne les propietats i una línia que diu a quina pantalla de l'app es fa servir.
+El panell està fet amb una biblioteca de components pròpia, **La Carmanyola UI**: 13 components (botons, targetes, camps de formulari, finestres, indicadors…), tots fets a mà, sense cap llibreria de components al darrere. Cada un està documentat a Storybook amb totes les variants i estats, els controls per canviar-ne les propietats i una línia que diu a quina pantalla de l'app es fa servir.
 
 - **6 colors.** Les versions clares són opacitats d'aquests colors, mai colors nous.
 - **Una sola font de veritat.** Colors, tipografia, espais, radis i ombres són a [`src/styles/tokens.css`](src/styles/tokens.css). Tailwind en fa les classes i la pàgina de tokens de Storybook el llegeix directament.

@@ -1,5 +1,5 @@
 import preview from "../../../.storybook/preview";
-import { Cell, Cells } from "./docs/Specs";
+import { Cell, Cells, Usage } from "./docs/Specs";
 import { Button } from "./Button";
 import { PageHeader } from "./PageHeader";
 
@@ -38,6 +38,23 @@ export const Overview = meta.story({
 });
 
 /** Title and subtitle. The title is the page's only `h1`. */
+/** When to use it, and what to avoid. */
+export const WhenToUse = meta.story({
+  parameters: { layout: "padded" },
+  render: () => (
+    <Usage
+      dos={[
+        "One per page: its title is the page’s only h1.",
+        "Put the main action on the right (Button) and the secondary one next to it (outline).",
+      ]}
+      donts={[
+        "Two PageHeaders on one page.",
+        "More than two actions in the header: move the rest into the page.",
+      ]}
+    />
+  ),
+});
+
 export const Default = meta.story({ tags: ["!autodocs"] });
 
 /** With actions: right-aligned on desktop, under the title on mobile. */

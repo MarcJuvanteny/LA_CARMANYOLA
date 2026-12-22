@@ -12,4 +12,5 @@ docs/brand/type/
 
 # Storybook
 storybook-static
+public/storybook
 *storybook.log

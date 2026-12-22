@@ -1,5 +1,5 @@
 import preview from "../../../.storybook/preview";
-import { Cell, Cells } from "./docs/Specs";
+import { Cell, Cells, Usage } from "./docs/Specs";
 import { Badge } from "./Badge";
 
 const meta = preview.meta({
@@ -32,6 +32,23 @@ export const Overview = meta.story({
 });
 
 /** A small counter. */
+/** When to use it, and what to avoid. */
+export const WhenToUse = meta.story({
+  parameters: { layout: "padded" },
+  render: () => (
+    <Usage
+      dos={[
+        "A count of things waiting for the person (AI proposals to review).",
+        "Keep it to a number; two digits at most.",
+      ]}
+      donts={[
+        "Text inside a badge: use a Pill.",
+        "A badge for information that is not waiting for action.",
+      ]}
+    />
+  ),
+});
+
 export const Default = meta.story({ tags: ["!autodocs"] });
 
 /** Two-digit counts keep the pill shape. */

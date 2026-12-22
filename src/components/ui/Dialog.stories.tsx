@@ -1,3 +1,4 @@
+import { Usage } from "./docs/Specs";
 import { useEffect, useState } from "react";
 import { fn } from "storybook/test";
 import preview from "../../../.storybook/preview";
@@ -48,6 +49,24 @@ const meta = preview.meta({
 });
 
 /** Opens over the page: focus moves inside, the page behind is inert, Esc / × / a click outside close it and focus returns to the button. */
+/** When to use which, and what to avoid. */
+export const WhenToUse = meta.story({
+  render: () => (
+    <Usage
+      dos={[
+        "Use a dialog for a short task the person must finish or cancel (edit a dish).",
+        "Put the title in the header and the main action at the bottom, as the other screens do.",
+        "Make sure Escape and the close button both work.",
+      ]}
+      donts={[
+        "Opening a dialog from inside another dialog.",
+        "Long reading or big tables: give them their own page.",
+        "A dialog for a message that needs no decision: use text on the page.",
+      ]}
+    />
+  ),
+});
+
 export const Default = meta.story({});
 
 /** The dish editor: form fields inside, and the header stays visible while the content scrolls. */

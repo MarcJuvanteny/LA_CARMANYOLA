@@ -24,7 +24,7 @@ export default definePreview({
     // One page per component: the Overview story (every variant and state together), then the props table,
     // then only the stories that need a frame of their own (a modal, a live validation).
     docs: {
-      canvas: { layout: "padded" },
+      canvas: { layout: "fullscreen" },
       page: () => (
         <>
           <Title />
