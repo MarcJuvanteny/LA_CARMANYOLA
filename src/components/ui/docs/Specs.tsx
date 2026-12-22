@@ -40,3 +40,26 @@ export function Cell({ name, note, children }: { name: string; note?: ReactNode;
     </figure>
   );
 }
+
+/** Do / Don't pair for a component's "Usage" story. Text only; examples come from the real component next to it. */
+export function Usage({ dos, donts }: { dos: ReactNode[]; donts: ReactNode[] }) {
+  const list = (items: ReactNode[]) => (
+    <ul className="m-0 list-none space-y-1.5 p-0 text-hint">
+      {items.map((item, i) => (
+        <li key={i}>{item}</li>
+      ))}
+    </ul>
+  );
+  return (
+    <div className="grid w-full max-w-4xl grid-cols-2 gap-4 max-md:grid-cols-1">
+      <section className="rounded-card border border-verd/40 bg-verd/15 p-4">
+        <h4 className="m-0 mb-2 text-hint font-semibold uppercase tracking-[0.12em] text-verd">Do</h4>
+        {list(dos)}
+      </section>
+      <section className="rounded-card border border-granat/30 bg-granat/10 p-4">
+        <h4 className="m-0 mb-2 text-hint font-semibold uppercase tracking-[0.12em] text-granat">Don’t</h4>
+        {list(donts)}
+      </section>
+    </div>
+  );
+}

@@ -1,0 +1,24 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Foundations/Changelog" />
+
+# Changelog
+
+Changes to the interface library, newest first.
+
+## Palette: from 9 colours to 6
+
+- `crema`, `paper` and `linia` are now one colour: **paper** (`#f7f2e9`).
+- `suau` is now **tinta** (`#38383a`). Secondary text differs only by size and weight.
+- Borders are tinta at 15% (`--color-border`), not a colour of their own.
+- Lighter versions of any colour are opacity tints, never new hex values.
+
+## Documentation
+
+- Each component has an **Overview** with every variant and state together.
+- Introduction, Writing & tone, Accessibility and this changelog added.
+- **When to use** pages for Button, Field, Pill and Dialog.
+
+## First version
+
+- 13 components in `src/components/ui`, documented with Storybook 11.

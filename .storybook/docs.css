@@ -43,8 +43,13 @@
   margin: 0.75rem 0 1.25rem !important;
 }
 .sbdocs-preview .docs-story,
-.sbdocs-preview .docs-story > div {
+.sbdocs-preview .docs-story > div,
+.sbdocs-preview .docs-story [scale] {
   padding: 0 !important;
+  margin: 0 !important;
+}
+.sbdocs-preview .docs-story .innerZoomElementWrapper > div {
+  margin: 0 !important;
 }
 .sbdocs-preview .docs-story .panell {
   padding: 1.25rem !important;

@@ -1,0 +1,27 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Foundations/Accessibility" />
+
+# Accessibility
+
+What the library already does, so new screens keep it.
+
+## Built in
+
+- **Focus.** Every focusable element gets a 2px maroon outline with a 2px gap (`:focus-visible`, set once in `globals.css`).
+- **Touch targets.** Buttons are at least 44px high.
+- **Forms.** Inside a `Field`, the control gets its `id`, `aria-describedby` (note and error) and `aria-invalid` automatically.
+- **Toggles.** `Segmented` is a group of buttons with `aria-pressed`: Tab moves between options, Enter or Space selects.
+- **Dialogs.** Named by their title (`aria-labelledby`), and the close button has a label.
+- **Loading.** A loading `Button` is disabled and `aria-busy`.
+
+## Checked here
+
+- Every story is tested with the Storybook accessibility addon, and a violation fails the test run.
+- The contrast ratios of the text-on-background pairs the app uses are on the [Design tokens](?path=/docs/foundations-design-tokens--docs) page. They are computed from the token values.
+
+## When you add something
+
+1. Use the library component before building a new one.
+2. Don’t use colour alone to say something: add text or an icon.
+3. Make sure it works with the keyboard only.

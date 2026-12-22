@@ -1,6 +1,6 @@
 import { expect, fn, userEvent } from "storybook/test";
 import preview from "../../../.storybook/preview";
-import { Spec, Specs } from "./docs/Specs";
+import { Spec, Specs, Usage } from "./docs/Specs";
 import { Button, ButtonLink } from "./Button";
 
 const meta = preview.meta({
@@ -42,6 +42,26 @@ export const Overview = meta.story({
         </ButtonLink>
       </Spec>
     </Specs>
+  ),
+});
+
+/** When to use which, and what to avoid. */
+export const WhenToUse = meta.story({
+  render: () => (
+    <Usage
+      dos={[
+        "One primary button per view, with a label that says what happens: “Desa”, “Envia la campanya”.",
+        "Outline for the secondary action next to it (“Cancel·la”).",
+        "Use ButtonLink when the action is navigation.",
+        "Keep the button visible while it loads (loading) so the layout doesn’t jump.",
+      ]}
+      donts={[
+        "Two primary buttons side by side: the eye has nowhere to go.",
+        "Vague labels: “D’acord”, “Envia”, “Acceptar”.",
+        "A disabled button with no explanation of what is missing.",
+        "A Button that calls router.push: it is a link and should be a ButtonLink.",
+      ]}
+    />
   ),
 });
 
