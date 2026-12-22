@@ -7,7 +7,7 @@ export function Pill({ children, className, dashed }: { children: ReactNode; cla
     <span
       className={cx(
         "inline-flex items-center rounded-pill border bg-surface px-3.5 py-1.5 text-label text-text",
-        dashed ? "border-dashed border-muted/50" : "border-border",
+        dashed ? "border-dashed border-text/40" : "border-border",
         className,
       )}
     >

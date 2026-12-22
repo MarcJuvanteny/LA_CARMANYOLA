@@ -1,0 +1,180 @@
+/*
+ * Storybook docs pages: use the screen, and keep the brand.
+ * The defaults give a ~1000px column with big padding around small pieces; here the page is wider and denser.
+ */
+
+/* The page */
+.sbdocs-wrapper {
+  padding: 1.5rem 1.5rem 3rem !important;
+}
+.sbdocs-content {
+  max-width: 1320px !important;
+}
+.sbdocs-content > :first-child {
+  margin-top: 0;
+}
+
+/* Titles: Redgato for the page title, the rest stays in the body font */
+.sbdocs-title {
+  font-family: var(--font-titol) !important;
+  font-weight: 400 !important;
+  font-size: 2.4rem !important;
+  line-height: 1.1 !important;
+  color: var(--color-granat) !important;
+  margin-bottom: 0.25rem !important;
+}
+.sbdocs-subtitle {
+  font-size: 1rem !important;
+  line-height: 1.4 !important;
+  opacity: 0.75;
+  margin: 0 0 0.75rem !important;
+}
+.sbdocs h2.css-xe0k1d,
+.sbdocs-h2 {
+  margin-top: 1.75rem !important;
+}
+
+/* Canvases: a thin frame around the piece, not a room */
+/* hide the zoom toolbar */
+.sbdocs-preview > [role="toolbar"] {
+  display: none !important;
+}
+.sbdocs-preview {
+  margin: 0.75rem 0 1.25rem !important;
+}
+.sbdocs-preview .docs-story,
+.sbdocs-preview .docs-story > div {
+  padding: 0 !important;
+}
+.sbdocs-preview .docs-story .panell {
+  padding: 1.25rem !important;
+}
+
+/* The props table: tighter rows */
+.docblock-argstable td,
+.docblock-argstable th {
+  padding-top: 7px !important;
+  padding-bottom: 7px !important;
+}
+
+/* Introduction */
+.sbdocs :where(.intro) p { margin: 0; line-height: 1.5; }
+.sbdocs .intro-hero {
+  background: var(--color-granat);
+  color: var(--color-groc);
+  border-radius: 20px;
+  padding: 2.5rem 2.75rem 2.25rem;
+}
+.sbdocs .intro-hero .intro-kicker, .sbdocs .intro-hero .intro-sub {
+  color: var(--color-groc);
+}
+.sbdocs .intro-kicker {
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.8;
+  margin-bottom: 0.75rem !important;
+}
+.sbdocs .intro .intro-hero h1 {
+  font-family: var(--font-titol);
+  font-weight: 400;
+  font-size: 4.2rem;
+  line-height: 0.98;
+  color: var(--color-groc);
+  margin: 0 0 1rem;
+  border: 0;
+}
+.sbdocs .intro-sub { font-size: 1.1rem; max-width: 52ch; opacity: 0.9; }
+.sbdocs .intro-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  margin: 2rem 0 1.5rem;
+}
+.sbdocs .intro-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-granat);
+  font-weight: 700;
+  margin-bottom: 0.5rem !important;
+}
+.sbdocs .intro-big {
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1.25;
+  margin-bottom: 0.6rem !important;
+}
+.sbdocs .intro-turn {
+  font-family: var(--font-titol);
+  font-size: 2.2rem;
+  line-height: 1.1;
+  color: var(--color-granat);
+  margin: 1.75rem 0 0.75rem !important;
+}
+.sbdocs .intro-turn em { font-style: normal; color: var(--color-tinta); }
+.sbdocs .intro-text { max-width: 75ch; font-size: 1.05rem; line-height: 1.55; }
+.sbdocs .intro-quote {
+  margin: 1.75rem 0 !important;
+  padding: 1rem 1.5rem;
+  border-left: 6px solid var(--color-granat);
+  background: var(--color-paper);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+.sbdocs .intro-quote strong { color: var(--color-granat); }
+.sbdocs .intro-note a { color: var(--color-granat); }
+.sbdocs .intro-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.75rem;
+  margin: 0.5rem 0 1.5rem;
+}
+.sbdocs .intro-grid > div {
+  background: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 0.9rem 1rem 1rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+.sbdocs .intro-grid span { display: block; font-size: 1.4rem; margin-bottom: 0.25rem; }
+.sbdocs .intro-grid b { display: block; font-size: 1rem; color: var(--color-granat); margin-bottom: 0.25rem; }
+.sbdocs .intro-close { font-size: 1.15rem; line-height: 1.4; max-width: 60ch; }
+.sbdocs .intro-note {
+  margin-top: 1.5rem !important;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.9rem;
+}
+@media (max-width: 900px) {
+  .intro-split { grid-template-columns: 1fr; }
+  .intro .intro-hero h1 { font-size: 3rem; }
+}
+
+/* MDX page titles match the autodocs ones */
+.sbdocs-content > h1:first-of-type:not(.sbdocs-title) {
+  font-family: var(--font-titol) !important;
+  font-weight: 400 !important;
+  font-size: 2.4rem !important;
+  color: var(--color-granat) !important;
+}
+
+/* Print / save as PDF (used for the "At a glance" board): one wide page, backgrounds kept */
+@page {
+  size: 1400px 1100px;
+  margin: 0;
+}
+@media print {
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .sbdocs-wrapper {
+    padding: 1.5rem !important;
+  }
+  .board > div {
+    column-count: 3 !important;
+  }
+}

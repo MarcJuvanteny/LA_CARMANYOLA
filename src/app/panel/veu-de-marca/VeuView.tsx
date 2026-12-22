@@ -73,7 +73,7 @@ export function VeuView({ inicial }: { inicial: SeccioVeu[] }) {
         subtitle={t("subtitol")}
         actions={
           <>
-            {!canvis && <span className="text-sm text-suau" role="status">{t("totDesat")}</span>}
+            {!canvis && <span className="text-sm text-tinta" role="status">{t("totDesat")}</span>}
             {canvis && (
               <Button variant="outline" onClick={() => setSeccions(desat)}>
                 {t("desfes")}
@@ -97,7 +97,7 @@ export function VeuView({ inicial }: { inicial: SeccioVeu[] }) {
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_400px]">
         <Card className="self-start">
           <CardTitle>{t("prompt")}</CardTitle>
-          <p className="mt-1 text-[0.85rem] text-suau">{t("promptNota")}</p>
+          <p className="mt-1 text-[0.85rem] text-tinta">{t("promptNota")}</p>
           <div className="mt-5 space-y-5">
             {seccions.map((s) => (
               <div key={s.id}>
@@ -112,7 +112,7 @@ export function VeuView({ inicial }: { inicial: SeccioVeu[] }) {
                     setSeccions((ss) => ss.map((x) => (x.id === s.id ? { ...x, text: e.target.value } : x)))
                   }
                   className={cx(
-                    "w-full rounded-2xl border border-linia p-3.5 text-[0.92rem] leading-relaxed outline-none focus:border-granat",
+                    "w-full rounded-2xl border border-border p-3.5 text-[0.92rem] leading-relaxed outline-none focus:border-granat",
                     s.id === "no" ? "bg-granat/10" : "bg-paper",
                   )}
                 />
@@ -138,7 +138,7 @@ export function VeuView({ inicial }: { inicial: SeccioVeu[] }) {
                   onClick={() => setSituacio(s)}
                   className={cx(
                     "min-h-9 pointer-coarse:min-h-11 rounded-full px-3.5 text-[0.82rem] font-medium",
-                    situacio === s ? "bg-granat text-groc" : "bg-paper hover:bg-crema",
+                    situacio === s ? "bg-granat text-groc" : "bg-paper hover:bg-border",
                   )}
                 >
                   {t(`situacions.${s}`)}
@@ -181,7 +181,7 @@ export function VeuView({ inicial }: { inicial: SeccioVeu[] }) {
 
           <Card>
             <CardTitle>{t("revisa")}</CardTitle>
-            <p className="mt-1 text-[0.85rem] text-suau">{t("revisaNota")}</p>
+            <p className="mt-1 text-[0.85rem] text-tinta">{t("revisaNota")}</p>
             <label htmlFor="text-propi" className="sr-only">
               {t("revisa")}
             </label>
@@ -191,14 +191,14 @@ export function VeuView({ inicial }: { inicial: SeccioVeu[] }) {
               onChange={(e) => setTextPropi(e.target.value)}
               rows={3}
               placeholder={t("revisaPlaceholder")}
-              className="mt-3 w-full rounded-2xl border border-linia bg-paper p-3.5 text-[0.92rem] outline-none focus:border-granat"
+              className="mt-3 w-full rounded-2xl border border-border bg-paper p-3.5 text-[0.92rem] outline-none focus:border-granat"
             />
             {textPropi.trim() && (
               <div aria-live="polite">
-                <p className="mt-3 rounded-2xl border border-linia p-3.5 text-[0.92rem] leading-relaxed">
+                <p className="mt-3 rounded-2xl border border-border p-3.5 text-[0.92rem] leading-relaxed">
                   <Marcat text={textPropi} re={re} />
                 </p>
-                <p className={cx("mt-2 text-[0.82rem]", enPropi.length ? "font-semibold text-granat" : "text-suau")}>
+                <p className={cx("mt-2 text-[0.82rem]", enPropi.length ? "font-semibold text-granat" : "text-tinta")}>
                   {enPropi.length ? t("trobades", { paraules: enPropi.join(", ") }) : t("netes")}
                 </p>
               </div>

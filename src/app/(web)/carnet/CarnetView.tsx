@@ -69,7 +69,7 @@ export function CarnetView() {
               <span className="text-[15px] leading-[1.55]">{t("qrText")}</span>
             </div>
           </div>
-          <span className="web-eb hidden text-center text-suau md:block">{t("oAqui")}</span>
+          <span className="web-eb hidden text-center text-tinta md:block">{t("oAqui")}</span>
           <form
             className="flex flex-col gap-4"
             onSubmit={(e) => {
@@ -101,7 +101,7 @@ export function CarnetView() {
                 required
                 autoComplete="given-name"
                 placeholder={t("nomPlaceholder")}
-                className="h-[50px] rounded-xl border border-linia bg-white px-4 text-base"
+                className="h-[50px] rounded-xl border border-border bg-white px-4 text-base"
               />
             </div>
             <div className="flex flex-col gap-1.5">
@@ -116,15 +116,15 @@ export function CarnetView() {
                 required
                 autoComplete="tel"
                 placeholder={t("mobilPlaceholder")}
-                className="h-[50px] rounded-xl border border-linia bg-white px-4 text-base"
+                className="h-[50px] rounded-xl border border-border bg-white px-4 text-base"
               />
-              <span className="text-xs text-suau">{t("mobilNota")}</span>
+              <span className="text-xs text-tinta">{t("mobilNota")}</span>
             </div>
             <div className="flex flex-col gap-1.5">
               <label htmlFor="correu" className="text-[13px] font-medium">
-                {t("correu")} <span className="font-normal text-suau">{t("opcional")}</span>
+                {t("correu")} <span className="font-normal text-tinta">{t("opcional")}</span>
               </label>
-              <input id="correu" name="correu" type="email" autoComplete="email" placeholder={t("correuPlaceholder")} className="h-[50px] rounded-xl border border-linia bg-white px-4 text-base" />
+              <input id="correu" name="correu" type="email" autoComplete="email" placeholder={t("correuPlaceholder")} className="h-[50px] rounded-xl border border-border bg-white px-4 text-base" />
             </div>
             <label className="flex items-start gap-3 text-[13px] leading-[1.55]">
               <input type="checkbox" name="consentiment" className="m-0 size-5 shrink-0 accent-granat" />
@@ -142,7 +142,7 @@ export function CarnetView() {
                 {t("error")}
               </p>
             )}
-            <p id="privacitat" className="m-0 scroll-mt-28 text-xs leading-[1.6] text-suau">
+            <p id="privacitat" className="m-0 scroll-mt-28 text-xs leading-[1.6] text-tinta">
               {t("nota")} <strong className="font-semibold">{t("privacitat")}:</strong> {t("privacitatText")}
             </p>
           </form>

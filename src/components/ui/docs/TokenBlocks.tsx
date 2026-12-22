@@ -1,9 +1,11 @@
 /**
  * Visual blocks for the "Design tokens" docs page. Everything is read from src/styles/tokens.css
  * through ./tokens: change a value there and these pages follow.
+ *
+ * Layout: dense on purpose. Swatches are small, long lists run in two columns, so a whole section fits on one screen.
  */
 import type { CSSProperties, ReactNode } from "react";
-import { aliasOf, inGroup, shortName, tokens, type Token } from "./tokens";
+import { aliasOf, inGroup, shortName, tintOf, tokens, type Token } from "./tokens";
 
 const byName = new Map(tokens.map((t) => [t.name, t]));
 
@@ -37,25 +39,34 @@ const rgbOf = (token: string) => hex(resolve(byName.get(`--color-${token}`)?.val
 
 /* ---------- Shared bits ---------- */
 
-const mono: CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: 12 };
+const mono: CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: 11.5 };
+/** Secondary text: the ink at reduced opacity (a tint, never another colour). */
+const soft: CSSProperties = { opacity: 0.7 };
+const hairline = "1px solid var(--color-border)";
 
-function Grid({ min = 180, children }: { min?: number; children: ReactNode }) {
-  return <div className="sb-unstyled" style={{ display: "grid", gap: 16, gridTemplateColumns: `repeat(auto-fill, minmax(${min}px, 1fr))`, margin: "16px 0 32px" }}>{children}</div>;
+function Grid({ min = 150, gap = 10, children }: { min?: number; gap?: number; children: ReactNode }) {
+  return <div className="sb-unstyled" style={{ display: "grid", gap, gridTemplateColumns: `repeat(auto-fill, minmax(${min}px, 1fr))`, margin: "10px 0 20px" }}>{children}</div>;
 }
 
-function Rows({ children }: { children: ReactNode }) {
-  return <div className="sb-unstyled" style={{ display: "grid", gap: 0, margin: "16px 0 32px", borderTop: "1px solid var(--color-linia)" }}>{children}</div>;
+/** A list of rows, in two columns when there is room. */
+function Rows({ children, min = 460 }: { children: ReactNode; min?: number }) {
+  return <div className="sb-unstyled" style={{ display: "grid", columnGap: 32, gridTemplateColumns: `repeat(auto-fill, minmax(${min}px, 1fr))`, margin: "10px 0 20px", borderTop: hairline }}>{children}</div>;
 }
 
 function Row({ token, children, meta }: { token: Token; children: ReactNode; meta?: ReactNode }) {
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) 220px", gap: 16, alignItems: "center", padding: "14px 0", borderBottom: "1px solid var(--color-linia)" }}>
+    <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) 190px", gap: 12, alignItems: "center", padding: "7px 0", borderBottom: hairline }}>
       <div style={{ minWidth: 0 }}>{children}</div>
-      <div style={{ ...mono, color: "var(--color-suau)", lineHeight: 1.6 }}>
-        <div style={{ color: "var(--color-tinta)", fontWeight: 600 }}>{token.name}</div>
-        <div>{token.value}{token.lineHeight ? ` / ${token.lineHeight}` : ""}</div>
+      <div style={{ ...mono, lineHeight: 1.45 }}>
+        <div style={{ fontWeight: 600 }}>{token.name}</div>
+        {token.value && (
+          <div style={soft}>
+            {token.value}
+            {token.lineHeight ? ` / ${token.lineHeight}` : ""}
+          </div>
+        )}
         {meta}
-        {token.note && <div style={{ fontFamily: "var(--font-cos)", fontSize: 12 }}>{token.note}</div>}
+        {token.note && <div style={{ ...soft, fontFamily: "var(--font-cos)", fontSize: 11.5 }}>{token.note}</div>}
       </div>
     </div>
   );
@@ -63,17 +74,19 @@ function Row({ token, children, meta }: { token: Token; children: ReactNode; met
 
 /* ---------- Colour ---------- */
 
-/** The 9 brand colours, with their Tailwind utility and hex value. */
+/** The brand colours, with their Tailwind utility and hex value. */
 export function Palette() {
   return (
-    <Grid>
+    <Grid min={130}>
       {inGroup("Colour · brand palette").map((t) => (
-        <figure key={t.name} style={{ margin: 0, borderRadius: 16, overflow: "hidden", background: "#fff", boxShadow: "0 0 0 1px var(--color-linia)" }}>
-          <div style={{ height: 88, background: `var(${t.name})` }} />
-          <figcaption style={{ padding: "10px 12px 12px" }}>
-            <div style={{ fontWeight: 600, fontSize: 14 }}>{shortName(t.name, "color")}</div>
-            <div style={{ ...mono, color: "var(--color-suau)" }}>{t.value}</div>
-            <div style={{ ...mono, color: "var(--color-suau)" }}>bg-{shortName(t.name, "color")}</div>
+        <figure key={t.name} style={{ margin: 0, borderRadius: 12, overflow: "hidden", background: "#fff", boxShadow: `0 0 0 1px var(--color-border)` }}>
+          <div style={{ height: 56, background: `var(${t.name})` }} />
+          <figcaption style={{ padding: "7px 10px 9px", lineHeight: 1.45 }}>
+            <div style={{ fontWeight: 600, fontSize: 13 }}>{shortName(t.name, "color")}</div>
+            <div style={{ ...mono, ...soft }}>
+              {t.value}
+            </div>
+            <div style={{ ...mono, ...soft }}>bg-{shortName(t.name, "color")}</div>
           </figcaption>
         </figure>
       ))}
@@ -81,18 +94,29 @@ export function Palette() {
   );
 }
 
-/** Semantic aliases: what each colour is for, and which brand colour it points at. */
+/** Semantic aliases: what each colour is for, and which brand colour (or tint of it) it points at. */
 export function SemanticColors() {
   return (
-    <Rows>
+    <Rows min={400}>
       {inGroup("Colour · semantic").map((t) => {
         const target = aliasOf(t.value);
+        const tint = tintOf(t.value);
+        const meta = target ? (
+          <div style={soft}>
+            → {shortName(target, "color")} · {resolve(t.value)}
+          </div>
+        ) : tint ? (
+          <div style={soft}>
+            → {shortName(tint.color, "color")} at {tint.percent}%
+          </div>
+        ) : null;
         return (
-          <Row key={t.name} token={t} meta={target && <div>→ {shortName(target, "color")} · {resolve(t.value)}</div>}>
-            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-              <span style={{ width: 40, height: 40, borderRadius: 10, background: `var(${t.name})`, boxShadow: "inset 0 0 0 1px rgb(0 0 0 / .08)", flexShrink: 0 }} />
-              <span style={{ fontWeight: 600 }}>{shortName(t.name, "color")}</span>
-              <span style={{ ...mono, color: "var(--color-suau)" }}>text-{shortName(t.name, "color")} · bg-{shortName(t.name, "color")}</span>
+          <Row key={t.name} token={{ ...t, value: "" }} meta={meta}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+              <span style={{ width: 28, height: 28, borderRadius: 8, background: `var(${t.name})`, boxShadow: "inset 0 0 0 1px rgb(0 0 0 / .08)", flexShrink: 0 }} />
+              <span style={{ ...mono, ...soft }}>
+                text-{shortName(t.name, "color")} · bg-{shortName(t.name, "color")}
+              </span>
             </div>
           </Row>
         );
@@ -109,15 +133,16 @@ export function Tints() {
     { cls: "bg-granat/75", label: "granat/75", use: "Heatmap: many orders" },
     { cls: "bg-granat", label: "granat", use: "Heatmap: peak, current period" },
     { cls: "bg-verd/15", label: "verd/15", use: "“Payment received” status pill" },
+    { cls: "bg-tinta/15", label: "tinta/15", use: "Hairline borders and dividers (border)" },
   ];
   return (
     <Grid min={150}>
       {tints.map((t) => (
         <figure key={t.label} style={{ margin: 0 }}>
-          <div className={t.cls} style={{ height: 64, borderRadius: 12, boxShadow: "inset 0 0 0 1px rgb(0 0 0 / .06)" }} />
-          <figcaption style={{ marginTop: 8 }}>
-            <div style={{ ...mono, fontWeight: 600 }}>{t.label}</div>
-            <div style={{ fontSize: 12, color: "var(--color-suau)" }}>{t.use}</div>
+          <div className={t.cls} style={{ height: 36, borderRadius: 8, boxShadow: "inset 0 0 0 1px rgb(0 0 0 / .06)" }} />
+          <figcaption style={{ marginTop: 5, lineHeight: 1.4 }}>
+            <span style={{ ...mono, fontWeight: 600 }}>{t.label}</span>
+            <div style={{ fontSize: 12, ...soft }}>{t.use}</div>
           </figcaption>
         </figure>
       ))}
@@ -129,9 +154,8 @@ export function Tints() {
 export function ContrastPairs() {
   const white: Rgb = [255, 255, 255];
   const pairs: { fg: Rgb; bg: Rgb; fgName: string; bgName: string; use: string }[] = [
-    { fg: rgbOf("tinta"), bg: rgbOf("paper"), fgName: "tinta", bgName: "paper", use: "Body text" },
-    { fg: rgbOf("suau"), bg: rgbOf("paper"), fgName: "suau", bgName: "paper", use: "Secondary text, labels" },
-    { fg: rgbOf("suau"), bg: white, fgName: "suau", bgName: "white", use: "Notes inside cards" },
+    { fg: rgbOf("tinta"), bg: rgbOf("paper"), fgName: "tinta", bgName: "paper", use: "Body text, secondary text" },
+    { fg: rgbOf("tinta"), bg: white, fgName: "tinta", bgName: "white", use: "Text inside cards" },
     { fg: rgbOf("groc"), bg: rgbOf("granat"), fgName: "groc", bgName: "granat", use: "Primary button" },
     { fg: rgbOf("granat"), bg: rgbOf("groc"), fgName: "granat", bgName: "groc", use: "Badge, AI marker" },
     { fg: rgbOf("granat"), bg: rgbOf("paper"), fgName: "granat", bgName: "paper", use: "Links, error text" },
@@ -142,17 +166,17 @@ export function ContrastPairs() {
   ];
   const css = (c: Rgb) => `rgb(${c.join(" ")})`;
   return (
-    <Grid min={220}>
+    <Grid min={190}>
       {pairs.map((p) => {
         const r = contrast(p.fg, p.bg);
         return (
-          <div key={p.fgName + p.bgName} style={{ borderRadius: 14, overflow: "hidden", boxShadow: "0 0 0 1px var(--color-linia)", background: "#fff" }}>
-            <div style={{ background: css(p.bg), color: css(p.fg), padding: "14px 14px 12px", fontWeight: 600, fontSize: 15 }}>
+          <div key={p.fgName + p.bgName} style={{ borderRadius: 10, overflow: "hidden", boxShadow: `0 0 0 1px var(--color-border)`, background: "#fff" }}>
+            <div style={{ background: css(p.bg), color: css(p.fg), padding: "8px 11px", fontWeight: 600, fontSize: 13.5 }}>
               {p.fgName} on {p.bgName}
             </div>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", padding: "8px 14px 10px", fontSize: 12 }}>
-              <span style={{ color: "var(--color-suau)" }}>{p.use}</span>
-              <span style={{ ...mono, fontWeight: 600, color: "var(--color-tinta)" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", padding: "5px 11px 7px", fontSize: 11.5 }}>
+              <span style={soft}>{p.use}</span>
+              <span style={{ ...mono, fontWeight: 600 }}>
                 {r.toFixed(1)}:1 {r >= 7 ? "AAA" : r >= 4.5 ? "AA" : "—"}
               </span>
             </div>
@@ -167,10 +191,10 @@ export function ContrastPairs() {
 
 export function FontFamilies() {
   return (
-    <Rows>
+    <Rows min={520}>
       {inGroup("Typography · families").map((t) => (
         <Row key={t.name} token={t}>
-          <div style={{ fontFamily: `var(${t.name})`, fontSize: 30, lineHeight: 1.15 }}>Fricandó amb bolets · 12,50 €</div>
+          <div style={{ fontFamily: `var(${t.name})`, fontSize: 24, lineHeight: 1.15 }}>Fricandó amb bolets · 12,50 €</div>
         </Row>
       ))}
     </Rows>
@@ -211,7 +235,7 @@ export function Weights() {
     <Rows>
       {inGroup("Typography · weights").map((t) => (
         <Row key={t.name} token={t}>
-          <div style={{ fontFamily: "var(--font-cos)", fontWeight: `var(${t.name})` as CSSProperties["fontWeight"], fontSize: 22 }}>Fricandó amb bolets</div>
+          <div style={{ fontFamily: "var(--font-cos)", fontWeight: `var(${t.name})` as CSSProperties["fontWeight"], fontSize: 18 }}>Fricandó amb bolets</div>
         </Row>
       ))}
     </Rows>
@@ -224,7 +248,7 @@ export function LineHeights() {
       {inGroup("Typography · line heights").map((t) => (
         <Row key={t.name} token={t}>
           {t.name.startsWith("--leading") ? (
-            <p style={{ margin: 0, maxWidth: 360, lineHeight: `var(${t.name})`, background: "var(--color-crema)", fontFamily: t.name === "--leading-display" ? "var(--font-titol)" : "var(--font-cos)", fontSize: t.name === "--leading-display" ? 22 : 15 }}>
+            <p style={{ margin: 0, maxWidth: 320, lineHeight: `var(${t.name})`, background: "var(--color-paper)", fontFamily: t.name === "--leading-display" ? "var(--font-titol)" : "var(--font-cos)", fontSize: t.name === "--leading-display" ? 20 : 14 }}>
               Cuina tradicional catalana per emportar, al Poblenou, cada dia.
             </p>
           ) : (
@@ -244,12 +268,14 @@ export function Spacing() {
   const steps = [1, 1.5, 2, 3, 3.5, 4, 5, 6, 7, 10];
   const rem = parseFloat(base?.value ?? "0.25");
   return (
-    <Rows>
+    <Rows min={360}>
       {steps.map((n) => (
-        <div key={n} style={{ display: "grid", gridTemplateColumns: "90px 110px 1fr", gap: 16, alignItems: "center", padding: "8px 0", borderBottom: "1px solid var(--color-linia)" }}>
+        <div key={n} style={{ display: "grid", gridTemplateColumns: "40px 120px 1fr", gap: 12, alignItems: "center", padding: "5px 0", borderBottom: hairline }}>
           <span style={{ ...mono, fontWeight: 600 }}>{n}</span>
-          <span style={{ ...mono, color: "var(--color-suau)" }}>{+(n * rem).toFixed(3)}rem · {n * rem * 16}px</span>
-          <span style={{ height: 14, width: `calc(var(--spacing) * ${n})`, background: "var(--color-granat)", borderRadius: 3 }} />
+          <span style={{ ...mono, ...soft }}>
+            {+(n * rem).toFixed(3)}rem · {n * rem * 16}px
+          </span>
+          <span style={{ height: 10, width: `calc(var(--spacing) * ${n})`, background: "var(--color-granat)", borderRadius: 3 }} />
         </div>
       ))}
     </Rows>
@@ -258,14 +284,14 @@ export function Spacing() {
 
 export function Radii() {
   return (
-    <Grid min={170}>
+    <Grid min={150}>
       {inGroup("Radius").map((t) => (
         <figure key={t.name} style={{ margin: 0 }}>
-          <div style={{ height: 80, borderRadius: `var(${t.name})`, background: "#fff", boxShadow: "inset 0 0 0 1.5px var(--color-granat)" }} />
-          <figcaption style={{ marginTop: 8, ...mono }}>
+          <div style={{ height: 52, borderRadius: `var(${t.name})`, background: "#fff", boxShadow: "inset 0 0 0 1.5px var(--color-granat)" }} />
+          <figcaption style={{ marginTop: 5, ...mono, lineHeight: 1.45 }}>
             <div style={{ fontWeight: 600 }}>rounded-{shortName(t.name, "radius")}</div>
-            <div style={{ color: "var(--color-suau)" }}>{t.value}</div>
-            {t.note && <div style={{ color: "var(--color-suau)", fontFamily: "var(--font-cos)" }}>{t.note}</div>}
+            <div style={soft}>{t.value}</div>
+            {t.note && <div style={{ ...soft, fontFamily: "var(--font-cos)" }}>{t.note}</div>}
           </figcaption>
         </figure>
       ))}
@@ -275,13 +301,13 @@ export function Radii() {
 
 export function Shadows() {
   return (
-    <Grid min={220}>
+    <Grid min={200}>
       {inGroup("Shadow").map((t) => (
         <figure key={t.name} style={{ margin: 0 }}>
-          <div style={{ height: 96, borderRadius: 20, background: "#fff", boxShadow: `var(${t.name})`, margin: "8px 8px 20px" }} />
-          <figcaption style={mono}>
+          <div style={{ height: 56, borderRadius: 14, background: "#fff", boxShadow: `var(${t.name})`, margin: "4px 4px 12px" }} />
+          <figcaption style={{ ...mono, lineHeight: 1.45 }}>
             <div style={{ fontWeight: 600 }}>shadow-{shortName(t.name, "shadow")}</div>
-            {t.note && <div style={{ color: "var(--color-suau)", fontFamily: "var(--font-cos)" }}>{t.note}</div>}
+            {t.note && <div style={{ ...soft, fontFamily: "var(--font-cos)" }}>{t.note}</div>}
           </figcaption>
         </figure>
       ))}

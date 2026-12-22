@@ -58,7 +58,7 @@ export function BarresComparades({
           </div>
         ))}
       </div>
-      <div className="mt-2 flex justify-around gap-2 text-[0.78rem] text-suau" aria-hidden>
+      <div className="mt-2 flex justify-around gap-2 text-[0.78rem] text-tinta" aria-hidden>
         {dades.map((d) => (
           <span key={d.etiqueta} className="flex-1 text-center">
             {d.etiqueta}
@@ -90,7 +90,7 @@ export function BarresComparades({
 
 export function Llegenda({ items }: { items: { label: string; className: string }[] }) {
   return (
-    <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.78rem] text-suau">
+    <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.78rem] text-tinta">
       {items.map((i) => (
         <li key={i.label} className="flex items-center gap-1.5">
           <span aria-hidden className={cx("size-3 rounded-[3px]", i.className)} />

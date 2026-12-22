@@ -13,9 +13,9 @@ export interface StatCardProps {
 export function StatCard({ label, value, note }: StatCardProps) {
   return (
     <Card className="!p-5">
-      <p className="eyebrow text-muted">{label}</p>
+      <p className="eyebrow text-text">{label}</p>
       <p className="xifra mt-1.5 text-kpi text-text">{value}</p>
-      <p className="mt-3 text-caption text-muted">{note}</p>
+      <p className="mt-3 text-caption text-text">{note}</p>
     </Card>
   );
 }

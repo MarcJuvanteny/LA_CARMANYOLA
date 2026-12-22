@@ -52,12 +52,12 @@ export default async function CuinaPage() {
           <Pill dashed={estat !== "enviat"}>{t(`estat.${estat ?? "pendent"}`)}</Pill>
         </div>
         {dema.length === 0 ? (
-          <p className="text-suau">{t("buit")}</p>
+          <p className="text-tinta">{t("buit")}</p>
         ) : (
           <TableWrap>
             <table className="w-full min-w-[480px] text-left">
               <caption className="sr-only">{t("dema", { dia: diaDema })}</caption>
-              <thead className="text-[0.82rem] text-suau">
+              <thead className="text-[0.82rem] text-tinta">
                 <tr>
                   <th scope="col" className="pb-2 font-normal">{t("plat")}</th>
                   <th scope="col" className="pb-2 text-right font-normal">{t("racions")}</th>
@@ -66,17 +66,17 @@ export default async function CuinaPage() {
               </thead>
               <tbody>
                 {dema.map((p) => (
-                  <tr key={p.id} className="border-t border-linia">
+                  <tr key={p.id} className="border-t border-border">
                     <th scope="row" className="py-3 pr-4 text-[1.05rem] font-semibold">{p.nom}</th>
                     <td className="xifra py-3 text-right text-[1.6rem]">
                       {p.racions}
                       {p.ajustat && (
-                        <span className="ml-2 align-middle text-[0.8rem] font-normal text-suau">
+                        <span className="ml-2 align-middle text-[0.8rem] font-normal text-tinta">
                           {t("habitual", { n: p.habitual })}
                         </span>
                       )}
                     </td>
-                    <td className="py-3 pl-6 text-[0.9rem] text-suau">{p.ajustat ? p.motiu : t("senseCanvis")}</td>
+                    <td className="py-3 pl-6 text-[0.9rem] text-tinta">{p.ajustat ? p.motiu : t("senseCanvis")}</td>
                   </tr>
                 ))}
               </tbody>
@@ -105,7 +105,7 @@ export default async function CuinaPage() {
           <CardTitle>{t("avui")}</CardTitle>
           <ul className="m-0 mt-3 grid list-none gap-x-8 gap-y-2 p-0 sm:grid-cols-2">
             {plaAvui.map((p, i) => (
-              <li key={i} className="flex items-baseline justify-between gap-4 border-b border-linia py-2">
+              <li key={i} className="flex items-baseline justify-between gap-4 border-b border-border py-2">
                 <span>{(p.dishes as unknown as { name: string } | null)?.name ?? "—"}</span>
                 <span className="xifra text-[1.2rem]">{p.planned}</span>
               </li>

@@ -68,7 +68,7 @@ export function ResumView({ avui, setmana, ara, queden, empadronats, carnet: cb,
                   <Link href={p.href} className="group flex min-h-14 items-center justify-between gap-3 py-2.5">
                     <span className="min-w-0">
                       <span className="eyebrow block text-granat">{tn(p.seccio)}</span>
-                      <span className={cx("block text-[0.95rem]", fet && "text-suau line-through")}>{p.titol}</span>
+                      <span className={cx("block text-[0.95rem]", fet && "text-tinta line-through")}>{p.titol}</span>
                     </span>
                     <span className="shrink-0 text-[0.82rem] font-semibold text-granat group-hover:underline">
                       {fet ? t(`estat.${estat}`) : t("revisa")}
@@ -104,7 +104,7 @@ export function ResumView({ avui, setmana, ara, queden, empadronats, carnet: cb,
               {empadronats.map((i) => (
                 <li key={i.id}>
                   <Pill>
-                    {i.nom} <span className="ml-1 text-suau">· {i.comarca}</span>
+                    {i.nom} <span className="ml-1 text-tinta">· {i.comarca}</span>
                   </Pill>
                 </li>
               ))}
@@ -118,7 +118,7 @@ export function ResumView({ avui, setmana, ara, queden, empadronats, carnet: cb,
           <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
             <div>
               <CardTitle>{t("setmana")}</CardTitle>
-              <p className="mt-1 text-[0.82rem] text-suau">
+              <p className="mt-1 text-[0.82rem] text-tinta">
                 {euros(setmana.ingressos, { senseDecimals: true })} ·{" "}
                 {setmana.ingressosAnteriors ? percent(setmana.ingressos / setmana.ingressosAnteriors - 1, { signe: true }) : "—"}
               </p>
@@ -145,30 +145,30 @@ export function ResumView({ avui, setmana, ara, queden, empadronats, carnet: cb,
 
         <Card>
           <CardTitle>{t("carnet")}</CardTitle>
-          <p className="mt-1 text-[0.82rem] text-suau">{t("ambCarnet", { n: cb.total })}</p>
+          <p className="mt-1 text-[0.82rem] text-tinta">{t("ambCarnet", { n: cb.total })}</p>
           <p className="eyebrow mt-4 text-tinta">{t("enCurs")}</p>
           <ul className="mt-3 space-y-3">
             {trams.map((x) => (
               <li key={x.clau} className="text-[0.88rem]">
                 <span className="flex justify-between">
                   <span>{t(`tram.${x.clau}`)}</span>
-                  <span className="text-suau">{x.n}</span>
+                  <span className="text-tinta">{x.n}</span>
                 </span>
                 <Meter value={x.n / maxTram} className="mt-1.5" />
               </li>
             ))}
           </ul>
-          <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-linia pt-4 text-[0.82rem]">
+          <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-border pt-4 text-[0.82rem]">
             <div>
-              <dt className="text-suau">{t("paraulesSetmana")}</dt>
+              <dt className="text-tinta">{t("paraulesSetmana")}</dt>
               <dd className="font-cos text-[1.4rem] font-semibold tabular-nums">{cb.paraules_setmana}</dd>
             </div>
             <div>
-              <dt className="text-suau">{t("complets")}</dt>
+              <dt className="text-tinta">{t("complets")}</dt>
               <dd className="font-cos text-[1.4rem] font-semibold tabular-nums">{cb.carnets_completats}</dd>
             </div>
           </dl>
-          <p className="mt-3 text-[0.8rem] text-suau">
+          <p className="mt-3 text-[0.8rem] text-tinta">
             {t("postresSetmana", { n: cb.postres_setmana })} {t("directes", { pct: percent(cb.directes ?? 0) })}
           </p>
         </Card>

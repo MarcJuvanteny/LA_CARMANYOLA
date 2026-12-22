@@ -573,7 +573,11 @@
     "contrasenya": "Contrasenya",
     "entra": "Entra",
     "entrant": "Entrant…",
-    "error": "El correu o la contrasenya no són correctes."
+    "error": "El correu o la contrasenya no són correctes.",
+    "demoTitol": "Compte de demo",
+    "demoText": "Entra-hi per veure el panell. Les dades són fictícies i no s'envia cap avís real.",
+    "demoCorreu": "Correu",
+    "demoContrasenya": "Contrasenya"
   },
   "web": {
     "nav": {

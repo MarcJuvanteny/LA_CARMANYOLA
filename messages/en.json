@@ -955,6 +955,10 @@
     "contrasenya": "Password",
     "entra": "Sign in",
     "entrant": "Signing in…",
-    "error": "The email or password is incorrect."
+    "error": "The email or password is incorrect.",
+    "demoTitol": "Demo account",
+    "demoText": "Sign in to explore the dashboard. The data is fictional and no real message is sent.",
+    "demoCorreu": "Email",
+    "demoContrasenya": "Password"
   }
 }

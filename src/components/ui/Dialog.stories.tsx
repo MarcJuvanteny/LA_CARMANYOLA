@@ -31,8 +31,9 @@ const meta = preview.meta({
   parameters: {
     docs: {
       subtitle: "Used in the app: Dish editor (Menu), Customer card (Customers).",
+      description: { component: "`actions` go in the header, before the close button: the customer card shows the completed loyalty cards there (`<Pill>3 complets</Pill>`). `open` is controlled by the caller." },
       // Each story in its own frame, so an open modal doesn't cover the docs page.
-      story: { inline: false, iframeHeight: "520px" },
+      story: { inline: false, iframeHeight: "420px" },
     },
   },
   args: {
@@ -79,8 +80,10 @@ export const DishEditor = meta.story({
 
 /** `actions` go in the header, before the close button: the customer card shows the completed loyalty cards there. */
 export const WithHeaderActions = meta.story({
+  tags: ["!autodocs"],
   args: { title: "Marta Puig", actions: <Pill>3 complets</Pill>, children: <p>Client des de març · 41 comandes · última fa 4 dies.</p> },
 });
 
 /** Starts closed: the trigger button opens it. */
-export const Closed = meta.story({ args: { open: false } });
+export const Closed = meta.story({
+  tags: ["!autodocs"], args: { open: false } });

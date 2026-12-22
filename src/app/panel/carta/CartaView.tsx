@@ -131,7 +131,7 @@ export function CartaView({ plats: inicials, seccions, suplementDinar, queQueda,
             <Button variant="ghost" onClick={() => setAfegint(false)}>
               {t("cancel")}
             </Button>
-            <p className="w-full text-[0.8rem] text-suau">{t("nouNota")}</p>
+            <p className="w-full text-[0.8rem] text-tinta">{t("nouNota")}</p>
           </form>
         </Card>
       )}
@@ -150,7 +150,7 @@ export function CartaView({ plats: inicials, seccions, suplementDinar, queQueda,
               <section key={s} className={cx(idx > 0 && "mt-7")}>
                 <div className="flex items-end justify-between gap-3">
                   <CardTitle as="h2">{t(`seccio.${s}`)}</CardTitle>
-                  <span className="eyebrow hidden text-suau sm:block" aria-hidden>
+                  <span className="eyebrow hidden text-tinta sm:block" aria-hidden>
                     {t("aLaVenda")}
                   </span>
                 </div>
@@ -159,7 +159,7 @@ export function CartaView({ plats: inicials, seccions, suplementDinar, queQueda,
                     <li
                       key={p.slug}
                       className={cx(
-                        "group/fila -mx-2 flex items-center justify-between gap-4 rounded-xl border-t border-linia px-2 py-1.5 hover:bg-paper",
+                        "group/fila -mx-2 flex items-center justify-between gap-4 rounded-xl border-t border-border px-2 py-1.5 hover:bg-paper",
                       )}
                     >
                       <button
@@ -169,17 +169,17 @@ export function CartaView({ plats: inicials, seccions, suplementDinar, queQueda,
                         aria-label={t("editaPlat", { plat: p.nom })}
                         className="flex min-h-11 min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 text-left"
                       >
-                        <span className={cx("font-medium", !p.disponible && "text-suau")}>{p.nom}</span>
+                        <span className={cx("font-medium", !p.disponible && "text-tinta")}>{p.nom}</span>
                         {p.temporada !== "tot l'any" && <Etiqueta>{t(`temporades.${p.temporada}`)}</Etiqueta>}
                         {p.etiquetes.map((e) => (
                           <Etiqueta key={e}>{e}</Etiqueta>
                         ))}
-                        <span aria-hidden className="text-[0.8rem] text-suau opacity-0 transition-opacity group-hover/fila:opacity-100">
+                        <span aria-hidden className="text-[0.8rem] text-tinta opacity-0 transition-opacity group-hover/fila:opacity-100">
                           ✎
                         </span>
                       </button>
                       <span className="flex items-center gap-4">
-                        <span className={cx("w-16 text-right text-[0.92rem] tabular-nums", !p.disponible && "text-suau")}>{euros(p.preu)}</span>
+                        <span className={cx("w-16 text-right text-[0.92rem] tabular-nums", !p.disponible && "text-tinta")}>{euros(p.preu)}</span>
                         <Interruptor on={p.disponible} onChange={(disponible) => canvia(p.slug, { disponible })} label={t("aLaVendaPlat", { plat: p.nom })} />
                       </span>
                     </li>
@@ -190,8 +190,8 @@ export function CartaView({ plats: inicials, seccions, suplementDinar, queQueda,
           })}
 
           {arxivats.length > 0 && (
-            <details className="group mt-8 border-t border-linia pt-4">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-[0.9rem] font-medium text-suau [&::-webkit-details-marker]:hidden">
+            <details className="group mt-8 border-t border-border pt-4">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-[0.9rem] font-medium text-tinta [&::-webkit-details-marker]:hidden">
                 {t("arxivats", { n: arxivats.length })}
                 <span aria-hidden className="transition-transform group-open:rotate-180">
                   ⌄
@@ -199,7 +199,7 @@ export function CartaView({ plats: inicials, seccions, suplementDinar, queQueda,
               </summary>
               <ul className="mt-1">
                 {arxivats.map((p) => (
-                  <li key={p.slug} className="flex items-center justify-between gap-3 border-t border-linia py-2 text-[0.92rem] text-suau">
+                  <li key={p.slug} className="flex items-center justify-between gap-3 border-t border-border py-2 text-[0.92rem] text-tinta">
                     <span>
                       {p.nom} · {t(`seccio.${p.seccio}`)}
                     </span>
@@ -212,7 +212,7 @@ export function CartaView({ plats: inicials, seccions, suplementDinar, queQueda,
             </details>
           )}
 
-          <p className="mt-6 text-[0.82rem] text-suau">{t("nota")}</p>
+          <p className="mt-6 text-[0.82rem] text-tinta">{t("nota")}</p>
       </Card>
 
       <Dialog open={!!actual} title={actual?.nom ?? ""} onClose={tanca} closeLabel={tPanel("tanca")}>
@@ -309,7 +309,7 @@ function Fitxa({
 
         <div>
           <div className="mb-1.5 flex items-center justify-between gap-2">
-            <span className="eyebrow text-suau" id="descripcio-label">
+            <span className="eyebrow text-tinta" id="descripcio-label">
               {t("descripcio")}
             </span>
             <Segmented<Idioma>
@@ -334,7 +334,7 @@ function Fitxa({
         </div>
 
         <fieldset>
-          <legend className="eyebrow mb-2 text-suau">{t("alergens")}</legend>
+          <legend className="eyebrow mb-2 text-tinta">{t("alergens")}</legend>
           <div className="flex flex-wrap gap-1.5">
             {ALERGENS.map((a) => {
               const on = plat.alergens.includes(a);
@@ -346,7 +346,7 @@ function Fitxa({
                   onClick={() => onCanvi({ alergens: on ? plat.alergens.filter((x) => x !== a) : [...plat.alergens, a] })}
                   className={cx(
                     "min-h-9 pointer-coarse:min-h-11 rounded-full border px-3 text-[0.8rem] transition-colors",
-                    on ? "border-tinta bg-tinta text-white" : "border-linia text-suau hover:border-tinta/40 hover:text-tinta",
+                    on ? "border-tinta bg-tinta text-white" : "border-border text-tinta hover:border-tinta/40 hover:text-tinta",
                   )}
                 >
                   {a}
@@ -359,7 +359,7 @@ function Fitxa({
         <NutricioCamps key={plat.slug} nutricio={plat.nutricio} onDesa={(nutricio) => onCanvi({ nutricio })} />
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-linia pt-4">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
         {confirma ? (
           <div className="flex flex-wrap items-center gap-2" role="alert">
             <p className="w-full text-[0.85rem]">{t("arxivaPregunta", { plat: plat.nom })}</p>
@@ -370,7 +370,7 @@ function Fitxa({
           </div>
         ) : (
           <>
-            <button type="button" className="min-h-11 text-[0.88rem] font-medium text-suau underline underline-offset-2 hover:text-granat" onClick={() => setConfirma(true)}>
+            <button type="button" className="min-h-11 text-[0.88rem] font-medium text-tinta underline underline-offset-2 hover:text-granat" onClick={() => setConfirma(true)}>
               {t("arxiva")}
             </button>
             <Button onClick={onFet}>{t("fet")}</Button>
@@ -433,7 +433,7 @@ function Foto({ plat, fotoFitxa, onCanvi }: { plat: Plat; fotoFitxa?: string; on
           {plat.imatge && (
             <button
               type="button"
-              className="min-h-11 px-2 text-[0.85rem] font-medium text-suau underline underline-offset-2 hover:text-granat"
+              className="min-h-11 px-2 text-[0.85rem] font-medium text-tinta underline underline-offset-2 hover:text-granat"
               disabled={pujant}
               onClick={() => treuFoto(plat.slug).then(() => onCanvi(undefined), () => setError(true))}
             >
@@ -441,7 +441,7 @@ function Foto({ plat, fotoFitxa, onCanvi }: { plat: Plat; fotoFitxa?: string; on
             </button>
           )}
         </div>
-        <p className={cx("text-[0.78rem]", error ? "font-semibold text-granat" : "text-suau")} role={error ? "alert" : undefined}>
+        <p className={cx("text-[0.78rem]", error ? "font-semibold text-granat" : "text-tinta")} role={error ? "alert" : undefined}>
           {error ? t("fotoError") : t("fotoNota")}
         </p>
       </div>
@@ -472,8 +472,8 @@ function NutricioCamps({ nutricio, onDesa }: { nutricio?: Nutricio; onDesa: (n: 
 
   return (
     <fieldset>
-      <legend className="eyebrow mb-1 text-suau">{t("titol")}</legend>
-      <p className="mb-3 text-[0.8rem] text-suau">{t("nota")}</p>
+      <legend className="eyebrow mb-1 text-tinta">{t("titol")}</legend>
+      <p className="mb-3 text-[0.8rem] text-tinta">{t("nota")}</p>
       <div className="grid grid-cols-2 gap-x-3 gap-y-2 sm:grid-cols-4">
         {CAMPS_NUTRICIO.map((k) => (
           <label key={k} className="flex flex-col gap-1 text-[0.8rem]">
@@ -523,7 +523,7 @@ function PreuInput({ centims, onChange, onCommit }: { centims: number; onChange:
           }}
           className="pr-8 tabular-nums"
         />
-        <span aria-hidden className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-suau">
+        <span aria-hidden className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-tinta">
           €
         </span>
       </div>
@@ -532,13 +532,13 @@ function PreuInput({ centims, onChange, onCommit }: { centims: number; onChange:
 }
 
 function Etiqueta({ children }: { children: ReactNode }) {
-  return <span className="rounded-full bg-crema px-2 py-0.5 text-[0.72rem] text-suau">{children}</span>;
+  return <span className="rounded-full bg-paper px-2 py-0.5 text-[0.72rem] text-tinta">{children}</span>;
 }
 
 function Interruptor({ on, onChange, label }: { on: boolean; onChange: (v: boolean) => void; label: string }) {
   return (
     <button type="button" role="switch" aria-checked={on} aria-label={label} onClick={() => onChange(!on)} className="grid min-h-11 min-w-11 place-items-center">
-      <span className={cx("relative h-6 w-10 rounded-full transition-colors", on ? "bg-granat" : "bg-linia")}>
+      <span className={cx("relative h-6 w-10 rounded-full transition-colors", on ? "bg-granat" : "bg-border")}>
         <span className={cx("absolute top-0.5 size-5 rounded-full bg-white shadow transition-[left]", on ? "left-[18px]" : "left-0.5")} />
       </span>
     </button>

@@ -6,21 +6,19 @@ import { ContrastPairs, FontFamilies, LineHeights, Palette, Radii, SemanticColor
 # Design tokens
 
 Everything on this page is read from **`src/styles/tokens.css`**, the single source of truth. Nothing is copied by hand:
-change a value there and both the app and this page follow.
-
-> **Palette audited and reduced from 14 to 9 colours.**
-> Illustration colours are artwork and are not part of the UI palette.
+change a value there and both the app and this page follow. Illustration colours on the home page are artwork and are not part of the UI palette.
 
 ## Colour
 
 ### Brand palette
 
+Six colours. Anything lighter is the same colour at a set opacity (next block), never a new hex value.
+
 <Palette />
 
-### Light versions are opacity tints
+### Opacity tints
 
-There are no "light" colours in the palette. When the UI needs a lighter version, it uses a colour from the palette at a set opacity
-(`bg-granat/10`), never a new hex value. These are the tints the app uses:
+When the UI needs a lighter version of a palette colour it uses an opacity (`bg-granat/10`). These are the tints the app uses:
 
 <Tints />
 

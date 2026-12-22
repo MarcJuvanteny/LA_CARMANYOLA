@@ -43,7 +43,7 @@ export default async function FitxaPage({ params }: PageProps<"/carta/[slug]">) 
     <main className="mx-auto w-full max-w-[1240px] pb-10 md:px-[clamp(18px,4vw,56px)] md:pt-6">
       <div className="grid md:grid-cols-2 md:items-start md:gap-[clamp(32px,5vw,72px)]">
         <div className="flex flex-col gap-2 rounded-b-[32px] bg-white px-5 pt-[18px] pb-8 md:sticky md:top-28 md:rounded-[32px] md:p-8">
-          <Link href="/carta" aria-label={t("tornaCarta")} className="flex size-11 items-center justify-center rounded-full border border-linia text-tinta">
+          <Link href="/carta" aria-label={t("tornaCarta")} className="flex size-11 items-center justify-center rounded-full border border-border text-tinta">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M15 5l-7 7 7 7" />
             </svg>
@@ -92,7 +92,7 @@ export default async function FitxaPage({ params }: PageProps<"/carta/[slug]">) 
             <section className="flex flex-col gap-1">
               <h2 className={`${titolSeccio} mb-1.5`}>{t("empadronats")}</h2>
               {f.empadronats.map((e) => (
-                <div key={e.nom} className="flex justify-between border-b border-linia py-3 text-[15px]">
+                <div key={e.nom} className="flex justify-between border-b border-border py-3 text-[15px]">
                   <span className="font-medium">{e.nom}</span>
                   <span>{e.comarca}</span>
                 </div>
@@ -103,7 +103,7 @@ export default async function FitxaPage({ params }: PageProps<"/carta/[slug]">) 
           <section className="flex flex-col gap-2.5">
             <h2 className={titolSeccio}>{t("alergens")}</h2>
             <p className="m-0 text-[15px] leading-[1.6]">{plat.alergens.length ? plat.alergens.map((a, i) => (i ? a : a[0].toUpperCase() + a.slice(1))).join(" · ") : t("senseAlergens")}</p>
-            <p className="m-0 text-xs leading-[1.6] text-suau">
+            <p className="m-0 text-xs leading-[1.6] text-tinta">
               {f?.notaAlergens ? `${f.notaAlergens} ` : ""}
               {t("traces")}
             </p>
@@ -136,7 +136,7 @@ function Nutricio({ n, idioma, t }: { n: DadesNutricio; idioma: Idioma; t: Await
     [t("nutricio.sal"), `${num(n.sal, 2)} g`],
   ];
   return (
-    <details className="group rounded-[18px] border border-linia px-4 py-1">
+    <details className="group rounded-[18px] border border-border px-4 py-1">
       <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-[15px] font-medium [&::-webkit-details-marker]:hidden">
         {t("nutricio.titol")}
         <span aria-hidden className="transition-transform group-open:rotate-180">
@@ -144,11 +144,11 @@ function Nutricio({ n, idioma, t }: { n: DadesNutricio; idioma: Idioma; t: Await
         </span>
       </summary>
       <table className="mb-3 w-full text-[14px]">
-        <caption className="pb-2 text-left text-xs text-suau">{t("nutricio.perRacio", { grams: num(n.grams, 0) })}</caption>
+        <caption className="pb-2 text-left text-xs text-tinta">{t("nutricio.perRacio", { grams: num(n.grams, 0) })}</caption>
         <tbody>
           {files.map(([nom, valor, sub]) => (
-            <tr key={nom} className="border-t border-linia">
-              <th scope="row" className={`py-1.5 text-left font-normal ${sub ? "pl-4 text-suau" : ""}`}>
+            <tr key={nom} className="border-t border-border">
+              <th scope="row" className={`py-1.5 text-left font-normal ${sub ? "pl-4 text-tinta" : ""}`}>
                 {nom}
               </th>
               <td className="py-1.5 text-right tabular-nums">{valor}</td>
@@ -156,7 +156,7 @@ function Nutricio({ n, idioma, t }: { n: DadesNutricio; idioma: Idioma; t: Await
           ))}
         </tbody>
       </table>
-      <p className="m-0 mb-3 text-xs leading-[1.6] text-suau">{t("nutricio.font")}</p>
+      <p className="m-0 mb-3 text-xs leading-[1.6] text-tinta">{t("nutricio.font")}</p>
     </details>
   );
 }

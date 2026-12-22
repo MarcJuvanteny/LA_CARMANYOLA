@@ -50,7 +50,7 @@ export function CalaixComanda({ pagamentEnLinia }: { pagamentEnLinia: boolean })
       className="calaix fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-[min(460px,100vw)] max-w-none border-0 bg-paper p-0 text-tinta backdrop:bg-tinta/40"
     >
       <div className="flex h-full flex-col">
-        <div className="flex items-center justify-between gap-4 border-b border-linia px-5 py-4">
+        <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-4">
           <h2 id="calaix-titol" className="m-0 text-[26px] tracking-[-.02em]">
             {t("titol")}
           </h2>
@@ -58,7 +58,7 @@ export function CalaixComanda({ pagamentEnLinia }: { pagamentEnLinia: boolean })
             type="button"
             onClick={tanca}
             aria-label={t("tanca")}
-            className="flex size-11 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-2xl text-tinta hover:bg-linia/60"
+            className="flex size-11 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-2xl text-tinta hover:bg-paper"
           >
             ×
           </button>
@@ -136,14 +136,14 @@ function FormComanda({ pagamentEnLinia }: { pagamentEnLinia: boolean }) {
     >
       <section className="flex flex-col gap-1 rounded-[22px] bg-white p-5">
         {linies.map((l) => (
-          <div key={l.id} className="flex items-center justify-between gap-3 border-b border-linia py-3 last:border-0">
+          <div key={l.id} className="flex items-center justify-between gap-3 border-b border-border py-3 last:border-0">
             <div className="flex min-w-0 flex-col gap-0.5">
               <span className="text-[15px] font-medium">{l.nom}</span>
-              {l.detall && <span className="text-xs leading-[1.4] text-suau">{l.detall}</span>}
-              {l.dinar && <span className="text-xs text-suau">{t("dinar", { nom: l.dinar.nom.toLowerCase() })}</span>}
+              {l.detall && <span className="text-xs leading-[1.4] text-tinta">{l.detall}</span>}
+              {l.dinar && <span className="text-xs text-tinta">{t("dinar", { nom: l.dinar.nom.toLowerCase() })}</span>}
             </div>
             <div className="flex items-center gap-3">
-              <div className="flex items-center rounded-full border border-linia">
+              <div className="flex items-center rounded-full border border-border">
                 <button
                   type="button"
                   aria-label={t("treu", { plat: l.nom })}
@@ -166,7 +166,7 @@ function FormComanda({ pagamentEnLinia }: { pagamentEnLinia: boolean }) {
             </div>
           </div>
         ))}
-        <div className="mt-1 flex justify-between border-t border-linia pt-3 text-base font-semibold">
+        <div className="mt-1 flex justify-between border-t border-border pt-3 text-base font-semibold">
           <span>{t("total")}</span>
           <span>{euros(total)}</span>
         </div>
@@ -177,7 +177,7 @@ function FormComanda({ pagamentEnLinia }: { pagamentEnLinia: boolean }) {
           <label htmlFor="hora" className="text-[13px] font-medium">
             {t("hora")}
           </label>
-          <select id="hora" value={hora} onChange={(e) => setHora(e.target.value)} required className="h-[50px] rounded-xl border border-linia bg-white px-4 text-base">
+          <select id="hora" value={hora} onChange={(e) => setHora(e.target.value)} required className="h-[50px] rounded-xl border border-border bg-white px-4 text-base">
             {hores.map((h) => (
               <option key={h}>{h}</option>
             ))}
@@ -194,12 +194,12 @@ function FormComanda({ pagamentEnLinia }: { pagamentEnLinia: boolean }) {
             required
             autoComplete="given-name"
             placeholder={t("nomPlaceholder")}
-            className="h-[50px] rounded-xl border border-linia bg-white px-4 text-base"
+            className="h-[50px] rounded-xl border border-border bg-white px-4 text-base"
           />
         </div>
         <div className="flex flex-col gap-1.5">
           <label htmlFor="mobil-carnet" className="text-[13px] font-medium">
-            {t("mobilCarnet")} <span className="font-normal text-suau">{t("opcional")}</span>
+            {t("mobilCarnet")} <span className="font-normal text-tinta">{t("opcional")}</span>
           </label>
           <input
             id="mobil-carnet"
@@ -210,9 +210,9 @@ function FormComanda({ pagamentEnLinia }: { pagamentEnLinia: boolean }) {
             autoComplete="tel"
             placeholder={t("mobilPlaceholder")}
             aria-describedby="mobil-carnet-nota"
-            className="h-[50px] rounded-xl border border-linia bg-white px-4 text-base"
+            className="h-[50px] rounded-xl border border-border bg-white px-4 text-base"
           />
-          <span id="mobil-carnet-nota" className="text-xs text-suau">
+          <span id="mobil-carnet-nota" className="text-xs text-tinta">
             {t("mobilCarnetNota")}
           </span>
         </div>
@@ -230,7 +230,7 @@ function FormComanda({ pagamentEnLinia }: { pagamentEnLinia: boolean }) {
       >
         {enviant ? t("pagant") : pagamentEnLinia ? t("paga", { total: euros(total) }) : t("confirma", { total: euros(total) })}
       </button>
-      <p className="m-0 px-1 text-xs leading-[1.6] text-suau">{pagamentEnLinia ? t("notaStripe") : t("nota")}</p>
+      <p className="m-0 px-1 text-xs leading-[1.6] text-tinta">{pagamentEnLinia ? t("notaStripe") : t("nota")}</p>
     </form>
   );
 }

@@ -2,18 +2,45 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 <Meta title="Foundations/Introduction" />
 
-# La Carmanyola UI
+<div className="intro">
 
-The component library behind the back office of **La Carmanyola**, a Catalan takeaway kitchen in Poblenou.
-The owner uses it every day to run the menu, orders, campaigns and sales. Every component here is used in
-production, and each page says where. React 19, Next.js 16, TypeScript and Tailwind CSS v4, with no UI framework underneath.
+<div className="intro-hero">
+  <p className="intro-kicker">La Carmanyola</p>
+  <h1>Same lunch.<br />Every city.</h1>
+  <p className="intro-sub">Pizza. Burger. Poke bowl. Barcelona, Berlin, London, Lisbon: same menu, same turquoise bowl, same photo from above.</p>
+</div>
 
-## 9 colours
+<div className="intro-split">
+  <div>
+    <p className="intro-label">The problem</p>
+    <p className="intro-big">Globalisation promised us the world on a plate. It gave us one plate, copied everywhere.</p>
+    <p>Food made for the feed. Pretty, imported, from nowhere.</p>
+  </div>
+  <div>
+    <p className="intro-label">What we forgot</p>
+    <p className="intro-big">Three-hour stews. Beans from Santa Pau. Vegetables roasted on the embers. Picada pounded in a mortar.</p>
+    <p>Put away as "grandma's cooking". Never designed. Never photographed. Never to go.</p>
+  </div>
+</div>
 
-The palette was **audited and reduced from 14 to 9 colours**. All values, including type, spacing, radius and shadow,
-live in one file, `src/styles/tokens.css`. The [Design tokens](?path=/docs/foundations-design-tokens--docs) page reads it directly.
+<p className="intro-turn">Not anymore. <em>Traditional can be cool.</em></p>
 
-## Light versions are opacity tints
+<p className="intro-text">Beautiful. Fast. Well designed. And it still tastes of the land. We didn't need to import a format: we already had the carmanyola, the Catalan lunchbox Poblenou's factory workers carried to work a hundred years ago. The factories are tech offices now, and people still eat at their desks. We just filled the box again.</p>
 
-There are no "light" colours. When the UI needs a lighter version, it uses a palette colour at a set opacity,
-never a new hex value: `granat/10` for error messages, `granat/30` for the previous period in charts, `verd/15` for a status background.
+<p className="intro-quote">If we take away the bowl, what's left?<br /><strong>What's left is from here.</strong></p>
+
+<p className="intro-label">The project · a fictional takeaway restaurant in Barcelona, built from zero to code</p>
+
+<div className="intro-grid">
+  <div><span>🥘</span><b>The food</b>Catalan classics, made to travel. Slow-cooked every morning. Sauce on the side. No fryer, no fusion, no shortcuts.</div>
+  <div><span>🟤</span><b>The brand</b>A mortar seen from above, burgundy and butter yellow, a pattern like your kitchen tablecloth. Proud, warm, never preachy.</div>
+  <div><span>✂️</span><b>The campaign</b>Operació Desbowlitzar. Every lunch is sealed with a band that says BOWL: to eat, you tear it in half. bowl → carmanyola. topping → picada.</div>
+  <div><span>📱</span><b>The loyalty card</b>In your phone's wallet, no app. Every order wins back a Catalan word; eight words get you a free dessert.</div>
+  <div><span>🤖</span><b>The AI</b>An owner dashboard that spots who stopped coming, which hours are slow and what will be left. It writes the campaign in the brand's voice. The cook decides.</div>
+</div>
+
+<p className="intro-close">Brand, marketing and full-stack code, around one idea: <strong>tradition doesn't need to become something else. It needs the same ambition as everything else.</strong></p>
+
+<p className="intro-note">This Storybook documents the interface of the owner dashboard. Start with <a href="?path=/docs/foundations-design-tokens--docs">Design tokens</a>, then browse the components in the sidebar.</p>
+
+</div>

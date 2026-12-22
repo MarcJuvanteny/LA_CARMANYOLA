@@ -955,6 +955,10 @@
     "contrasenya": "Contraseña",
     "entra": "Entrar",
     "entrant": "Entrando…",
-    "error": "El correo o la contraseña no son correctos."
+    "error": "El correo o la contraseña no son correctos.",
+    "demoTitol": "Cuenta de demo",
+    "demoText": "Entra para ver el panel. Los datos son ficticios y no se envía ningún aviso real.",
+    "demoCorreu": "Correo",
+    "demoContrasenya": "Contraseña"
   }
 }

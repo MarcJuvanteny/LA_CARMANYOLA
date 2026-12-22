@@ -45,7 +45,7 @@ export function Dialog({ open, title, onClose, closeLabel, actions, children }: 
             type="button"
             onClick={onClose}
             aria-label={closeLabel}
-            className="grid size-11 shrink-0 place-items-center rounded-pill text-[1.3rem] text-muted hover:bg-background hover:text-text"
+            className="grid size-11 shrink-0 place-items-center rounded-pill text-[1.3rem] text-text hover:bg-background hover:text-text"
           >
             ×
           </button>

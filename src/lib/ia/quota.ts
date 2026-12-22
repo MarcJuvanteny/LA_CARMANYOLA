@@ -11,14 +11,14 @@ const FINESTRA_MIN = 60;
 export type AccioIA = "veu" | "que-queda" | "campanya-reescriu" | "campanya-nova";
 
 /** true si encara queda quota (i la gasta). Si la migració no hi és o la base de dades falla, deixa passar. */
-export async function gastaQuota(accio: AccioIA): Promise<boolean> {
+export async function gastaQuota(accio: AccioIA, maxim = MAXIM): Promise<boolean> {
   try {
-    const { data, error } = await serviceClient().rpc("ia_quota", { p_accio: accio, p_maxim: MAXIM, p_minuts: FINESTRA_MIN });
+    const { data, error } = await serviceClient().rpc("ia_quota", { p_accio: accio, p_maxim: maxim, p_minuts: FINESTRA_MIN });
     if (error) {
       console.warn("[ia] quota no disponible:", error.message.slice(0, 120));
       return true;
     }
-    if (data !== true) console.warn(`[ia] quota exhaurida (${MAXIM}/h): ${accio}`);
+    if (data !== true) console.warn(`[ia] quota exhaurida (${maxim}/h): ${accio}`);
     return data === true;
   } catch (e) {
     console.warn("[ia] quota no disponible:", e instanceof Error ? e.message.slice(0, 120) : e);

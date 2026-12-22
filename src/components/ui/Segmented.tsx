@@ -43,7 +43,7 @@ export function Segmented<T extends string>({ options, value, onChange, label, c
             )}
           >
             {o.label}
-            {o.count !== undefined && <span className={cx("ml-1", actiu ? "text-surface/70" : "text-muted")}>{o.count}</span>}
+            {o.count !== undefined && <span className={cx("ml-1", actiu ? "text-surface/70" : "text-text")}>{o.count}</span>}
           </button>
         );
       })}

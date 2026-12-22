@@ -35,7 +35,7 @@ function plantilla(d: { titol: string; cos: string; locale: "ca" | "es" | "en"; 
 <tr><td style="background:#FFFFFF;border-radius:0 0 20px 20px;padding:28px">
 <h1 style="margin:0 0 18px;font-size:24px;font-weight:400;color:#77160E">${escapa(d.titol)}</h1>${paragrafs}
 </td></tr>
-${baixa ? `<tr><td style="padding:20px 8px;font-size:12px;line-height:1.6;color:#6E6259;text-align:center">${escapa(p.per)}<br><a href="${baixa}" style="color:#6E6259">${escapa(p.baixa)}</a></td></tr>` : ""}
+${baixa ? `<tr><td style="padding:20px 8px;font-size:12px;line-height:1.6;color:#38383A;text-align:center">${escapa(p.per)}<br><a href="${baixa}" style="color:#38383A">${escapa(p.baixa)}</a></td></tr>` : ""}
 </table></td></tr></table></body></html>`;
   const text = `${d.titol}\n\n${d.cos}${baixa ? `\n\n—\n${p.per}\n${p.baixa}: ${baixa}` : ""}`;
   return { html, text };

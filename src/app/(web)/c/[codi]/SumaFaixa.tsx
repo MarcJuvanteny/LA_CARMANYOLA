@@ -63,7 +63,7 @@ export function SumaFaixa({ codi }: { codi: string }) {
           value={mobil}
           onChange={(e) => setMobil(e.target.value)}
           placeholder="600 000 000"
-          className="h-[50px] rounded-xl border border-linia bg-white px-4 text-base"
+          className="h-[50px] rounded-xl border border-border bg-white px-4 text-base"
         />
       </div>
       {resultat && (

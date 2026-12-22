@@ -29,7 +29,7 @@ export default async function Legal({ params }: PageProps<"/legal/[doc]">) {
     <main className="mx-auto flex w-full max-w-[760px] flex-col gap-8 px-5 pt-8 pb-16 md:pt-12">
       <header className="flex flex-col gap-2">
         <h1 className="m-0 text-[clamp(30px,4.4vw,52px)] leading-[1.08] tracking-[-.02em]">{t("titol")}</h1>
-        <p className="m-0 text-sm text-suau">{tg("actualitzat")}</p>
+        <p className="m-0 text-sm text-tinta">{tg("actualitzat")}</p>
       </header>
       {seccions.map((s) => (
         <section key={s.titol} className="flex flex-col gap-3">

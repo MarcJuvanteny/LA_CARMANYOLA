@@ -91,3 +91,21 @@ No hi posis un `vercel.json` a l'arrel: també el llegiria el projecte de l'app.
 - `src/app/panel/actions.ts`: el que l'amo aprova, descarta o edita queda desat a la base de dades.
 - Textos de la interfície a `messages/ca.json` (next-intl).
 - Tipografia de títols: Redgato (`src/app/fonts/Redgato-Regular.woff2`). Els originals .otf/.ttf són a `docs/brand/type/`, fora del repositori per la llicència.
+
+## Compte de demo (portfolio)
+
+Un usuari fictici perquè qualsevol visitant pugui entrar al panell sense accedir a res real. És "amo" (veu i toca tot el panell) però està marcat a `demo_users`, i això canvia quatre coses:
+
+- **No surt cap avís real.** Aprovar una campanya o activar el Què Queda es desa, però no envia correus ni notificacions al wallet, i res no queda programat per al cron.
+- **No es poden pujar fotos** al magatzem.
+- **La IA té un límit més baix:** 8 crides per hora (`DEMO_IA_QUOTA_HORA`) entre totes. Quan s'exhaureix, el panell fa servir els textos d'exemple.
+- **Les dades són les simulades.** El que canviï un visitant es desfà amb `npm run sim:reset-demo`.
+
+Posada en marxa (un cop, contra el projecte de producció):
+
+1. Aplica la migració `20261222090000_compte_demo` (`supabase db push`).
+2. A `.env.local`: `DEMO_EMAIL=demo@lacarmanyola.example` i `DEMO_PASSWORD=<mínim 10 caràcters>`. Després `npm run demo:usuari`.
+3. A Vercel, variables `NEXT_PUBLIC_DEMO_EMAIL` i `NEXT_PUBLIC_DEMO_PASSWORD` (els mateixos valors) i redesplega: la pàgina `/entra` mostrarà el quadre amb les credencials. Sense aquestes variables no es mostra res.
+4. Per reiniciar la demo cada nit, programa `npm run sim:reset-demo` (o crida la mateixa funció des d'un cron).
+
+La contrasenya és pública a propòsit. No la reutilitzis enlloc.
