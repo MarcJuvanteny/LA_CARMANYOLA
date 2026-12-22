@@ -65,24 +65,17 @@ La IA redacta; els números els calcula SQL (CONTEXT.md §9). Tot passa per `src
 
 ### Storybook
 
-La biblioteca de components (`src/components/ui/`) es publica com una web estàtica, en un **projecte de Vercel separat** de l'app.
+La biblioteca de components (`src/components/ui/`) es publica dins del **mateix projecte de Vercel** que l'app, a `/storybook/`.
 
-1. A Vercel: **Add New… → Project** i importa el mateix repositori (`LA_CARMANYOLA`). Posa-li un nom propi, p. ex. `la-carmanyola-ui`.
-2. A **Configure Project**:
-   - **Framework Preset:** `Storybook` (si no surt, `Other`).
-   - **Root Directory:** `./`
-   - **Build Command:** `npm run build-storybook`
-   - **Output Directory:** `storybook-static`
-   - **Install Command:** el per defecte (`npm install`).
-   - **Environment Variables:** cap. Storybook no fa servir la base de dades ni cap clau: no hi copiïs les de l'app.
-3. **Deploy.** L'adreça surt al final (`https://<nom>.vercel.app`): posa-la al README, a la secció *Component library*.
-4. Opcional: a **Settings → Git → Ignored Build Step**, perquè només es torni a publicar quan canvien els components:
+1. A Vercel: **Settings → Build & Development → Build Command**, activa *Override* i posa:
    ```bash
-   git diff --quiet HEAD^ HEAD -- src/components/ui src/styles .storybook src/app/globals.css package.json package-lock.json
+   npm run build-storybook -- -o public/storybook && next build
    ```
-   (Si no hi ha canvis en aquests camins, l'ordre surt amb 0 i Vercel se salta el build.)
-
-No hi posis un `vercel.json` a l'arrel: també el llegiria el projecte de l'app.
+   Guarda amb **Save**.
+2. Fes un desplegament nou (un push a `main` o **Redeploy**). L'adreça és `https://<domini>/storybook/`.
+3. Storybook no fa servir la base de dades ni cap clau: no cal cap variable d'entorn nova.
+4. `public/storybook` és al `.gitignore`: es genera a cada desplegament, no es puja al repositori.
+5. `src/proxy.ts` només vigila `/`, `/panel` i `/entra`, així que `/storybook/` és públic.
 
 ## Estructura
 
