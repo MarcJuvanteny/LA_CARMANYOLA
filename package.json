@@ -21,7 +21,8 @@
     "amo": "tsx --env-file=.env.local scripts/amo.ts",
     "stripe:setup": "tsx scripts/stripe-setup.ts",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "build:vercel": "storybook build && rm -rf public/storybook && mv storybook-static public/storybook && next build"
   },
   "dependencies": {
     "@google/genai": "^2.32.0",

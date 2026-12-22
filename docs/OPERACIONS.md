@@ -69,7 +69,7 @@ La biblioteca de components (`src/components/ui/`) es publica dins del **mateix 
 
 1. A Vercel: **Settings → Build & Development → Build Command**, activa *Override* i posa:
    ```bash
-   npm run build-storybook -- -o public/storybook && next build
+   npm run build:vercel
    ```
    Guarda amb **Save**.
 2. Fes un desplegament nou (un push a `main` o **Redeploy**). L'adreça és `https://<domini>/storybook/`.
