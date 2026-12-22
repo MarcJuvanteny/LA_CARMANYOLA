@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
+import { ERROR_DEMO, esDemo } from "@/lib/demo";
 import { enviaCampanya, enviaQueQueda, momentProgramat } from "@/lib/enviaments/enviaments";
 import { supabaseServidor } from "@/lib/supabase/server";
 import { ALERGENS, nutricioValida, seccions, temporades, type Idioma, type Nutricio, type Seccio, type Temporada } from "@/lib/data/carta";
@@ -53,13 +54,15 @@ function comprova(error: { message: string } | null) {
 
 export async function resolProposta(id: string, r: Resolucio, payload: PayloadProposta = {}) {
   const supabase = await client();
+  // Compte de demo: tot es desa i es veu, però no surt cap avís real ni queda res programat per al cron.
+  const demo = await esDemo(supabase);
   const [tipus, clau] = id.split(":");
 
   if (tipus === "campanya") {
     const { data: c } = await supabase.from("campaigns").select("messages, preview_date, preview_time").eq("slug", clau).single();
     // Si té hora d'enviament i encara no ha arribat, la programa (l'envia el cron); si no, surt ara.
     const programada = r === "aprovada" ? momentProgramat(c?.preview_date ?? null, c?.preview_time ?? null) : null;
-    const perMesTard = programada && programada.getTime() > Date.now() + MARGE_DESFER_MS ? programada : null;
+    const perMesTard = !demo && programada && programada.getTime() > Date.now() + MARGE_DESFER_MS ? programada : null;
     const missatges = c?.messages ?? {};
     if (payload.editat && Object.keys(payload.editat).length) {
       missatges.original = { ...missatges.original, ...payload.editat };
@@ -76,7 +79,7 @@ export async function resolProposta(id: string, r: Resolucio, payload: PayloadPr
       })
       .eq("slug", clau);
     comprova(error);
-    if (r === "aprovada" && !perMesTard) enviaDespres(() => enviaCampanya(clau));
+    if (r === "aprovada" && !perMesTard && !demo) enviaDespres(() => enviaCampanya(clau));
   }
 
   if (tipus === "padro") {
@@ -124,7 +127,7 @@ export async function resolProposta(id: string, r: Resolucio, payload: PayloadPr
       .from("que_queda_alerts")
       .upsert({ day: dia, service: servei, message: payload.missatge ?? "", activated_at: new Date().toISOString() });
     comprova(error);
-    enviaDespres(() => enviaQueQueda(dia, servei));
+    if (!demo) enviaDespres(() => enviaQueQueda(dia, servei));
   }
 
   if (tipus === "vendes") {
@@ -246,6 +249,7 @@ const TIPUS_FOTO = ["image/webp", "image/png", "image/jpeg"];
 /** Foto del plat: el navegador ja l'ha reduïda (900 px, webp). Es puja al bucket públic `plats`. */
 export async function pujaFoto(slug: string, dades: FormData): Promise<string> {
   const supabase = await client();
+  if (await esDemo(supabase)) throw new Error(ERROR_DEMO);
   if (!/^[a-z0-9-]{1,60}$/.test(slug)) throw new Error("Plat no vàlid");
   const foto = dades.get("foto");
   if (!(foto instanceof File) || !TIPUS_FOTO.includes(foto.type) || foto.size > 1_000_000) throw new Error("Foto no vàlida");
