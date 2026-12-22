@@ -1,3 +1,4 @@
+import { Usage } from "./docs/Specs";
 import preview from "../../../.storybook/preview";
 import { Card, CardTitle } from "./Card";
 import { TableWrap, td, th } from "./Table";
@@ -15,6 +16,23 @@ const rows = [
 ];
 
 /** `TableWrap` lets a wide table scroll sideways on mobile, edge to edge inside the Card. Cells use the `th` / `td` classes. */
+/** When to use it, and what to avoid. */
+export const WhenToUse = meta.story({
+  parameters: { layout: "padded" },
+  render: () => (
+    <Usage
+      dos={[
+        "Use for lists with several columns to compare (sales, ingredients).",
+        "Wrap it in TableWrap so it scrolls on small screens.",
+      ]}
+      donts={[
+        "A table for one or two columns: use a list.",
+        "Hiding the column headers.",
+      ]}
+    />
+  ),
+});
+
 export const Default = meta.story({
   render: () => (
     <Card className="max-w-xl">

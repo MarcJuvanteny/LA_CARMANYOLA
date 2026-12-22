@@ -17,11 +17,15 @@
       }
 
       .cls-6, .cls-12 {
-        fill: #77160d;
+        fill: #77160e;
       }
 
-      .cls-7, .cls-13 {
-        fill: #f7d21e;
+      .cls-7 {
+        fill: #2e7d4f;
+      }
+
+      .cls-13 {
+        fill: #ffea80;
       }
 
       .cls-14, .cls-9 {
@@ -49,7 +53,7 @@
       }
 
       .cls-10 {
-        fill: #f9e880;
+        fill: #ffea80;
       }
 
       .cls-4 {
@@ -75,10 +79,10 @@
   <rect class="cls-10" x="187.91" y="-2.38" width="187.91" height="175.92"/>
   <rect class="cls-7" x="187.91" y="173.54" width="187.91" height="175.92"/>
   <rect class="cls-11" x="187.91" y="349.46" width="187.91" height="175.92"/>
-  <text class="cls-18" transform="translate(16.33 30.85)"><tspan class="cls-16" x="0" y="0">#</tspan><tspan class="cls-4" x="8.95" y="0">7</tspan><tspan class="cls-3" x="19.53" y="0">7</tspan><tspan class="cls-1" x="29.65" y="0">1</tspan><tspan class="cls-2" x="36.63" y="0">60D </tspan></text>
+  <text class="cls-18" transform="translate(16.33 30.85)"><tspan x="0" y="0">#77160E</tspan></text>
   <text class="cls-13" transform="translate(20.69 212.1)"><tspan x="0" y="0">#8F2C29</tspan></text>
-  <text class="cls-12" transform="translate(201.9 30.85)"><tspan class="cls-16" x="0" y="0">#</tspan><tspan class="cls-2" x="8.95" y="0">F9E</tspan><tspan class="cls-5" x="44.84" y="0">8</tspan><tspan class="cls-2" x="56.12" y="0">80</tspan></text>
-  <text class="cls-14" transform="translate(208.28 212.1)"><tspan x="0" y="0">#F7D21E</tspan></text>
+  <text class="cls-12" transform="translate(201.9 30.85)"><tspan x="0" y="0">#FFEA80</tspan></text>
+  <text class="cls-18" transform="translate(208.28 212.1)"><tspan x="0" y="0">#2E7D4F</tspan></text>
   <text class="cls-15" transform="translate(21.72 388.91)"><tspan x="0" y="0">#F7F2E9</tspan></text>
   <text class="cls-17" transform="translate(208.34 388.91)"><tspan x="0" y="0">#38383A</tspan></text>
 </svg>

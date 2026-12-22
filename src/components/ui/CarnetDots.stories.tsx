@@ -1,5 +1,5 @@
 import preview from "../../../.storybook/preview";
-import { Cell, Cells } from "./docs/Specs";
+import { Cell, Cells, Usage } from "./docs/Specs";
 import { CarnetDots } from "./CarnetDots";
 
 const meta = preview.meta({
@@ -28,6 +28,23 @@ export const Overview = meta.story({
 });
 
 /** The loyalty card ("carnet") collects 8 words. Screen readers get the label, not 8 dots. */
+/** When to use it, and what to avoid. */
+export const WhenToUse = meta.story({
+  parameters: { layout: "padded" },
+  render: () => (
+    <Usage
+      dos={[
+        "Show one customer’s loyalty card at a glance.",
+        "Pair it with the number (“3 de 8”) for screen readers and for clarity.",
+      ]}
+      donts={[
+        "Use it as a general progress bar: that is a Meter.",
+        "Change the number of dots between customers on one screen.",
+      ]}
+    />
+  ),
+});
+
 export const Default = meta.story({ tags: ["!autodocs"] });
 export const Empty = meta.story({
   tags: ["!autodocs"], args: { filled: 0, label: "Cap paraula encara" } });

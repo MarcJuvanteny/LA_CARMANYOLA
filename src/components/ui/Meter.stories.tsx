@@ -1,5 +1,5 @@
 import preview from "../../../.storybook/preview";
-import { Cell, Cells } from "./docs/Specs";
+import { Cell, Cells, Usage } from "./docs/Specs";
 import { Meter } from "./Meter";
 
 const meta = preview.meta({
@@ -36,6 +36,23 @@ export const Overview = meta.story({
 });
 
 /** With a label it is a `role="meter"` with its value. */
+/** When to use it, and what to avoid. */
+export const WhenToUse = meta.story({
+  parameters: { layout: "padded" },
+  render: () => (
+    <Usage
+      dos={[
+        "Show a share of something (a part of the total) next to its number.",
+        "Give it a label when the number is not visible beside it.",
+      ]}
+      donts={[
+        "A Meter with no number or label: the bar alone is hard to read.",
+        "Using it for a loyalty card: use CarnetDots.",
+      ]}
+    />
+  ),
+});
+
 export const Default = meta.story({ tags: ["!autodocs"] });
 
 export const Empty = meta.story({

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { fn } from "storybook/test";
 import preview from "../../../.storybook/preview";
-import { Cell, Cells } from "./docs/Specs";
+import { Cell, Cells, Usage } from "./docs/Specs";
 import { Segmented, type SegmentedProps } from "./Segmented";
 
 const SegmentedString = Segmented<string>;
@@ -99,6 +99,23 @@ export const Overview = meta.story({
 });
 
 /** Switch the period of a chart. The selected option is dark; the others are plain text. */
+/** When to use it, and what to avoid. */
+export const WhenToUse = meta.story({
+  parameters: { layout: "padded" },
+  render: () => (
+    <Usage
+      dos={[
+        "Switch between 2–5 views of the same data (period, language).",
+        "Give the group a label (aria-label).",
+      ]}
+      donts={[
+        "Using it to submit or navigate: use a Button or ButtonLink.",
+        "More than five options: use a Select.",
+      ]}
+    />
+  ),
+});
+
 export const Period = meta.story({ tags: ["!autodocs"] });
 
 /** With counters: list filters that show how many items each one has. */
