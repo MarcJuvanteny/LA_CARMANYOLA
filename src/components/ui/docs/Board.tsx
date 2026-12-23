@@ -15,7 +15,8 @@ import { Pill } from "../Pill";
 import { Segmented } from "../Segmented";
 import { StatCard } from "../StatCard";
 import { TableWrap, td, th } from "../Table";
-import { inGroup, shortName } from "./tokens";
+import { contrastPairs, css } from "./contrast";
+import { inGroup, shortName, tokens } from "./tokens";
 
 function Tile({ n, title, className = "", children }: { n: string; title: string; className?: string; children: ReactNode }) {
   return (
@@ -36,7 +37,7 @@ export function Board() {
     <div className="board not-prose">
       <header className="mb-8 mt-2 text-center">
         <p className="text-[2.6rem] leading-none tracking-[0.06em] text-granat sm:text-[3.4rem]" style={{ fontFamily: "var(--font-titol)" }}>LA CARMANYOLA</p>
-        <p className="eyebrow mt-3 !tracking-[0.5em] text-text/70">UI kit · interface study</p>
+        <p className="eyebrow mt-3 !tracking-[0.5em] text-text/80">UI kit · interface study</p>
       </header>
 
       <div className="columns-1 gap-4 md:columns-2 xl:columns-3 [&>section]:mb-4 [&>section]:break-inside-avoid">
@@ -46,7 +47,7 @@ export function Board() {
               <div key={t.name} className="text-center">
                 <div className="mx-auto size-12 rounded-pill border border-border" style={{ background: `var(${t.name})` }} />
                 <p className="mt-2 text-hint font-semibold text-text">{shortName(t.name, "color")}</p>
-                <p className="font-mono text-[0.65rem] uppercase text-text/70">{t.value}</p>
+                <p className="font-mono text-[0.65rem] uppercase text-text/80">{t.value}</p>
               </div>
             ))}
           </div>
@@ -66,12 +67,19 @@ export function Board() {
         </Tile>
 
         <Tile n="03" title="Buttons">
-          <div className="flex flex-wrap items-center gap-2">
-            <Button>Desa els canvis</Button>
-            <Button variant="outline">Cancel·la</Button>
-            <Button variant="ghost">Edita</Button>
-            <Button loading>Desant…</Button>
-            <Button disabled>Activa l’avís</Button>
+          <div className="flex flex-wrap items-start gap-x-4 gap-y-3">
+            {[
+              ["primary", <Button key="a">Desa els canvis</Button>],
+              ["outline", <Button key="b" variant="outline">Cancel·la</Button>],
+              ["ghost", <Button key="c" variant="ghost">Edita</Button>],
+              ["loading", <Button key="d" loading>Desant…</Button>],
+              ["disabled", <Button key="e" disabled>Activa l’avís</Button>],
+            ].map(([name, button]) => (
+              <figure key={name as string} className="m-0 flex flex-col items-start gap-1.5">
+                {button}
+                <figcaption className="font-mono text-[0.7rem] font-semibold text-text/80">{name}</figcaption>
+              </figure>
+            ))}
           </div>
         </Tile>
 
@@ -182,6 +190,27 @@ export function Board() {
           <PageHeader title="Vendes" subtitle="Setmana del 15 al 21" actions={<Button variant="outline">Exporta</Button>} />
         </Tile>
       </div>
+      <section className="mt-4 rounded-[22px] border border-border bg-paper p-5">
+        <h3 className="eyebrow mb-4 !mt-0 flex gap-2.5 text-text/80 !text-[0.72rem] !font-semibold !tracking-[0.2em]" style={{ fontFamily: "var(--font-cos)" }}>
+          <span>12</span>
+          <span className="uppercase">Contrast · WCAG</span>
+        </h3>
+        <ul className="m-0 grid list-none grid-cols-1 gap-x-8 p-0 md:grid-cols-2">
+          {contrastPairs(tokens).map((p) => (
+            <li key={p.fgName + p.bgName} className="grid grid-cols-[2.6rem_1fr_auto] items-center gap-x-3 border-t border-border py-1.5">
+              <span className="grid h-6 place-items-center rounded-md border border-border text-hint font-semibold" style={{ background: css(p.bg), color: css(p.fg) }}>Aa</span>
+              <span className="text-hint">
+                <span className="font-semibold">{p.fgName}</span> on {p.bgName}
+                <span className="text-text/80"> · {p.use}</span>
+              </span>
+              <span className="font-mono text-[0.72rem] font-semibold">
+                {p.ratio.toFixed(1)}:1 {p.level}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 text-hint text-text/80">All pairs pass WCAG AA, checked in tests.</p>
+      </section>
     </div>
   );
 }

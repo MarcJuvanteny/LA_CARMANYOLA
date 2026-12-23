@@ -15,7 +15,7 @@ export function Spec({ name, note, children }: { name: string; note: ReactNode; 
     <div className="grid grid-cols-[8rem_minmax(0,auto)_minmax(0,1fr)] items-center gap-x-5 gap-y-1 border-t border-border py-2.5 first:border-t-0 max-md:grid-cols-1">
       <p className="font-mono text-[0.75rem] font-semibold">{name}</p>
       <div className="flex flex-wrap items-center gap-2">{children}</div>
-      <p className="text-hint text-text/70">{note}</p>
+      <p className="text-hint text-text/80">{note}</p>
     </div>
   );
 }
@@ -33,7 +33,7 @@ export function Cell({ name, note, children }: { name: string; note?: ReactNode;
   return (
     <figure className="m-0 min-w-0">
       <div>{children}</div>
-      <figcaption className="mt-2 text-hint text-text/70">
+      <figcaption className="mt-2 text-hint text-text/80">
         <span className="font-mono text-[0.75rem] font-semibold text-text">{name}</span>
         {note && <> · {note}</>}
       </figcaption>

@@ -37,7 +37,7 @@ export const Summary = meta.story({
         </AiCard>
         <Card>
           <CardTitle>Carnet de fidelitat</CardTitle>
-          <p className="mt-2 text-hint text-text/70">Clients a punt de completar-lo.</p>
+          <p className="mt-2 text-hint text-text/80">Clients a punt de completar-lo.</p>
           <Meter value={0.6} label="60% dels carnets" className="mt-3" />
         </Card>
       </div>
