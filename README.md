@@ -1,171 +1,110 @@
 # La Carmanyola
 
-Un restaurant de cuina catalana per emportar al Poblenou (Barcelona)… que no existeix. **La Carmanyola** és un restaurant fictici i tota la seva plataforma digital: la web on es fan les comandes, un carnet de fidelitat que viu al wallet del mòbil i un panell on la IA proposa i l'amo decideix.
+**Everyone is selling the same bowl. We're bringing back the lunchbox.**
 
-El restaurant és inventat, però la programació és real: els pagaments passen per Stripe (en mode de prova), el carnet és una targeta d'Apple i Google Wallet de veritat i els avisos s'envien de debò. L'únic que és simulat són els clients: unes 400 persones amb sis mesos de comandes, perquè el panell tingui dades amb què treballar.
+La Carmanyola is a Catalan takeaway restaurant in Poblenou, Barcelona. It doesn't exist. Everything around it does: the ordering site, a loyalty card that lives in your phone's wallet, and a back office where **the AI proposes and the owner decides.**
 
-> Projecte de portfolio. El cas d'estudi és a [`docs/cas-estudi.md`](docs/cas-estudi.md).
+The restaurant is made up. The engineering is real. Payments run through Stripe (test mode), the loyalty card is a genuine Apple and Google Wallet pass, and the emails really go out. The only simulated part is the customers: about 400 of them, with six months of orders, so the dashboard has something to work with.
 
-![El panell de l'amo: la IA proposa una campanya per recuperar clients habituals, amb el missatge en tres idiomes i la previsualització al mòbil.](docs/img/panell-campanyes.png)
+> A portfolio project: brand, product design and frontend, end to end.
 
----
-
-## Què hi ha
-
-### La web, per als clients
-
-Pensada per al mòbil: la majoria de gent hi arriba escanejant el QR de l'envàs.
-
-- **La carta** en català, castellà i anglès, amb la fitxa de cada plat, els al·lèrgens i, si l'amo l'ha omplerta, la informació nutricional.
-- **Fes-te'l tu**: tries el plat, la guarnició, els acompanyaments i la salsa.
-- **Comanda i pagament** amb hora de recollida. En acabar, un tiquet en PDF i un QR únic per a la comanda.
-- **El padró d'ingredients**: quins ingredients de temporada hi ha ara, quins arriben aviat i les novetats que anuncia el restaurant.
-
-### El carnet de desbowlitzador
-
-El programa de fidelitat, sense app. És una targeta al wallet del mòbil.
-
-- Cada comanda directa recupera una paraula del diccionari de la casa: *bowl → carmanyola*, *topping → picada*, *foodie → bona forquilla*…
-- Amb les **vuit paraules**, unes postres de regal, i el carnet torna a començar.
-- La paraula se suma escanejant el QR de la faixa que tanca cada envàs.
-- Qui té el carnet rep l'avís de **l'hora del Què Queda**: el que ha quedat a la cuina a l'última mitja hora de cada servei.
-
-### El panell de l'amo
-
-On el restaurant es gestiona, i on treballa la IA.
-
-- **Resum** del dia i **comandes** en curs.
-- **Vendes i franges**: què es ven, quan i quines hores van més fluixes.
-- **Clients**: qui fa dies que no ve, qui és nou i qui s'ha adormit.
-- **Campanyes**: la IA en proposa i les redacta; l'amo les revisa, les aprova i surten a l'hora programada.
-- **Què Queda**: la previsió del que sobrarà i l'avís per als clients amb carnet.
-- **Cuina**: el full de producció de demà, per imprimir.
-- **Padró**: les altes i baixes d'ingredients de temporada.
-- **Carta**: preus, descripcions, fotos, al·lèrgens i disponibilitat, i els canvis surten a la web a l'instant.
-- **Veu de marca**: el to del restaurant, que també és el que segueix la IA en escriure.
-
-Tot el que proposa la IA surt en targetes grogues; el que ja és de l'amo, en blanc. El panell també es pot fer servir en català, castellà o anglès.
-
----
-
-## Com treballa la IA
-
-La IA aquí és una ajudant, no qui mana. Quatre regles:
-
-1. **Els números els calcula la base de dades; la IA només els explica i redacta.** Així no s'inventa cap xifra.
-2. **L'amo sempre aprova.** No s'envia res sense un clic seu, i es pot desfer.
-3. **Cada proposta diu per què**, amb les dades que la justifiquen.
-4. **Funciona sense IA.** Si el model no respon, el panell fa servir textos de plantilla amb els mateixos números.
-
-A més, a la IA no li arriba cap dada personal dels clients: només xifres agregades.
-
----
-
-## Tecnologia
-
-| Per a què | Què |
+| | |
 |---|---|
-| Web i panell | [Next.js](https://nextjs.org) i TypeScript |
-| Estils | Tailwind CSS, amb els tokens de disseny a [`src/styles/tokens.css`](src/styles/tokens.css) |
-| Components | La Carmanyola UI, documentada amb [Storybook](https://storybook.js.org) |
-| Idiomes | next-intl (català, castellà i anglès) |
-| Base de dades, usuaris i fitxers | [Supabase](https://supabase.com) (Postgres) |
-| Pagaments | Stripe, en mode de prova |
-| Carnet | Apple Wallet i Google Wallet |
-| Correu | Resend |
-| IA | Gemini, de Google |
-| Allotjament | Vercel |
+| **Website** | [la-carmanyola.vercel.app](https://la-carmanyola.vercel.app) |
+| **Back office** (demo login on the page) | [la-carmanyola.vercel.app/panel](https://la-carmanyola.vercel.app/panel) |
+| **Component library** (Storybook) | [la-carmanyola.vercel.app/storybook](https://la-carmanyola.vercel.app/storybook) |
+| **Case study** | [`docs/cas-estudi.md`](docs/cas-estudi.md) |
+
+![The owner's dashboard: the AI proposes a campaign to win back regulars, written in three languages, with a phone preview.](docs/img/panell-campanyes.png)
 
 ---
 
-## Com executar-lo
+## The idea
 
-Cal tenir instal·lats **Node.js 20 o més nou**, **Docker** i la **CLI de Supabase**.
+A small takeaway lives on delivery apps: 25–35% commission, and no data about its own customers. It doesn't know who stopped coming, which hours are slow, or what will be left over tonight.
 
-```bash
-npm install          # instal·la les dependències
-npm run db:start     # arrenca la base de dades en local
-npm run db:seed      # hi posa la carta, el padró, la veu de marca i l'usuari de l'amo
-npm run sim:seed     # crea els clients i els mesos de comandes simulades
-npm run dev          # arrenca l'app
-```
+The question behind this project: **can a neighbourhood business have its own marketing tools, with AI, without losing control or its voice?**
 
-Després obre **http://localhost:3000**. El panell és a `/panel`:
+So the brand has a point of view. The lunchbox (*carmanyola*) is the Catalan *fiambrera*. The word "bowl" is banned, in the copy and in the code. No "healthy", no discounts, no "leftovers": what is left in the kitchen is called **el Què Queda**. The tone is neighbourly, with a bit of humour, never precious.
 
-- Usuari: `amo@lacarmanyola.local`
-- Contrasenya: `carmanyola-local`
+## What it does
 
-(Aquest usuari només existeix en local.)
+**For customers: a mobile-first website.** Most people arrive by scanning the QR on the lunchbox.
+- The menu in Catalan, Spanish and English, with allergens on every dish.
+- A step-by-step builder for your own lunchbox, then pickup time and payment, with a PDF ticket and a one-use QR.
 
-Amb això ja funciona gairebé tot. Algunes parts necessiten claus de serveis externs, que van al fitxer `.env.local`. Sense elles, aquella part no fa res però la resta funciona igual:
+**Loyalty without an app: the *desbowlitzador* card.** It lives in Apple or Google Wallet. Every direct order wins back one word from the house dictionary (*bowl → carmanyola*, *topping → picada*, *foodie → bona forquilla*). Eight words, free dessert, the card starts over. One reward, no tiers, no points. Cardholders also get an alert for **el Què Queda**: what is left in the kitchen in the last half hour of service.
 
-- **Pagaments:** les claus de prova de Stripe.
-- **IA:** una clau de Gemini. Sense, el panell fa servir els textos de plantilla.
-- **Correus:** una clau de Resend.
-- **Carnet al wallet:** els certificats d'Apple Wallet o els de Google Wallet.
+**For the owner: a back office with a brain.**
+- Today's summary, orders, sales by time slot, and which customers have gone quiet.
+- **Campaigns:** the AI drafts them, the owner reviews and approves, and they go out on schedule.
+- **Què Queda:** forecast of what will be left, and the alert to cardholders.
+- **Kitchen:** tomorrow's production sheet, ready to print.
+- **Menu, seasonal ingredients and brand voice:** the voice is the same document the AI follows when it writes.
 
-Altres ordres útils:
+Everything the AI proposes is on a butter-yellow card. What belongs to the owner is white.
 
-| Ordre | Què fa |
-|---|---|
-| `npm test` | Passa els tests |
-| `npm run sim:tick` | Posa el restaurant simulat al dia |
-| `npm run sim:reset-demo` | Desfà els canvis fets des del panell (per tornar a ensenyar la demo) |
+## How the AI behaves
 
-Per publicar-lo a internet, i per als detalls del simulador i de la IA, mira [`docs/OPERACIONS.md`](docs/OPERACIONS.md).
+The AI is an assistant, not the boss.
 
----
+1. **The database calculates the numbers; the AI only explains and writes.** It can't invent a figure.
+2. **The owner always approves.** Nothing goes out without a click, and it can be undone.
+3. **Every proposal says why,** with the data behind it.
+4. **It works without AI.** If the model doesn't answer, the dashboard falls back to template text with the same numbers.
+
+No personal customer data ever reaches the model, only aggregated figures.
+
+## Decisions worth explaining
+
+- **A restaurant that feels alive.** A simulator creates new orders every few minutes with hidden patterns (Tuesday evenings are slow, the fricandó sells more when it rains, there's a spike at Castanyada), using real Barcelona time and the holiday calendar. The dashboard always has today's data, and the AI always has something to find.
+- **Honest results.** Each campaign is compared with a group of customers who didn't get it, to know whether it really brought anyone back.
+- **No language prefix in the URL.** The QR printed on the packaging must work the same for everyone, so the site picks the language from the browser.
+- **The brand is also code.** Tone and vocabulary rules live in the brand voice the AI follows, and the dashboard flags forbidden words.
 
 ## Component library
 
-The back office is built on its own component library, **La Carmanyola UI**: 13 hand-built components (buttons, cards, form fields, dialogs, meters…) with no UI framework underneath. Each one is documented in Storybook with every variant and state, live controls, and a line saying which screen of the app uses it.
+The back office runs on **La Carmanyola UI**: 13 hand-built components, no UI framework underneath. [Storybook](https://la-carmanyola.vercel.app/storybook) shows every variant and state, when to use each one (and when not), the tone of voice, and accessibility notes.
 
-**👉 Live:** _link coming soon_ <!-- TODO: replace with the Vercel URL, e.g. [la-carmanyola-ui.vercel.app](https://la-carmanyola-ui.vercel.app) -->
+- **Six colours.** Lighter versions are opacity tints of those colours, never new ones.
+- **One source of truth.** Colour, type, spacing, radius and shadow live in [`src/styles/tokens.css`](src/styles/tokens.css). Tailwind generates its classes from it, and the Storybook tokens page reads it directly.
+- **Accessible.** Every story passes the automated accessibility check (axe), and the contrast of each colour pair is computed on the tokens page.
 
-![La Carmanyola UI in Storybook: the design tokens page, with the 6 brand colours.](docs/img/storybook-tokens.png)
+![La Carmanyola UI in Storybook: the design tokens page.](docs/img/storybook-tokens.png)
 
-- **6 colours.** Light versions are opacity tints of those colours, never new ones.
-- **One source of truth.** Colour, type, spacing, radius and shadow live in [`src/styles/tokens.css`](src/styles/tokens.css). Tailwind generates the utilities from it, and the Storybook tokens page reads it directly.
-- **Accessible.** Every story passes the automated accessibility check (axe) with no violations, and the contrast of each colour pair is computed on the tokens page.
+## Built with
 
-Run it locally:
+Next.js and TypeScript · Tailwind CSS · Storybook · next-intl (Catalan, Spanish, English) · Supabase (Postgres, auth, storage) · Stripe (test mode) · Apple Wallet and Google Wallet · Resend · Gemini · Vercel
+
+## Run it locally
+
+You need **Node.js 20+**, **Docker** and the **Supabase CLI**.
 
 ```bash
 npm install
-npm run storybook        # opens http://localhost:6006
-npm run build-storybook  # static site in storybook-static/
+npm run db:start     # local database
+npm run db:seed      # menu, ingredients, brand voice and the owner user
+npm run sim:seed     # customers and six months of simulated orders
+npm run dev          # http://localhost:3000
 ```
 
-Deploying it to Vercel: [`docs/OPERACIONS.md`](docs/OPERACIONS.md#storybook).
+The back office is at `/panel`: user `amo@lacarmanyola.local`, password `carmanyola-local` (it only exists locally).
 
-### En català
+Most things work as is. Some parts need keys in `.env.local`, and without them that part does nothing while the rest keeps working: Stripe test keys (payments), a Gemini key (AI, otherwise template text), a Resend key (email), and Apple or Google Wallet certificates (the card).
 
-El panell està fet amb una biblioteca de components pròpia, **La Carmanyola UI**: 13 components (botons, targetes, camps de formulari, finestres, indicadors…), tots fets a mà, sense cap llibreria de components al darrere. Cada un està documentat a Storybook amb totes les variants i estats, els controls per canviar-ne les propietats i una línia que diu a quina pantalla de l'app es fa servir.
+| Command | What it does |
+|---|---|
+| `npm test` | Run the tests |
+| `npm run storybook` | Component library at http://localhost:6006 |
+| `npm run sim:tick` | Bring the simulated restaurant up to date |
+| `npm run sim:reset-demo` | Undo changes made from the dashboard (to show the demo again) |
 
-- **6 colors.** Les versions clares són opacitats d'aquests colors, mai colors nous.
-- **Una sola font de veritat.** Colors, tipografia, espais, radis i ombres són a [`src/styles/tokens.css`](src/styles/tokens.css). Tailwind en fa les classes i la pàgina de tokens de Storybook el llegeix directament.
-- **Accessible.** Cada història passa la revisió automàtica d'accessibilitat (axe) sense errors, i el contrast de cada parella de colors es calcula a la mateixa pàgina.
+Deployment, the simulator and the AI: [`docs/OPERACIONS.md`](docs/OPERACIONS.md).
 
-Per obrir-la en local, `npm run storybook`; per publicar-la, mira [`docs/OPERACIONS.md`](docs/OPERACIONS.md#storybook).
+## Where things are
 
----
-
-## Decisions que val la pena explicar
-
-- **Un restaurant que sembla viu.** El simulador genera comandes noves cada pocs minuts amb patrons amagats (els dimarts al vespre són fluixos, el fricandó puja quan plou, hi ha un pic a la Castanyada), fent servir el temps real de Barcelona i el calendari de festius. Així el panell sempre té dades d'avui i la IA té coses a trobar.
-- **Fidelitat sense app.** Ningú es descarrega l'app d'un restaurant de barri. El wallet ja és al mòbil de tothom, i la targeta s'actualitza sola quan sumes una paraula.
-- **Una sola recompensa.** Vuit paraules, unes postres. Sense nivells, punts ni descomptes: fàcil d'explicar al taulell.
-- **Resultats honestos.** Cada campanya es compara amb un grup de clients que no rep l'avís, per saber si de veritat ha fet tornar algú.
-- **Sense prefix d'idioma a l'adreça.** El QR imprès a l'envàs ha de funcionar igual per a tothom; la web tria l'idioma pel navegador.
-- **La marca també és codi.** Les regles de to i vocabulari (mai "bowl", res de descomptes, el Què Queda mai són "restes") són a la veu de marca que segueix la IA, i el panell marca les paraules prohibides.
-
----
-
-## On és cada cosa
-
-- [`CONTEXT.md`](CONTEXT.md): la definició completa del projecte (marca, regles, model de dades).
-- [`docs/CARTA.md`](docs/CARTA.md): la carta, plat per plat.
-- [`docs/cas-estudi.md`](docs/cas-estudi.md): el cas d'estudi i el guió del vídeo.
-- [`docs/OPERACIONS.md`](docs/OPERACIONS.md): els detalls tècnics per mantenir-lo.
-- [`src/components/ui/`](src/components/ui/): la biblioteca de components, amb una història de Storybook al costat de cada component.
-- [`src/styles/tokens.css`](src/styles/tokens.css): els tokens de disseny.
+- [`CONTEXT.md`](CONTEXT.md): the full project definition (brand, rules, data model).
+- [`docs/cas-estudi.md`](docs/cas-estudi.md): case study and video script.
+- [`docs/CARTA.md`](docs/CARTA.md): the menu, dish by dish.
+- [`src/components/ui/`](src/components/ui/): the component library, with a Storybook story next to each component.
+- [`src/styles/tokens.css`](src/styles/tokens.css): design tokens.
