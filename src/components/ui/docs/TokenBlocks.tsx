@@ -5,6 +5,7 @@
  * Layout: dense on purpose. Swatches are small, long lists run in two columns, so a whole section fits on one screen.
  */
 import type { CSSProperties, ReactNode } from "react";
+import { contrastPairs, css } from "./contrast";
 import { aliasOf, inGroup, shortName, tintOf, tokens, type Token } from "./tokens";
 
 const byName = new Map(tokens.map((t) => [t.name, t]));
@@ -15,33 +16,11 @@ function resolve(value: string): string {
   return alias ? resolve(byName.get(alias)?.value ?? value) : value;
 }
 
-/* ---------- Colour maths (WCAG 2.x) ---------- */
-
-type Rgb = [number, number, number];
-const hex = (h: string): Rgb => {
-  const v = h.replace("#", "");
-  const f = v.length === 3 ? v.split("").map((c) => c + c).join("") : v;
-  return [0, 2, 4].map((i) => parseInt(f.slice(i, i + 2), 16)) as Rgb;
-};
-const mix = (fg: Rgb, bg: Rgb, alpha: number): Rgb => fg.map((c, i) => Math.round(c * alpha + bg[i] * (1 - alpha))) as Rgb;
-const luminance = (rgb: Rgb) => {
-  const [r, g, b] = rgb.map((c) => {
-    const s = c / 255;
-    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-};
-const contrast = (a: Rgb, b: Rgb) => {
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return (hi + 0.05) / (lo + 0.05);
-};
-const rgbOf = (token: string) => hex(resolve(byName.get(`--color-${token}`)?.value ?? "#000"));
-
 /* ---------- Shared bits ---------- */
 
 const mono: CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: 11.5 };
 /** Secondary text: the ink at reduced opacity (a tint, never another colour). */
-const soft: CSSProperties = { opacity: 0.7 };
+const soft: CSSProperties = { opacity: 0.8 };
 const hairline = "1px solid var(--color-border)";
 
 function Grid({ min = 150, gap = 10, children }: { min?: number; gap?: number; children: ReactNode }) {
@@ -152,37 +131,22 @@ export function Tints() {
 
 /** The text/background pairs the app relies on, with their WCAG contrast computed from the token values. */
 export function ContrastPairs() {
-  const white: Rgb = [255, 255, 255];
-  const pairs: { fg: Rgb; bg: Rgb; fgName: string; bgName: string; use: string }[] = [
-    { fg: rgbOf("tinta"), bg: rgbOf("paper"), fgName: "tinta", bgName: "paper", use: "Body text, secondary text" },
-    { fg: rgbOf("tinta"), bg: white, fgName: "tinta", bgName: "white", use: "Text inside cards" },
-    { fg: rgbOf("groc"), bg: rgbOf("granat"), fgName: "groc", bgName: "granat", use: "Primary button" },
-    { fg: rgbOf("granat"), bg: rgbOf("groc"), fgName: "granat", bgName: "groc", use: "Badge, AI marker" },
-    { fg: rgbOf("granat"), bg: rgbOf("paper"), fgName: "granat", bgName: "paper", use: "Links, error text" },
-    { fg: rgbOf("granat-clar"), bg: rgbOf("paper"), fgName: "granat-clar", bgName: "paper", use: "Link hover" },
-    { fg: rgbOf("granat"), bg: mix(rgbOf("granat"), white, 0.1), fgName: "granat", bgName: "granat/10", use: "Error message box" },
-    { fg: white, bg: mix(rgbOf("granat"), white, 0.75), fgName: "white", bgName: "granat/75", use: "Heatmap figures" },
-    { fg: white, bg: rgbOf("tinta"), fgName: "white", bgName: "tinta", use: "Selected segment" },
-  ];
-  const css = (c: Rgb) => `rgb(${c.join(" ")})`;
+  const pairs = contrastPairs(tokens);
   return (
     <Grid min={190}>
-      {pairs.map((p) => {
-        const r = contrast(p.fg, p.bg);
-        return (
-          <div key={p.fgName + p.bgName} style={{ borderRadius: 10, overflow: "hidden", boxShadow: `0 0 0 1px var(--color-border)`, background: "#fff" }}>
-            <div style={{ background: css(p.bg), color: css(p.fg), padding: "8px 11px", fontWeight: 600, fontSize: 13.5 }}>
-              {p.fgName} on {p.bgName}
-            </div>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", padding: "5px 11px 7px", fontSize: 11.5 }}>
-              <span style={soft}>{p.use}</span>
-              <span style={{ ...mono, fontWeight: 600 }}>
-                {r.toFixed(1)}:1 {r >= 7 ? "AAA" : r >= 4.5 ? "AA" : "—"}
-              </span>
-            </div>
+      {pairs.map((p) => (
+        <div key={p.fgName + p.bgName} style={{ borderRadius: 10, overflow: "hidden", boxShadow: `0 0 0 1px var(--color-border)`, background: "#fff" }}>
+          <div style={{ background: css(p.bg), color: css(p.fg), padding: "8px 11px", fontWeight: 600, fontSize: 13.5 }}>
+            {p.fgName} on {p.bgName}
           </div>
-        );
-      })}
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", padding: "5px 11px 7px", fontSize: 11.5 }}>
+            <span style={soft}>{p.use}</span>
+            <span style={{ ...mono, fontWeight: 600 }}>
+              {p.ratio.toFixed(1)}:1 {p.level}
+            </span>
+          </div>
+        </div>
+      ))}
     </Grid>
   );
 }

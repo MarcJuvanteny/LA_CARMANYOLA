@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
+import { contrastPairs } from "./contrast";
 import { aliasOf, parseTokens, tintOf } from "./tokens";
 
 // Storybook imports the file with Vite's ?raw; Vitest stubs CSS imports, so the test reads it from disk.
@@ -32,5 +33,11 @@ describe("design tokens (src/styles/tokens.css)", () => {
   it("text sizes keep their paired line-height", () => {
     expect(tokens.find((t) => t.name === "--text-kpi")?.lineHeight).toBe("1");
     expect(tokens.find((t) => t.name === "--text-caption")?.lineHeight).toBeUndefined();
+  });
+
+  it("every text/background pair the app relies on passes WCAG AA (4.5:1)", () => {
+    const pairs = contrastPairs(tokens);
+    expect(pairs.length).toBeGreaterThan(0);
+    for (const p of pairs) expect(p.ratio, `${p.fgName} on ${p.bgName}`).toBeGreaterThanOrEqual(4.5);
   });
 });
