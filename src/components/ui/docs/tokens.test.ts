@@ -10,8 +10,8 @@ const inGroup = (g: string) => tokens.filter((t) => t.group.startsWith(g));
 describe("design tokens (src/styles/tokens.css)", () => {
   const palette = inGroup("Colour · brand palette");
 
-  it("the brand palette has exactly 6 colours, all hex", () => {
-    expect(palette.map((t) => t.name.replace("--color-", ""))).toEqual(["granat", "granat-clar", "groc", "paper", "tinta", "verd"]);
+  it("the brand palette has exactly 5 colours, all hex", () => {
+    expect(palette.map((t) => t.name.replace("--color-", ""))).toEqual(["granat", "groc", "paper", "tinta", "verd"]);
     for (const t of palette) expect(t.value).toMatch(/^#[0-9a-f]{6}$/);
   });
 

@@ -66,7 +66,7 @@ No personal customer data ever reaches the model, only aggregated figures.
 
 The back office runs on **La Carmanyola UI**: 13 hand-built components, no UI framework underneath. [Storybook](https://la-carmanyola.vercel.app/storybook) shows every variant and state, when to use each one (and when not), the tone of voice, and accessibility notes.
 
-- **Six colours.** Lighter versions are opacity tints of those colours, never new ones.
+- **Five colours.** Lighter versions are opacity tints of those colours, never new ones.
 - **One source of truth.** Colour, type, spacing, radius and shadow live in [`src/styles/tokens.css`](src/styles/tokens.css). Tailwind generates its classes from it, and the Storybook tokens page reads it directly.
 - **Accessible.** Every story passes the automated accessibility check (axe), and the contrast of each colour pair is computed on the tokens page.
 

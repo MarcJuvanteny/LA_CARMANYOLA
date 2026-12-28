@@ -535,7 +535,7 @@ function PadroParella({ p, etiqueta }: { p: (typeof padroTardor)[number]; etique
           <span className="text-sm text-tinta">{p.fins}</span>
         </div>
       </article>
-      <article className={`${targeta} justify-end! bg-granat-clar text-groc`}>
+      <article className={`${targeta} justify-end! bg-granat text-groc`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={p.imatge} alt={p.foto} loading="lazy" className="absolute inset-0 size-full object-cover" />
         <span className="absolute inset-0 bg-linear-to-t from-granat via-granat/50 via-35% to-transparent to-60%" />

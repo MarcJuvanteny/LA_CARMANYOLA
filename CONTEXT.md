@@ -36,13 +36,12 @@ Projecte de portfolio d'un Frontend Developer (perfil creatiu i tècnic). Consis
 | Token | Hex | Ús |
 |---|---|---|
 | `granat` | `#77160E` | Color principal, botons, fons de marca |
-| `granat-clar` | `#8F2C29` | Patró sobre granat, hover dels botons |
 | `groc` | `#FFEA80` | Groc mantega: fons, text sobre granat, **tot el que proposa la IA** |
 | `paper` | `#F7F2E9` | Fons general, fons suau (hover, pistes de barres) |
 | `tinta` | `#38383A` | **Tot el text**, també el secundari. Negre o gris molt fosc, mai verd ni altres colors |
 | `verd` | `#2E7D4F` | Només estats de "fet" (comanda confirmada) |
 
-- **6 colors, cap més.** Les versions clares són opacitats d'aquests, no colors nous: `tinta/15` (vores i línies), `granat/10` (avisos d'error), `granat/30` (període anterior als gràfics), `verd/15` (fons d'estat). El mapa de franges és granat `/10`, `/30`, `/75`, `/100`.
+- **5 colors, cap més.** Les versions clares són opacitats d'aquests, no colors nous: `tinta/15` (vores i línies), `granat/85` (hover dels botons i enllaços), `granat/10` (avisos d'error), `granat/30` (període anterior als gràfics), `verd/15` (fons d'estat). El mapa de franges és granat `/10`, `/30`, `/75`, `/100`.
 - El groc intens (`#F7D21E`) només viu dins la textura groga (`public/brand/textura-groc.svg`), no és un token.
 - El groc **mai** és text sobre un fons clar.
 
