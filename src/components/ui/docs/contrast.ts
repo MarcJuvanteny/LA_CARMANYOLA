@@ -52,7 +52,7 @@ export function contrastPairs(tokens: Token[]): ContrastPair[] {
     [c("groc"), c("granat"), "groc", "granat", "Primary button"],
     [c("granat"), c("groc"), "granat", "groc", "Badge, AI marker"],
     [c("granat"), c("paper"), "granat", "paper", "Links, error text"],
-    [c("granat-clar"), c("paper"), "granat-clar", "paper", "Link hover"],
+    [mix(c("granat"), c("paper"), 0.85), c("paper"), "granat/85", "paper", "Link hover"],
     [c("granat"), mix(c("granat"), white, 0.1), "granat", "granat/10", "Error message box"],
     [white, mix(c("granat"), white, 0.75), "white", "granat/75", "Heatmap figures"],
     [white, c("tinta"), "white", "tinta", "Selected segment"],
